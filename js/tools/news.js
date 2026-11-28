@@ -11,7 +11,7 @@ registerTool({
     wrap.append(el('div', 'm', t('Updated ', 'হালনাগাদ ') + new Date(d.fetchedAt).toLocaleString() + t('. Headlines only, owned by their publishers.', '। শুধু শিরোনাম, স্বত্ব প্রকাশকের।')));
     (d.items || []).slice(0, 30).forEach((n) => {
       if (!/^https?:\/\//.test(n.link)) return;
-      const c = el('div', 'card'); c.style.marginTop = '10px'; const a = el('a', '', n.title); a.href = n.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.fontWeight = '600';
+      const c = el('div', 'card'); c.style.marginTop = '10px'; const a = el('a', '', n.title); a.href = /^https:\/\//.test(String(n.link)) ? n.link : '#'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.fontWeight = '600';
       c.append(a, el('div', 'm', n.source + ' · ' + new Date(n.date).toLocaleDateString())); wrap.append(c);
     });
   }
