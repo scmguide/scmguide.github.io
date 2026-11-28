@@ -82,11 +82,27 @@ registerTool({
       ex.append(el('div', 'm', t('All practice questions of this area in one go, in random order with shuffled options each attempt. It is an unproctored self-assessment that runs in your browser: we cannot stop screenshots, recordings or help from others or AI, so it proves nothing to others. Pass mark for the record: 70%.', 'এই এলাকার সব অনুশীলন প্রশ্ন একসাথে। এটি আপনার ব্রাউজারে চলে, তাই ঠকানো যায় এবং অন্যের কাছে কিছু প্রমাণ করে না। রেকর্ডের জন্য পাস নম্বর: ৭০%।')));
       const pool = []; a.lessons.forEach(ls => ls.qs.forEach(q => pool.push(q)));
       const shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+      const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const fmt = n => String(Math.round(n * 100) / 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const mk = (text, right, wrongs) => { const o = [right]; wrongs.forEach(w => { if (!o.includes(w) && w > 0) o.push(w); }); let k = 1; while (o.length < 3) { const c = Math.round(right * (1 + 0.25 * k++)); if (!o.includes(c)) o.push(c); } return [{ en: text, bn: text }, o.map(fmt), 0]; };
+      const GENS = [
+        () => { const l = ri(2, 5), i = ri(2, 5); return mk('Likelihood ' + l + ', impact ' + i + '. Risk score (likelihood x impact)?', l * i, [l + i, l * i + i]); },
+        () => { const u = ri(5, 20) * 10, sh = ri(2, 5) * 100, rm = ri(2, 5) * 100; return mk(u + ' users x ' + sh + ' sheets a month, ' + rm + ' sheets per ream. Reams needed per month?', u * sh / rm, [u * sh / rm * 2, u * sh / rm + 10]); },
+        () => { const sp = ri(2, 9) * 100000, p = ri(2, 8); return mk('Spend is ' + fmt(sp) + ' and you save ' + p + '%. Saving?', sp * p / 100, [sp * p / 10, sp * p / 1000 * 4]); },
+        () => { const o = ri(2, 9) * 10000, r = ri(1, 3), d = ri(2, 6); return mk('Order ' + fmt(o) + ', late fee ' + r + '% a day, ' + d + ' days late. Fee?', o * r * d / 100, [o * r / 100, o * r * d / 10]); },
+        () => { const a = ri(4, 9), b = ri(4, 9); return mk('Weights 50/50, scores ' + a + ' and ' + b + '. Weighted total?', (a + b) / 2, [a + b, Math.max(a, b)]); },
+        () => { const p = ri(3, 9) * 1000, r = ri(2, 6) * 100, y = ri(3, 6), v = ri(1, 3) * 500; return mk('Price ' + fmt(p) + ', running cost ' + r + ' a year for ' + y + ' years, resale ' + v + '. Whole life cost?', p + r * y - v, [p + r * y, p + r * y + v]); },
+        () => { const q = ri(2, 9) * 1000, c = ri(2, 6) * 10; return mk('Annual demand ' + fmt(q) + ' units, 4 weeks of stock wanted (52 weeks a year). Units to hold (rounded)?', Math.round(q / 52 * 4), [Math.round(q / 12), Math.round(q / 52)]); },
+        () => { const u = ri(10, 60), pr = ri(3, 9) * 2; return mk(u + ' pallets, a container holds ' + pr + '. Containers needed (round up)?', Math.ceil(u / pr), [Math.floor(u / pr) + 2, Math.ceil(u / 2)]); },
+        () => { const bm = ri(5, 9) * 10, sm = ri(4, 8) * 10; return mk('Buyer max ' + bm + ', seller min ' + sm + '. Size of the deal zone?', bm - sm, [bm + sm, Math.abs(bm - sm) + 10]); },
+        () => { const u = ri(2, 9) * 100, pr = ri(2, 9) * 5, tx = ri(5, 20); return mk(u + ' units at ' + pr + ' each plus ' + tx + '% duty on the goods value. Duty?', u * pr * tx / 100, [u * pr * tx / 10, u * tx]); }
+      ];
+      const genSet = () => shuffle(GENS).slice(0, 6).map(g => g());
       const box = el('div'); box.style.marginTop = '8px'; let active = null;
       const stop = () => { if (active) { window.SCMGuard.stopExam(); active = null; } };
       const startExam = (note) => {
         stop(); box.replaceChildren();
-        const qsAll = shuffle(pool).map(q => { const idx = shuffle(q[1].map((_, k) => k)); return { q, opts: idx.map(k => q[1][k]), right: idx.indexOf(q[2]) }; });
+        const qsAll = shuffle(pool.concat(genSet())).map(q => { const idx = shuffle(q[1].map((_, k) => k)); return { q, opts: idx.map(k => q[1][k]), right: idx.indexOf(q[2]) }; });
         const ans = {}; const res = el('div'); res.style.marginTop = '8px';
         if (note) { const w = el('div', 'warnbox', note); box.append(w); }
         const bar = el('div', 'm', t('Attempt in progress. Stay on this page: switching tabs or apps, copying, or print-screen counts as a warning. Second warning voids the attempt and draws a new shuffled set.', 'পরীক্ষা চলছে। এই পেজেই থাকুন: ট্যাব বা অ্যাপ বদল, কপি বা প্রিন্ট-স্ক্রিন একটি সতর্কতা। দ্বিতীয় সতর্কতায় এই চেষ্টা বাতিল হয়ে নতুন এলোমেলো প্রশ্ন আসবে।')); box.append(bar);
