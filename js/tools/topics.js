@@ -79,19 +79,35 @@ registerTool({
         body.append(c);
       });
       const ex = el('div', 'card'); ex.style.marginTop = '12px'; ex.append(el('h3', '', t('Area exam (self-check)', 'এলাকা পরীক্ষা (নিজে যাচাই)')));
-      ex.append(el('div', 'm', t('All practice questions of this area in one go. It runs in your browser, so it can be cheated and proves nothing to others. Pass mark for the record: 70%.', 'এই এলাকার সব অনুশীলন প্রশ্ন একসাথে। এটি আপনার ব্রাউজারে চলে, তাই ঠকানো যায় এবং অন্যের কাছে কিছু প্রমাণ করে না। রেকর্ডের জন্য পাস নম্বর: ৭০%।')));
-      const qsAll = []; a.lessons.forEach(ls => ls.qs.forEach(q => qsAll.push(q))); const ans = {}; const res = el('div'); res.style.marginTop = '8px';
-      qsAll.forEach((q, qi) => { const d = el('div'); d.style.margin = '8px 0'; d.append(el('div', '', (qi + 1) + '. ' + t(q[0].en, q[0].bn))); q[1].forEach((o, k) => { const lb = el('label', '', ' ' + o); lb.style.marginRight = '12px'; const r = document.createElement('input'); r.type = 'radio'; r.name = 'ex' + qi; r.onchange = () => { ans[qi] = k; }; lb.prepend(r); d.append(lb); }); ex.append(d); });
-      const fin = el('button', 'pill', t('Finish exam', 'পরীক্ষা শেষ')); fin.onclick = () => {
-        let ok = 0; qsAll.forEach((q, i) => { if (ans[i] === q[2]) ok++; }); const pct = Math.round(100 * ok / qsAll.length); res.replaceChildren();
-        res.append(el('div', '', t('Score: ', 'স্কোর: ') + ok + ' / ' + qsAll.length + ' (' + pct + '%)'));
-        if (pct >= 70) { const nm = document.createElement('input'); nm.type = 'text'; nm.maxLength = 80; nm.placeholder = t('Your name for the record', 'রেকর্ডের জন্য আপনার নাম'); nm.style.cssText = 'padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:6px 6px 0 0';
+      ex.append(el('div', 'm', t('All practice questions of this area in one go, in random order with shuffled options each attempt. It is an unproctored self-assessment that runs in your browser: we cannot stop screenshots, recordings or help from others or AI, so it proves nothing to others. Pass mark for the record: 70%.', 'এই এলাকার সব অনুশীলন প্রশ্ন একসাথে। এটি আপনার ব্রাউজারে চলে, তাই ঠকানো যায় এবং অন্যের কাছে কিছু প্রমাণ করে না। রেকর্ডের জন্য পাস নম্বর: ৭০%।')));
+      const pool = []; a.lessons.forEach(ls => ls.qs.forEach(q => pool.push(q)));
+      const shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+      const box = el('div'); box.style.marginTop = '8px'; let active = null;
+      const stop = () => { if (active) { window.SCMGuard.stopExam(); active = null; } };
+      const startExam = (note) => {
+        stop(); box.replaceChildren();
+        const qsAll = shuffle(pool).map(q => { const idx = shuffle(q[1].map((_, k) => k)); return { q, opts: idx.map(k => q[1][k]), right: idx.indexOf(q[2]) }; });
+        const ans = {}; const res = el('div'); res.style.marginTop = '8px';
+        if (note) { const w = el('div', 'warnbox', note); box.append(w); }
+        const bar = el('div', 'm', t('Attempt in progress. Stay on this page: switching tabs or apps, copying, or print-screen counts as a warning. Second warning voids the attempt and draws a new shuffled set.', 'পরীক্ষা চলছে। এই পেজেই থাকুন: ট্যাব বা অ্যাপ বদল, কপি বা প্রিন্ট-স্ক্রিন একটি সতর্কতা। দ্বিতীয় সতর্কতায় এই চেষ্টা বাতিল হয়ে নতুন এলোমেলো প্রশ্ন আসবে।')); box.append(bar);
+        qsAll.forEach((e, qi) => { const d = el('div'); d.style.margin = '8px 0'; d.append(el('div', '', (qi + 1) + '. ' + t(e.q[0].en, e.q[0].bn))); e.opts.forEach((o, k) => { const lb = el('label', '', ' ' + o); lb.style.marginRight = '12px'; const r = document.createElement('input'); r.type = 'radio'; r.name = 'ex' + qi; r.onchange = () => { ans[qi] = k; }; lb.prepend(r); d.append(lb); }); box.append(d); });
+        const fin = el('button', 'pill', t('Finish exam', 'পরীক্ষা শেষ'));
+        fin.onclick = () => {
+          stop(); let ok = 0; qsAll.forEach((e, i) => { if (ans[i] === e.right) ok++; }); const pct = Math.round(100 * ok / qsAll.length); res.replaceChildren();
+          res.append(el('div', '', t('Score: ', 'স্কোর: ') + ok + ' / ' + qsAll.length + ' (' + pct + '%)'));
+          if (pct >= 70) { const nm = document.createElement('input'); nm.type = 'text'; nm.maxLength = 80; nm.placeholder = t('Your name for the record', 'রেকর্ডের জন্য আপনার নাম'); nm.style.cssText = 'padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:6px 6px 0 0';
           store.get('cert_inputs', {}).then(v => { if (v && v.name) nm.value = v.name; });
           const mk = k => { const b = el('button', 'pill', t('Certificate of Completion ' + k.toUpperCase(), 'Certificate of Completion ' + k.toUpperCase())); b.style.marginRight = '6px'; b.onclick = async () => { if (!nm.value.trim()) { nm.focus(); return; } const v = await store.get('cert_inputs', {}); v.name = nm.value.trim(); store.set('cert_inputs', v); window.SCMCert.download({ name: nm.value.trim(), course: a.n.en + ' (self-study lessons)', score: ok + ' / ' + qsAll.length + ' (' + pct + '%)', extra: '', date: window.SCMCert.today() }, k); }; return b; };
           res.append(el('div', 'm', t('Passed the self-check. You can make a self-study Certificate of Completion. The name stays on this device.', 'স্ব-যাচাই পাস। আপনি নিজে-পড়ার Certificate of Completion বানাতে পারেন। নাম এই ডিভাইসেই থাকে।')), nm, mk('png'), mk('pdf'));
         } else res.append(el('div', 'm', t('Below 70%. Re-read the lessons and try again.', '৭০%-এর নিচে। পাঠ আবার পড়ে চেষ্টা করুন।')));
+          const again = el('button', 'pill', t('Try again (new shuffled set)', 'আবার চেষ্টা (নতুন এলোমেলো সেট)')); again.style.marginTop = '8px'; again.onclick = () => startExam(); res.append(again);
+        };
+        box.append(fin, res);
+        active = window.SCMGuard.startExam(() => startExam(t('Attempt voided after a second warning (you left the page, copied or pressed print-screen). New shuffled questions below.', 'দ্বিতীয় সতর্কতার পর চেষ্টা বাতিল (আপনি পেজ ছেড়েছেন, কপি করেছেন বা প্রিন্ট-স্ক্রিন চেপেছেন)। নিচে নতুন এলোমেলো প্রশ্ন।')), w => { const bb = el('div', 'warnbox', w); box.prepend(bb); setTimeout(() => bb.remove(), 9000); });
       };
-      ex.append(fin, res); body.append(ex);
+      const st = el('button', 'pill on', t('Start exam', 'পরীক্ষা শুরু')); st.onclick = () => { st.hidden = true; startExam(); };
+      ex.append(st, box);
+      body.append(ex);
     };
     onLangChange(paint); paint(); root.append(wrap);
   }

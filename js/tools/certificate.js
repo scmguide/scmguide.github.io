@@ -2,7 +2,7 @@
 'use strict';
 (function () {
 const BRAND = 'SCM Guide', URLTXT = 'scmguide.github.io';
-const STATEMENT = 'Issued by SCM Guide. Self-study completion record, not accredited, not equal to any professional credential, not verifiable by third parties.';
+const STATEMENT = 'Issued by SCM Guide. Unproctored self-assessment completion record, not accredited, not equal to any professional credential, not verifiable by third parties. This site cannot prevent screenshots, recordings or help from others or AI, so it shows only that the holder finished the course on their own device.';
 const pad2 = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 function wrap(ctx, text, maxW) { const out = []; let cur = ''; text.split(/\s+/).forEach(w => { const s = cur ? cur + ' ' + w : w; if (ctx.measureText(s).width > maxW && cur) { out.push(cur); cur = w; } else cur = s; }); if (cur) out.push(cur); return out; }

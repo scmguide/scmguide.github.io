@@ -234,3 +234,8 @@ h3.sec{font-size:22px;margin:26px 0 12px}
 @media (max-width:900px){.hero2{grid-template-columns:1fr;padding:24px 18px 16px}.hero2 h2{font-size:27px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.hero2 p{display:none}.hero2 h2{font-size:24px;margin-bottom:12px}.hbtn{padding:9px 15px;font-size:13px}.eyebrow{margin-bottom:8px}}
 @media (max-width:600px){.topbar{padding:10px 12px;gap:8px}.topbar h1{font-size:16px;min-width:0;flex:1 1 auto;line-height:1.2;white-space:normal;text-overflow:clip;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.topbar .spacer{display:none}.topbar .pill{padding:7px 10px}#langSel{max-width:104px}}
+
+/* lesson and exam pages: no print, no selection (deterrent only: screenshots cannot be blocked by a website) */
+body.guard #content{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.guard #content input,body.guard #content textarea{-webkit-user-select:text;user-select:text}
+@media print{body.guard .shell{display:none!important}body.guard::before{content:"Lessons and exams cannot be printed or saved as PDF. Use the tool downloads instead.";display:block;font:18px sans-serif;padding:40px}}
