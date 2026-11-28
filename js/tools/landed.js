@@ -18,6 +18,9 @@ const DEST = {
   US: { name:'United States', vatLabel:'Sales/state tax (usually 0 at import)', vat:0, note:'No federal VAT. Duty follows the HTS by HS code and origin; additional tariffs may apply - use the extra duty field. Duty base here is the transaction value without international freight/insurance. MPF 0.3464% (min $34.58, max $670.86, FY2026) and HMF 0.125% for sea (CBP fee table, effective 1 Oct 2025).', bn:'ফেডারেল VAT নেই। HS কোড ও উৎস অনুযায়ী HTS ডিউটি; অতিরিক্ত ট্যারিফ থাকতে পারে। MPF 0.3464% (ন্যূনতম $34.58, সর্বোচ্চ $670.86) ও সমুদ্রপথে HMF 0.125%।' },
   XX: { name:t('Other country','অন্য দেশ'), vatLabel:'VAT / GST', vat:0, note:'Enter your own duty and VAT/GST rates from the destination customs authority.', bn:'গন্তব্য দেশের কাস্টমস কর্তৃপক্ষের হার নিজে দিন।' }
 };
+/* Every other country: generic entry with your own rates (we do not hold their tariff data). */
+const WORLD_DEST = WORLD_C.filter(c => !(c[7] && DEST[c[7]])).map(c => [c[0], c[1]]);
+WORLD_DEST.forEach(([id, nm]) => { DEST[id] = { name: nm, vatLabel: 'VAT / GST', vat: 0, note: 'We do not hold ' + nm + ' tariff or tax data. Enter duty, VAT/GST and other rates from that country\'s customs authority and check them before you rely on the result. Rates here start at zero on purpose.', bn: nm + '-এর শুল্ক বা করের তথ্য আমাদের কাছে নেই। সেই দেশের কাস্টমস কর্তৃপক্ষ থেকে শুল্ক, ভ্যাট/GST ও অন্যান্য হার নিয়ে বসান এবং ব্যবহারের আগে যাচাই করুন। হার ইচ্ছা করেই শূন্য থেকে শুরু।' }; });
 const cargoCalc = (s) => {
   const cbmPerCarton = (num(s.l)*num(s.w)*num(s.h))/1e6, cartons = Math.ceil(num(s.cartons));
   const cbm = cbmPerCarton*cartons, grossKg = num(s.kg)*cartons, volKg = (num(s.l)*num(s.w)*num(s.h))/6000*cartons;
@@ -77,7 +80,7 @@ registerTool({
     const FIELDS = [
       ['product',()=>t('Product name','পণ্যের নাম'),'t'],
       ['originCountry',()=>t('Origin country','উৎস দেশ'),'t'],
-      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]]],
+      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]].concat(WORLD_DEST.map(x=>[x[0],x[1]+' ('+t('own rates','নিজের হার')+')']))],
       ['incoterm',()=>'Incoterm','sel',Object.keys(LC_INCOTERMS).map(x=>[x,x])],
       ['mode',()=>t('Transport mode','পরিবহন মাধ্যম'),'sel',[['sea-fcl',t('Sea - full container (FCL)','সমুদ্র - পুরো কন্টেইনার (FCL)')],['sea-lcl',t('Sea - shared (LCL)','সমুদ্র - শেয়ারড (LCL)')],['air',t('Air freight','এয়ার ফ্রেইট')],['road',t('Road / courier (per kg)','রোড / কুরিয়ার (কেজি প্রতি)')]]],
       ['qty',()=>t('Quantity (units)','পরিমাণ (ইউনিট)')],
