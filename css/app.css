@@ -128,7 +128,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
   .content{padding:16px 14px 60px}
   #menuBtn{display:inline-flex!important}
 }
-@media print{.sidebar,.topbar,.btnrow,#menuBtn{display:none!important}.content{padding:0}}
+.printonly{display:none}
+@media print{.sidebar,.topbar,.btnrow,#menuBtn,.dlbtn{display:none!important}.content{padding:0}.printonly{display:block!important}}
 
 /* ---------- visual guide ---------- */
 .vcard svg{width:100%;height:auto;display:block;margin:8px 0}
