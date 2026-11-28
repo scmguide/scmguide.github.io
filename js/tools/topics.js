@@ -70,6 +70,20 @@ registerTool({
           q[1].forEach((o, k) => { const b = el('button', 'btn', o); b.style.cssText = 'margin-right:6px;margin-top:4px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer'; b.onclick = () => { fb.textContent = (k === q[2] ? t('Correct. ', 'সঠিক। ') : t('Not quite. ', 'ঠিক নয়। ')) + t(q[3].en, q[3].bn); }; d.append(b); }); d.append(fb); c.append(d); });
         body.append(c);
       });
+      const ex = el('div', 'card'); ex.style.marginTop = '12px'; ex.append(el('h3', '', t('Area exam (self-check)', 'এলাকা পরীক্ষা (নিজে যাচাই)')));
+      ex.append(el('div', 'm', t('All practice questions of this area in one go. It runs in your browser, so it can be cheated and proves nothing to others. Pass mark for the record: 70%.', 'এই এলাকার সব অনুশীলন প্রশ্ন একসাথে। এটি আপনার ব্রাউজারে চলে, তাই ঠকানো যায় এবং অন্যের কাছে কিছু প্রমাণ করে না। রেকর্ডের জন্য পাস নম্বর: ৭০%।')));
+      const qsAll = []; a.lessons.forEach(ls => ls.qs.forEach(q => qsAll.push(q))); const ans = {}; const res = el('div'); res.style.marginTop = '8px';
+      qsAll.forEach((q, qi) => { const d = el('div'); d.style.margin = '8px 0'; d.append(el('div', '', (qi + 1) + '. ' + t(q[0].en, q[0].bn))); q[1].forEach((o, k) => { const lb = el('label', '', ' ' + o); lb.style.marginRight = '12px'; const r = document.createElement('input'); r.type = 'radio'; r.name = 'ex' + qi; r.onchange = () => { ans[qi] = k; }; lb.prepend(r); d.append(lb); }); ex.append(d); });
+      const fin = el('button', 'pill', t('Finish exam', 'পরীক্ষা শেষ')); fin.onclick = () => {
+        let ok = 0; qsAll.forEach((q, i) => { if (ans[i] === q[2]) ok++; }); const pct = Math.round(100 * ok / qsAll.length); res.replaceChildren();
+        res.append(el('div', '', t('Score: ', 'স্কোর: ') + ok + ' / ' + qsAll.length + ' (' + pct + '%)'));
+        if (pct >= 70) { const nm = document.createElement('input'); nm.type = 'text'; nm.maxLength = 80; nm.placeholder = t('Your name for the record', 'রেকর্ডের জন্য আপনার নাম'); nm.style.cssText = 'padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:6px 6px 0 0';
+          store.get('cert_inputs', {}).then(v => { if (v && v.name) nm.value = v.name; });
+          const mk = k => { const b = el('button', 'pill', t('Certificate of Completion ' + k.toUpperCase(), 'Certificate of Completion ' + k.toUpperCase())); b.style.marginRight = '6px'; b.onclick = async () => { if (!nm.value.trim()) { nm.focus(); return; } const v = await store.get('cert_inputs', {}); v.name = nm.value.trim(); store.set('cert_inputs', v); window.SCMCert.download({ name: nm.value.trim(), course: a.n.en + ' (self-study lessons)', score: ok + ' / ' + qsAll.length + ' (' + pct + '%)', extra: '', date: window.SCMCert.today() }, k); }; return b; };
+          res.append(el('div', 'm', t('Passed the self-check. You can make a self-study Certificate of Completion. The name stays on this device.', 'স্ব-যাচাই পাস। আপনি নিজে-পড়ার Certificate of Completion বানাতে পারেন। নাম এই ডিভাইসেই থাকে।')), nm, mk('png'), mk('pdf'));
+        } else res.append(el('div', 'm', t('Below 70%. Re-read the lessons and try again.', '৭০%-এর নিচে। পাঠ আবার পড়ে চেষ্টা করুন।')));
+      };
+      ex.append(fin, res); body.append(ex);
     };
     onLangChange(paint); paint(); root.append(wrap);
   }
