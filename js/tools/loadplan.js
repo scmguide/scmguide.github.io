@@ -31,6 +31,8 @@ function bestFit(L, W, H, a, b, c, upright) {
   return best;
 }
 
+window.SCMPack = { floorBest, bestFit, fl };
+
 function select(opts, val, onchange) {
   const s = el('select');
   opts.forEach(([v, l]) => { const o = el('option', '', l); o.value = v; if (String(v) === String(val)) o.selected = true; s.append(o); });

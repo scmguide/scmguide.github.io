@@ -3,12 +3,14 @@
 (async function () {
   await initLang(); await initTheme();
   const nav = $('#nav'), content = $('#content'), pageTitle = $('#pageTitle');
-  const order = ['dashboard','landed','hs','cbm','loadplan','pallet','freight','compare','demurrage','inventory','formulas','units','incoterms','checklist','guide','glossary','news'];
+  const order = ['dashboard','visual','landed','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','compare','demurrage','inventory','formulas','units','incoterms','checklist','guide','glossary','news'];
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
-    $('#sideFoot').textContent = 'v1.1 · ' + t('Free forever. No ads. No data collection.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। তথ্য সংগ্রহ নেই।');
-    $('#langBtn').replaceChildren(iconEl('globe',15), document.createTextNode(' ' + (LANG === 'en' ? 'বাংলা' : 'English')));
+    $('#sideFoot').textContent = 'v1.2 · ' + t('Free forever. No ads. No data collection.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। তথ্য সংগ্রহ নেই।');
+    const sel = $('#langSel'); sel.replaceChildren(); LANGS.forEach(l => { const o = el('option', '', l[1] + (l[2] === 'machine' ? ' (auto)' : '')); o.value = l[0]; if (l[0] === LANG) o.selected = true; sel.append(o); });
+    const note = $('#langNote'); const m = LANGS.find(l => l[0] === LANG);
+    if (m && m[2] === 'machine') { note.hidden = false; note.textContent = t('Menu and titles are machine-translated and may contain mistakes. Calculators and long texts are in English.') + ' (' + m[3] + ')'; } else note.hidden = true;
     $('#themeBtn').replaceChildren(THEME === 'light' ? iconEl('moon',15) : iconEl('sun',15), document.createTextNode(' ' + (THEME === 'light' ? t('Dark','ডার্ক') : t('Light','লাইট'))));
   }
   function paintNav(active) {
@@ -29,7 +31,7 @@
     await tl.render(content);
     window.scrollTo(0, 0);
   }
-  $('#langBtn').onclick = async () => { await setLang(LANG === 'en' ? 'bn' : 'en'); };
+  $('#langSel').onchange = async (e) => { await setLang(e.target.value); };
   $('#themeBtn').onclick = async () => { await setTheme(THEME === 'light' ? 'dark' : 'light'); };
   $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
   onLangChange(() => { paintStatic(); route(); });

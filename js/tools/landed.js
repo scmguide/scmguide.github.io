@@ -8,6 +8,9 @@ const DEST = {
   BD: { name:'Bangladesh', vatLabel:'VAT', vat:15, note:'Customs Duty + Regulatory Duty + Supplementary Duty + VAT 15% + Advance Income Tax 5%. Cascade used here: CD and RD on customs value, SD on value+CD+RD, VAT on value+CD+RD+SD (commonly used method; source: trade.gov Bangladesh import tariffs, NBR VAT FAQ, 2026). Confirm per HS code with NBR / Bangladesh Customs and your C&F agent.', bn:'কাস্টমস ডিউটি + রেগুলেটরি ডিউটি + সাপ্লিমেন্টারি ডিউটি + ভ্যাট ১৫% + অ্যাডভান্স ইনকাম ট্যাক্স ৫%। হার প্রতি বাজেটে বদলায় - HS কোড অনুযায়ী NBR / বাংলাদেশ কাস্টমস ও আপনার C&F এজেন্টের কাছে নিশ্চিত করুন।' },
   MY: { name:'Malaysia', vatLabel:'Sales tax (SST)', vat:10, note:'Sales tax on (CIF + import duty + excise). Standard 10%, reduced 5% for listed goods (Malaysia Customs MySST / JKDM). Import duty depends on the HS code - check the MySST tariff finder. Goods RM500 or less sold online from overseas carry the 10% low-value goods tax.', bn:'(CIF + ইমপোর্ট ডিউটি + এক্সাইজ) -এর ওপর সেলস ট্যাক্স। স্ট্যান্ডার্ড ১০%, তালিকাভুক্ত পণ্যে ৫% (মালয়েশিয়া কাস্টমস MySST / JKDM)। ইমপোর্ট ডিউটি HS কোডভেদে ভিন্ন - MySST ট্যারিফ দেখুন।' },
   EU: { name:'European Union', vatLabel:'VAT', vat:19, note:'VAT on customs value + duty + costs up to the first EU destination. Standard VAT rates are as of Jan 2026 (source: Tax Foundation EU VAT rates). Duty follows the EU TARIC per HS code. Preferential origin not applied.', bn:'কাস্টমস মূল্য + ডিউটি + প্রথম EU গন্তব্য পর্যন্ত খরচের ওপর ভ্যাট। ডিউটি HS কোড অনুযায়ী EU TARIC।' },
+  IT: { name:'Italy', vatLabel:'IVA (import VAT)', vat:22, note:'Italy: import IVA at the ordinary rate of 22% (Agenzia delle Entrate) on customs value + duty + costs up to the first Italian destination. Reduced IVA rates apply to some goods. Duty follows the EU TARIC (EU customs tariff) by HS code and origin; customs clearance goes through Agenzia delle Dogane e dei Monopoli (ADM). Check Access2Markets and ADM before you commit.', bn:'ইতালি: সাধারণ হারে ২২% আমদানি IVA (Agenzia delle Entrate), কাস্টমস মূল্য + ডিউটি + প্রথম ইতালীয় গন্তব্য পর্যন্ত খরচের ওপর। কিছু পণ্যে কম হার। ডিউটি EU TARIC অনুযায়ী (HS কোড ও উৎস)। Access2Markets ও ADM-এ নিশ্চিত করুন।' },
+  CA: { name:'Canada', vatLabel:'GST', vat:5, note:'Canada: duty is charged on the value for duty (price paid, normally without international freight and insurance, CBSA). Federal GST 5% applies to value + duty (HST or provincial tax may add more by province; edit the rate). Duty follows the Customs Tariff by HS code and origin; trade agreements can lower it.', bn:'কানাডা: ডিউটি হয় value for duty-এর ওপর (সাধারণত আন্তর্জাতিক ফ্রেইট ও বীমা ছাড়া, CBSA)। মূল্য + ডিউটির ওপর ফেডারেল GST ৫% (প্রদেশভেদে HST/প্রাদেশিক কর বেশি হতে পারে; হার বদলান)।' },
+  CN: { name:'China', vatLabel:'Import VAT', vat:13, note:'China: duty and taxes are calculated on CIF value. Import VAT = (CIF + duty + consumption tax) x rate; rates are 13%, 9% or lower by goods (MOFCOM trade-practice page, data to Dec 2024; check China Customs for your HS code). Duty follows the MFN/general/provisional rates in the China Customs tariff query.', bn:'চীন: শুল্ক ও কর CIF মূল্যে হিসাব হয়। আমদানি VAT = (CIF + শুল্ক + ভোগ কর) x হার; পণ্যভেদে ১৩%, ৯% বা কম (MOFCOM)। আপনার HS কোডের জন্য China Customs দেখুন।' },
   GB: { name:'United Kingdom', vatLabel:'Import VAT', vat:20, note:'Import VAT 20% on customs value + duty + incidental costs to first UK destination (gov.uk). Duty follows the UK Global Tariff per HS code.', bn:'কাস্টমস মূল্য + ডিউটি + প্রথম UK গন্তব্য পর্যন্ত খরচের ওপর ২০% ইমপোর্ট ভ্যাট (gov.uk)। ডিউটি UK Global Tariff অনুযায়ী।' },
   SG: { name:'Singapore', vatLabel:'GST', vat:9, note:'GST 9% on customs value + duties (IRAS / Singapore Customs). Most goods carry no duty; dutiable: liquor, tobacco, motor vehicles, petroleum.', bn:'কাস্টমস মূল্য + ডিউটির ওপর GST ৯% (IRAS / সিঙ্গাপুর কাস্টমস)। বেশিরভাগ পণ্যে ডিউটি নেই।' },
   AE: { name:'United Arab Emirates', vatLabel:'VAT', vat:5, note:'Customs duty mostly 5% of CIF (u.ae); VAT 5% on CIF + duty. Free-zone and GCC rules differ.', bn:'বেশিরভাগ পণ্যে CIF-এর ৫% শুল্ক (u.ae); CIF + ডিউটির ওপর ভ্যাট ৫%।' },
@@ -37,10 +40,11 @@ function buildLines(s){
   const cv = L.reduce((a,x)=>a+x.amount,0);
   add('cv',t('Customs value (CIF basis, subtotal)','কাস্টমস মূল্য (CIF ভিত্তি, সাবটোটাল)'),cv,t('Goods + origin + freight + insurance you pay','আপনার দেওয়া পণ্য + মূল খরচ + ফ্রেইট + বীমা'),'sub');
   const usCv = L[0].amount + L[1].amount;
-  const dutyBase = s.dest==='US'? usCv : cv;
+  const fobBasis = s.dest==='US'||s.dest==='CA';
+  const dutyBase = fobBasis? usCv : cv;
   const duty = dutyBase*num(s.duty)/100;
   let vatBase = cv+duty;
-  add('duty',t('Import / customs duty','ইমপোর্ট / কাস্টমস ডিউটি'),duty,`${num(s.duty)}% ${t('of','-এর')} ${s.dest==='US'?t('goods value','পণ্যের মূল্য'):t('customs value','কাস্টমস মূল্য')} (HS)`,'tax');
+  add('duty',t('Import / customs duty','ইমপোর্ট / কাস্টমস ডিউটি'),duty,`${num(s.duty)}% ${t('of','-এর')} ${fobBasis?t('goods value','পণ্যের মূল্য'):t('customs value','কাস্টমস মূল্য')} (HS)`,'tax');
   if (s.dest==='BD'){ const rd=cv*num(s.rd)/100, sd=(cv+duty+rd)*num(s.sd)/100;
     add('rd',t('Regulatory duty (RD)','রেগুলেটরি ডিউটি (RD)'),rd,`${num(s.rd)}% ${t('of customs value','কাস্টমস মূল্যের')}`,'tax');
     add('sd',t('Supplementary duty (SD)','সাপ্লিমেন্টারি ডিউটি (SD)'),sd,`${num(s.sd)}% ${t('of (value + CD + RD)','(মূল্য + CD + RD)-এর')}`,'tax'); vatBase = cv+duty+rd+sd; }
@@ -53,7 +57,8 @@ function buildLines(s){
   add('thc',t('Port, terminal and D/O fees at destination','গন্তব্য বন্দর, টার্মিনাল ও D/O ফি'),num(s.thc),t('Your estimate','আপনার অনুমান'),'dest');
   add('broker',t('Customs broker / C&F agent fee','কাস্টমস ব্রোকার / C&F এজেন্ট ফি'),num(s.broker),t('Your estimate','আপনার অনুমান'),'dest');
   add('inland',t('Inland delivery to your address','অভ্যন্তরীণ ডেলিভারি'),num(s.inland),t('Your estimate','আপনার অনুমান'),'dest');
-  if (s.dest==='EU'||s.dest==='GB') vatBase += num(s.inland);
+  if (s.dest==='CA') vatBase = usCv+duty;
+  if (s.dest==='EU'||s.dest==='GB'||s.dest==='IT') vatBase += num(s.inland);
   if (s.dest!=='US'||num(s.vat)>0) add('vat',`${DEST[s.dest].vatLabel} (${num(s.vat)}%)`,vatBase*num(s.vat)/100,`${num(s.vat)}% ${t('of','-এর')} ${money(vatBase)}`,'tax');
   if (s.dest==='BD') add('ait',t('Advance Income Tax (AIT)','অ্যাডভান্স ইনকাম ট্যাক্স (AIT)'),cv*num(s.ait)/100,`${num(s.ait)}% ${t('of customs value, usually adjustable','কাস্টমস মূল্যের, সাধারণত সমন্বয়যোগ্য')}`,'tax');
   add('other',t('Other (storage, demurrage, inspection, certificates)','অন্যান্য (স্টোরেজ, ডেমারেজ, পরীক্ষা, সনদ)'),num(s.otherCost),t('Your estimate','আপনার অনুমান'),'dest');
@@ -72,7 +77,7 @@ registerTool({
     const FIELDS = [
       ['product',()=>t('Product name','পণ্যের নাম'),'t'],
       ['originCountry',()=>t('Origin country','উৎস দেশ'),'t'],
-      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]]],
+      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]]],
       ['incoterm',()=>'Incoterm','sel',Object.keys(LC_INCOTERMS).map(x=>[x,x])],
       ['mode',()=>t('Transport mode','পরিবহন মাধ্যম'),'sel',[['sea-fcl',t('Sea - full container (FCL)','সমুদ্র - পুরো কন্টেইনার (FCL)')],['sea-lcl',t('Sea - shared (LCL)','সমুদ্র - শেয়ারড (LCL)')],['air',t('Air freight','এয়ার ফ্রেইট')],['road',t('Road / courier (per kg)','রোড / কুরিয়ার (কেজি প্রতি)')]]],
       ['qty',()=>t('Quantity (units)','পরিমাণ (ইউনিট)')],

@@ -1,15 +1,27 @@
 /* Bilingual UI state: English + Bangla. t(en, bn) picks by current language. */
 'use strict';
 let LANG = 'en';
-const t = (en, bn) => (LANG === 'bn' && bn ? bn : en);
+const t = (en, bn) => {
+  if (LANG === 'bn' && bn) return bn;
+  if (LANG !== 'en' && LANG !== 'bn' && DICT[LANG] && DICT[LANG][en]) return DICT[LANG][en];
+  return en;
+};
+const RTL = ['ar'];
+function applyLangAttrs() { document.documentElement.lang = LANG; document.documentElement.dir = RTL.includes(LANG) ? 'rtl' : 'ltr'; }
+function detectLang() {
+  const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+  for (const p of prefs) { const c = String(p).toLowerCase().split('-')[0]; if (LANGS.some(l => l[0] === c)) return c; }
+  return 'en';
+}
 const langListeners = [];
 const onLangChange = (fn) => langListeners.push(fn);
 async function initLang() {
-  LANG = await store.get('lang', 'en');
-  document.documentElement.lang = LANG;
+  LANG = await store.get('lang', null);
+  if (!LANG || !LANGS.some(l => l[0] === LANG)) LANG = detectLang();
+  applyLangAttrs();
 }
 async function setLang(l) {
-  LANG = l; document.documentElement.lang = l;
+  LANG = l; applyLangAttrs();
   await store.set('lang', l);
   langListeners.forEach((f) => { try { f(l); } catch (e) { console.error(e); } });
 }

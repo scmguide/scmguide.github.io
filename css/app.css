@@ -129,3 +129,41 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
   #menuBtn{display:inline-flex!important}
 }
 @media print{.sidebar,.topbar,.btnrow,#menuBtn{display:none!important}.content{padding:0}}
+
+/* ---------- visual guide ---------- */
+.vcard svg{width:100%;height:auto;display:block;margin:8px 0}
+.vcard .drawwrap{width:var(--w,100%);min-width:120px}
+.cont-svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.rowtop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rowtop .badge{width:48px;height:34px;flex:0 0 48px;margin:0}
+.cty .rowtop{justify-content:flex-start}
+.chip{background:var(--chip);color:var(--acc);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.vtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.vtab td{color:var(--mute);padding:4px 0;border-bottom:1px solid var(--line)}
+.vtab th{text-align:right;padding:4px 0;border-bottom:1px solid var(--line)}
+.steps{margin:8px 0 0;padding-left:20px;font-size:13.5px}.steps li{margin:4px 0}
+.wavepath{animation:wave 4s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.shipbob{animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.craneload{animation:lift 5s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translate(0,40px)}40%,60%{transform:translate(0,0)}50%{transform:translate(0,0)}}
+.wheel{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drive{animation:drive 2.4s ease-in-out infinite}
+@keyframes drive{50%{transform:translateX(3px)}}
+.snow{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* hero scene */
+.hero.scene{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center;background:linear-gradient(135deg,#06283d 0%,#0e7490 55%,#14b8a6 100%);box-shadow:0 12px 40px rgba(14,116,144,.35)}
+.hero.scene::before,.hero.scene::after{display:none}
+.hero.scene .art svg{width:100%;height:auto;display:block;color:#fff;--ink:#e6f6ff;--panel:#0b3550;--chip:#0f4a68;--mute:#9fd4e6;--acc:#5eead4;--acc2:#22d3ee;--warm:#fbbf24}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 11px;font-size:12px;backdrop-filter:blur(4px)}
+.tool-card{position:relative;overflow:hidden}
+.tool-card:hover{box-shadow:0 10px 30px rgba(20,184,166,.25);border-color:var(--acc)}
+.card{transition:box-shadow .2s}
+@media (max-width:700px){.hero.scene{grid-template-columns:1fr}.content{padding:16px 14px 50px}}
+select.pill{appearance:auto;color:var(--ink);cursor:pointer;max-width:170px}
+[dir="rtl"] .nav button{text-align:right}

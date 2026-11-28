@@ -16,9 +16,13 @@ registerTool({
   blurb:['',''],
   async render(root){
     const wrap=el('div');
-    const hero=el('div','hero');
-    hero.append(el('h2','',t('Free supply chain toolkit','ফ্রি সাপ্লাই চেইন টুলকিট')));
-    hero.append(el('p','',t('Landed cost, HS codes, container load planner, pallets, freight, demurrage, inventory, quote compare and every working formula - private, free, in Bangla and English. Bangladesh and Malaysia first.','ল্যান্ডেড কস্ট, এইচএস কোড, সিবিএম, ফ্রেইট, ডেমারেজ এবং সব কার্যকর ফর্মুলা - অফলাইন, প্রাইভেট, বাংলা ও ইংরেজিতে। বাংলাদেশ ও মালয়েশিয়া আগে।')));
+    const hero=el('div','hero scene');
+    const txt=el('div');
+    txt.append(el('h2','',t('Free supply chain toolkit','ফ্রি সাপ্লাই চেইন টুলকিট')));
+    txt.append(el('p','',t('Landed cost, containers, pallets and trucks, LDM, road rules, checklists, inventory and every working formula. Private, free, no ads, for Bangladesh, Malaysia, Europe (Italy), USA, Canada and China.','ল্যান্ডেড কস্ট, কন্টেইনার, প্যালেট ও ট্রাক, LDM, সড়ক নিয়ম, চেকলিস্ট, ইনভেন্টরি ও সব ফর্মুলা। প্রাইভেট, ফ্রি, বিজ্ঞাপন নেই। বাংলাদেশ, মালয়েশিয়া, ইউরোপ (ইতালি), যুক্তরাষ্ট্র, কানাডা ও চীনের জন্য।')));
+    const tg=el('div','tags'); ['Containers','Ships','Trucks','CMR','Cold chain'].forEach(x=>tg.append(el('span','',x))); txt.append(tg);
+    const art=el('div','art'); art.append(window.SCMArt.quay());
+    hero.append(txt,art);
     wrap.append(hero);
     const grid=el('div','grid c3');
     TOOLS.filter(x=>x.id!=='dashboard').forEach(x=>{
