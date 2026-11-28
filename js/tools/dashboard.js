@@ -18,9 +18,9 @@ registerTool({
     const wrap=el('div');
     const hero=el('div','hero scene');
     const txt=el('div');
-    txt.append(el('h2','',t('Free supply chain toolkit','ফ্রি সাপ্লাই চেইন টুলকিট')));
-    txt.append(el('p','',t('Landed cost, containers, pallets and trucks, LDM, road rules, checklists, inventory and every working formula. Private, free, no ads, for Bangladesh, Malaysia, Europe (Italy), USA, Canada and China.','ল্যান্ডেড কস্ট, কন্টেইনার, প্যালেট ও ট্রাক, LDM, সড়ক নিয়ম, চেকলিস্ট, ইনভেন্টরি ও সব ফর্মুলা। প্রাইভেট, ফ্রি, বিজ্ঞাপন নেই। বাংলাদেশ, মালয়েশিয়া, ইউরোপ (ইতালি), যুক্তরাষ্ট্র, কানাডা ও চীনের জন্য।')));
-    const tg=el('div','tags'); ['Containers','Ships','Trucks','CMR','Cold chain'].forEach(x=>tg.append(el('span','',x))); txt.append(tg);
+    txt.append(el('h2','',t('Free global supply chain toolkit','ফ্রি গ্লোবাল সাপ্লাই চেইন টুলকিট')));
+    txt.append(el('p','',t('For any country: route cost estimates by sea, air, rail and road, landed cost, currency rates, containers, pallets and trucks, road rules, checklists, inventory, formulas and free lessons. Private, free, no ads.','যেকোনো দেশের জন্য: সমুদ্র, আকাশ, রেল ও সড়কে রুট খরচ অনুমান, ল্যান্ডেড কস্ট, মুদ্রার রেট, কন্টেইনার, প্যালেট ও ট্রাক, সড়ক নিয়ম, চেকলিস্ট, ইনভেন্টরি, ফর্মুলা ও ফ্রি পাঠ। ব্যক্তিগত, ফ্রি, বিজ্ঞাপন নেই।')));
+    const tg=el('div','tags'); ['Any country','Sea','Air','Rail','Road','Currencies','Lessons'].forEach(x=>tg.append(el('span','',x))); txt.append(tg);
     const art=el('div','art'); art.append(window.SCMArt.quay());
     hero.append(txt,art);
     wrap.append(hero);
