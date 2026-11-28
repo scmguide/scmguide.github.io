@@ -1,0 +1,5 @@
+Fonts bundled with SCM Guide (served from this site, no outside requests). Latin subsets only.
+Fraunces, Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces), SIL Open Font License 1.1.
+Manrope, Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope), SIL Open Font License 1.1.
+Font files obtained from Fontsource packages (https://fontsource.org), which redistribute the original OFL fonts.
+Bangla text uses the visitor's own system Bengali font.

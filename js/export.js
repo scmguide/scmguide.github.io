@@ -34,7 +34,7 @@ function cardText(svg) { const root = document.getElementById('content'); const 
   const merged = []; let cur = ''; bits.forEach(b => { if ((cur + ' | ' + b).length > 110) { merged.push(cur); cur = b; } else cur = cur ? cur + ' | ' + b : b; }); if (cur) merged.push(cur); return merged.slice(0, 12); }
 function addButtons(content) {
   content.querySelectorAll('svg').forEach(svg => {
-    if (svg.closest('.hero') || svg.classList.contains('ic') || svg._dl || !svg.getAttribute('viewBox')) return; const vb = svg.getAttribute('viewBox').split(/\s+/).map(Number); if (!(vb[2] > 150 && vb[3] > 60)) return;
+    if (svg.closest('.hero') || svg.closest('.dash') || svg.classList.contains('equip') || svg.classList.contains('ic') || svg._dl || !svg.getAttribute('viewBox')) return; const vb = svg.getAttribute('viewBox').split(/\s+/).map(Number); if (!(vb[2] > 100 && vb[3] > 30)) return;
     svg._dl = true; const b = document.createElement('button'); b.textContent = t('Download picture (PNG, with numbers)', 'ছবি ডাউনলোড (PNG, সংখ্যাসহ)'); b.style.cssText = 'margin:8px 6px 0 0;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:13px'; b.className = 'dlbtn';
     b.onclick = async () => { try { const title = document.getElementById('pageTitle').textContent; const blob = await svgToPng(svg, title, cardText(svg)); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'scm-guide-' + (location.hash.replace('#/', '') || 'result') + '-' + localDate() + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch (e) { b.textContent = t('PNG failed on this browser. Use PDF/Print.', 'এই ব্রাউজারে PNG হয়নি। PDF/প্রিন্ট ব্যবহার করুন।'); } };
     svg.insertAdjacentElement('afterend', b);
@@ -48,7 +48,5 @@ window.initExport = function (content) {
   const b = document.createElement('b'); b.textContent = BRAND + ' | ' + URLTXT; const s = document.createElement('div'); s.textContent = document.getElementById('pageTitle').textContent + ' | Made ' + stamp(); hd.append(b, s); content.prepend(hd);
   const ft = document.createElement('div'); ft.className = 'printonly'; ft.style.cssText = 'border-top:1px solid #999;margin-top:14px;padding-top:6px;font-size:12px'; ft.textContent = COPY + ' ' + NOTE + ' Made ' + stamp(); content.append(ft);
   let pend = false; obs = new MutationObserver(() => { if (pend) return; pend = true; setTimeout(() => { pend = false; addButtons(content); }, 200); }); obs.observe(content, { childList: true, subtree: true }); addButtons(content);
-  if (!document.getElementById('pdfBtn')) { const p = document.createElement('button'); p.id = 'pdfBtn'; p.className = 'pill'; p.onclick = () => window.print(); document.getElementById('langSel').before(p); }
-  document.getElementById('pdfBtn').textContent = t('PDF / Print', 'PDF / প্রিন্ট');
 };
 })();
