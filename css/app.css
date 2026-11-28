@@ -129,7 +129,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
   #menuBtn{display:inline-flex!important}
 }
 .printonly{display:none}
-@media print{.sidebar,.topbar,.btnrow,#menuBtn,.dlbtn{display:none!important}.content{padding:0}.printonly{display:block!important}}
+@media print{.sidebar,.topbar,.btnrow,#menuBtn,.dlbtn{display:none!important}.content{padding:0}.printonly{display:block!important}.card,table.tbl tr,svg{break-inside:avoid;page-break-inside:avoid}h3{break-after:avoid;page-break-after:avoid}svg{max-width:100%!important}body{background:#fff!important}.card{box-shadow:none!important;border:1px solid #cbd5e1!important}.app,.main{display:block!important;margin:0!important}}
 
 /* ---------- visual guide ---------- */
 .vcard svg{width:100%;height:auto;display:block;margin:8px 0}
