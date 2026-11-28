@@ -92,7 +92,7 @@ registerTool({
         const code = el('code', '', x[0]); code.style.cssText = 'display:block;overflow-x:auto;padding:8px;border-radius:8px;background:rgba(127,127,127,.12)';
         c.append(el('h3', '', LANG === 'bn' ? x[2] : x[1]), code);
         const b = el('div', 'm', P(BADGE[x[3]][0], BADGE[x[3]][1])); b.style.marginTop = '6px'; c.append(b);
-        const cp = el('button', 'btn', P('Copy', 'কপি')); cp.style.marginTop = '6px';
+        const cp = el('button', 'btn', P('Copy', 'কপি')); cp.style.cssText = 'margin-top:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer';
         cp.onclick = async () => { try { await navigator.clipboard.writeText(x[0]); cp.textContent = P('Copied', 'কপি হয়েছে'); } catch (e) { cp.textContent = P('Select and copy by hand', 'হাতে সিলেক্ট করে কপি করুন'); } };
         c.append(cp); out.append(c);
       });
