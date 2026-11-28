@@ -21,6 +21,8 @@ registerTool({
     txt.append(el('h2','',t('Free global supply chain toolkit','ফ্রি গ্লোবাল সাপ্লাই চেইন টুলকিট')));
     txt.append(el('p','',t('For any country: route cost estimates by sea, air, rail and road, landed cost, currency rates, containers, pallets and trucks, road rules, checklists, inventory, formulas and free lessons. Private, free, no ads.','যেকোনো দেশের জন্য: সমুদ্র, আকাশ, রেল ও সড়কে রুট খরচ অনুমান, ল্যান্ডেড কস্ট, মুদ্রার রেট, কন্টেইনার, প্যালেট ও ট্রাক, সড়ক নিয়ম, চেকলিস্ট, ইনভেন্টরি, ফর্মুলা ও ফ্রি পাঠ। ব্যক্তিগত, ফ্রি, বিজ্ঞাপন নেই।')));
     const tg=el('div','tags'); ['Any country','Sea','Air','Rail','Road','Currencies','Lessons'].forEach(x=>tg.append(el('span','',x))); txt.append(tg);
+    const nC=(typeof WORLD_C!=='undefined')?WORLD_C.length:0, nF=(typeof FX_SNAPSHOT!=='undefined'&&FX_SNAPSHOT.rates)?Object.keys(FX_SNAPSHOT.rates).length:0, nT=TOOLS.length;
+    if(nC&&nF){const st=el('p','m',t('At a glance: '+nT+' tools and pages, '+nC+' countries and territories in the route tool, '+nF+' currencies, English and Bangla. Free, no ads, no data collected.','এক নজরে: '+nT+'টি টুল ও পেজ, রুট টুলে '+nC+'টি দেশ ও অঞ্চল, '+nF+'টি মুদ্রা, ইংরেজি ও বাংলা। বিনামূল্যে, বিজ্ঞাপন নেই, কোনো ডেটা সংগ্রহ নেই।'));st.style.cssText='margin-top:10px;font-weight:600';txt.append(st);}
     const art=el('div','art'); art.append(window.SCMArt.quay());
     hero.append(txt,art);
     wrap.append(hero);
