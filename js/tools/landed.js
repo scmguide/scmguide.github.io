@@ -137,7 +137,7 @@ registerTool({
       const head=el('h3','',t('Cost lines - click any amount to edit','খরচের লাইন - যেকোনো অঙ্কে ক্লিক করে বদলান'));
       head.style.margin='18px 0 8px'; linesBox.append(head);
       CUR.forEach(l=>{
-        const row=el('div','line-edit'+(l.group==='sub'?' subtotal':''));
+        const row=el('div','line-edit'+(l.group==='sub'?' subtotal':'')); row.dataset.grp=l.group; row.dataset.lid=l.id;
         const lbl=el('div','lbl'); lbl.append(el('b','',l.label), el('span','',l.note));
         row.append(lbl);
         if(l.group==='sub'){ row.append(el('b','tot',money(l.amount))); }
