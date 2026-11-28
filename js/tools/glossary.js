@@ -1,10 +1,10 @@
-/* Glossary: 48 supply chain terms in Bangla + English, searchable. */
+/* Glossary: 74 supply chain terms in Bangla + English, searchable. */
 'use strict';
 (function () {
 registerTool({
   id:'glossary', icon:'book',
   title:['Glossary (Bangla + English)','শব্দকোষ (বাংলা + English)'],
-  blurb:['48 working supply chain terms explained in Bangla and English.','৪৮টি কার্যকর সাপ্লাই চেইন শব্দের বাংলা ও ইংরেজি ব্যাখ্যা।'],
+  blurb:['74 working supply chain terms explained in Bangla and English.','৭৪টি কার্যকর সাপ্লাই চেইন শব্দের বাংলা ও ইংরেজি ব্যাখ্যা।'],
   async render(root){
     const wrap=el('div');
     const sb=el('div','searchbig'); sb.append(iconEl('search',18));

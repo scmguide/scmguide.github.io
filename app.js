@@ -3,7 +3,7 @@
 (async function () {
   await initLang(); await initTheme();
   const nav = $('#nav'), content = $('#content'), pageTitle = $('#pageTitle');
-  const order = ['dashboard','visual','landed','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','compare','demurrage','inventory','formulas','units','incoterms','checklist','guide','learn','glossary','news'];
+  const order = ['dashboard','visual','landed','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','compare','demurrage','inventory','formulas','units','incoterms','checklist','guide','learn','concepts','cookbook','cutoff','glossary','news'];
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
