@@ -22,7 +22,7 @@ const GROUPS = [
  ['Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
  ['Trade and customs','ট্রেড ও কাস্টমস',['hs','incoterms','checklist','cutoff']],
  ['Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','formulas','units','glossary','news']],
- ['Learn','শিখুন',['learn','guide','concepts','topics','certificate','cookbook']]
+ ['Learn','শিখুন',['learn','guide','concepts','topics','cookbook']]
 ];
 const FEATURED = [
  ['landed','container','c1'],['route','ship','c2'],['loadplan','crane','c3'],['truckload','truck','c4'],['pallet','forklift','c5'],['compare','racks','c6']
@@ -76,7 +76,7 @@ registerTool({
     const mapBox=el('div','mapbox'); const info=el('div','mapinfo'); info.setAttribute('aria-live','polite');
     info.append(el('b','',t('Tap a port on the map','মানচিত্রে একটি বন্দরে ট্যাপ করুন')), el('span','',t('Illustrative major hubs and lanes. Not live ship data and not carrier schedules.','উদাহরণ হিসেবে প্রধান হাব ও লেন। লাইভ জাহাজের তথ্য বা ক্যারিয়ার সময়সূচি নয়।')));
     const draw=()=>{ mapBox.replaceChildren(worldMap(i=>{ info.replaceChildren(el('b','',HUBS[i][0]+' - '+t(['China','South Korea','Singapore','Malaysia','Bangladesh','Sri Lanka','India','UAE','Egypt','Italy','Netherlands','USA','USA','Brazil','South Africa'][i],HUBS[i][1])), el('span','',t(HUBNOTE[i],HUBNOTE_BN[i]))); const rb=el('button','hbtn g sm',t('Estimate a route cost','রুট খরচ হিসাব করুন')); rb.onclick=()=>go('route'); info.append(rb); }), info); };
-    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261129r'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
+    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261129s'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
     hero.append(txt,mapBox);
     wrap.append(hero);
     /* stats */
@@ -88,7 +88,7 @@ registerTool({
     FEATURED.forEach(([id,ic,cl])=>{ const x=getTool(id); if(!x) return; const c=el('button','fcard '+cl); const ico=el('span','fic'); ico.append(window.SCMEquip(ic,44)); const tx=el('span','ftx'); tx.append(el('b','',t(x.title[0],x.title[1])), el('span','',t(x.blurb[0],x.blurb[1]))); const ar=el('span','far','→'); c.append(ico,tx,ar); c.onclick=()=>go(id); fg.append(c); });
     wrap.append(fg);
     /* learn band */
-    const lb=el('section','learnband'); const li=el('span','lbi'); li.append(window.SCMEquip('book',54)); const lt=el('div','lbt'); lt.append(el('h3','',t('Learn supply chain, step by step','ধাপে ধাপে সাপ্লাই চেইন শিখুন')), el('p','',t('Short lessons with quizzes for procurement, planning, logistics, freight and trade, and quality. Finish an area to download a Certificate of Completion (self-study, not accredited).','ক্রয়, পরিকল্পনা, লজিস্টিকস, ফ্রেইট ও বাণিজ্য এবং মান: ছোট পাঠ ও কুইজ। একটি এলাকা শেষ করে সম্পন্নের সার্টিফিকেট নামান (নিজে শেখা, স্বীকৃত নয়)।')));
+    const lb=el('section','learnband'); const li=el('span','lbi'); li.append(window.SCMEquip('book',54)); const lt=el('div','lbt'); lt.append(el('h3','',t('Learn supply chain, step by step','ধাপে ধাপে সাপ্লাই চেইন শিখুন')), el('p','',t('Short lessons with quizzes for procurement, planning, logistics, freight and trade, and quality. Pass an area exam (70%) to get a self-study Certificate of Completion (not accredited).','ক্রয়, পরিকল্পনা, লজিস্টিকস, ফ্রেইট ও বাণিজ্য এবং মান: ছোট পাঠ ও কুইজ। একটি এলাকা শেষ করে সম্পন্নের সার্টিফিকেট নামান (নিজে শেখা, স্বীকৃত নয়)।')));
     const lbb=el('button','hbtn p',t('Start learning','শেখা শুরু করুন')); lbb.onclick=()=>go('learn'); lb.append(li,lt,lbb); wrap.append(lb);
     /* all tools by group */
     wrap.append(el('h3','sec',t('All tools','সব টুল')));

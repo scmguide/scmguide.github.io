@@ -205,7 +205,7 @@ async function tabExam(box) {
         const nm = el('input'); nm.placeholder = t('Your name (optional, stays on this page)', 'আপনার নাম (ঐচ্ছিক, এই পেজেই থাকে)'); nm.style.cssText = 'width:100%;margin:6px 0';
         const nmShow = el('div'); nm.oninput = () => { nmShow.textContent = nm.value.slice(0, 60); };
         rec.append(el('h3', '', t('Global SCM Guide practice completion record (non-accredited)', 'Global SCM Guide অনুশীলন সমাপ্তির রেকর্ড (অস্বীকৃত)')), nm, nmShow, el('div', '', t('Final practice exam: ', 'ফাইনাল অনুশীলন পরীক্ষা: ') + score + ' / ' + qs.length + ' (' + pct + '%) - ' + new Date().toLocaleDateString()), el('div', 'notebox', t('This is a self-check record from a free practice exam taken in a web page. It is NOT an accredited certificate, is not issued by any university, board or professional body, cannot be verified by anyone, and is not equal to any ASCM, CIPS, ISM or other credential. Do not present it as a qualification.', 'এটি ওয়েব পেজে নেওয়া ফ্রি অনুশীলন পরীক্ষার নিজে-যাচাই রেকর্ড। এটি স্বীকৃত সনদ নয়, কোনো বিশ্ববিদ্যালয়, বোর্ড বা পেশাদার সংস্থা দেয়নি, কেউ এটি যাচাই করতে পারে না, এবং ASCM, CIPS, ISM বা অন্য কোনো সনদের সমান নয়। এটিকে যোগ্যতা হিসেবে দেখাবেন না।')));
-        const pr = el('button', 'pill', t('Print or save as PDF', 'প্রিন্ট বা PDF সেভ')); pr.style.marginTop = '8px'; pr.onclick = () => window.print(); rec.append(pr); out.append(rec);
+        out.append(rec);
       } else if (mode === 'final') out.append(el('div', 'm', t('Pass mark is 70%. Review the lessons and try again.', 'পাস নম্বর ৭০%। পাঠ আবার পড়ে চেষ্টা করুন।')));
     };
   };

@@ -32,7 +32,9 @@ function cardText(svg) { const root = document.getElementById('content'); const 
   own.querySelectorAll('h3,.m').forEach(add);
   root.querySelectorAll('*').forEach(n => { if (bits.length < 30 && /\d/.test(n.textContent) && !own.contains(n)) add(n); });
   const merged = []; let cur = ''; bits.forEach(b => { if ((cur + ' | ' + b).length > 110) { merged.push(cur); cur = b; } else cur = cur ? cur + ' | ' + b : b; }); if (cur) merged.push(cur); return merged.slice(0, 12); }
+const DL_OK = ['landed', 'route', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight'];
 function addButtons(content) {
+  if (!DL_OK.includes(location.hash.replace('#/', ''))) return;
   content.querySelectorAll('svg').forEach(svg => {
     if (svg.closest('.hero') || svg.closest('.dash') || document.body.classList.contains('guard') || svg.classList.contains('equip') || svg.classList.contains('ic') || svg._dl || !svg.getAttribute('viewBox')) return; const vb = svg.getAttribute('viewBox').split(/\s+/).map(Number); if (!(vb[2] > 100 && vb[3] > 30)) return;
     svg._dl = true; const b = document.createElement('button'); b.textContent = t('Download picture (PNG, with numbers)', 'ছবি ডাউনলোড (PNG, সংখ্যাসহ)'); b.style.cssText = 'margin:8px 6px 0 0;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:13px'; b.className = 'dlbtn';

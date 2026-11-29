@@ -239,3 +239,5 @@ h3.sec{font-size:22px;margin:26px 0 12px}
 body.guard #content{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.guard #content input,body.guard #content textarea{-webkit-user-select:text;user-select:text}
 @media print{body.guard .shell{display:none!important}body.guard::before{content:"Lessons and exams cannot be printed or saved as PDF. Use the tool downloads instead.";display:block;font:18px sans-serif;padding:40px}}
+
+img,svg,canvas,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
