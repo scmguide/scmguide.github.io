@@ -34,52 +34,16 @@ window.AIKIT = { shuffle, ri, fmt, mkq, GEN, picture, speak };
 registerTool({
   id: 'aicourse', icon: 'book',
   title: ['AI-Driven Supply Chain (free course)', 'AI-চালিত সাপ্লাই চেইন (ফ্রি কোর্স)'],
-  blurb: ['A free original course: how AI and data really work in supply chains, with lessons, case studies, audio, slides and practice quizzes.', 'একটি ফ্রি নিজস্ব কোর্স: সাপ্লাই চেইনে AI ও ডেটা আসলে কীভাবে কাজ করে, পাঠ, কেস স্টাডি, অডিও, স্লাইড ও অনুশীলন কুইজসহ।'],
+  blurb: ['A free original course in chapters: full explanations, worked examples, case studies, audio, slides, a mixed quiz after every chapter, progress %, a final exam and a Certificate of Completion.', 'অধ্যায়ভিত্তিক ফ্রি নিজস্ব কোর্স: পূর্ণ ব্যাখ্যা, কাজের উদাহরণ, কেস স্টাডি, অডিও, স্লাইড, প্রতি অধ্যায়ের পর মিশ্র কুইজ, অগ্রগতি %, চূড়ান্ত পরীক্ষা ও Certificate of Completion।'],
   async render(root) {
-    const mods = window.AIMODS || []; const wrap = el('div'); let cur = 0;
-    const top = el('div', 'card'); top.append(el('div', '', t('Original course by Global SCM Guide, written from general knowledge and the open sources listed in each module. It is self-study: not accredited, not endorsed by any university or company, and no certificate or credential. Bangla text is our own translation and may contain mistakes. Case studies are illustrative with made-up numbers, not real companies.', 'Global SCM Guide-এর নিজস্ব কোর্স, সাধারণ জ্ঞান ও প্রতিটি মডিউলে দেওয়া খোলা উৎস থেকে লেখা। এটি নিজে-শেখার: স্বীকৃত নয়, কোনো বিশ্ববিদ্যালয় বা কোম্পানির অনুমোদিত নয়, কোনো সনদ বা যোগ্যতা নয়। বাংলা লেখা আমাদের নিজস্ব অনুবাদ, ভুল থাকতে পারে। কেস স্টাডি দৃষ্টান্তমূলক, বানানো সংখ্যা, আসল কোম্পানি নয়।')));
-    const tabs = el('div', 'tabs'); const body = el('div'); wrap.append(top, tabs, body);
-    const say = el('div', 'm'); say.style.margin = '6px 0';
-    const paint = () => {
-      tabs.replaceChildren(); mods.forEach((m, i) => { const b = el('button', i === cur ? 'on' : '', t(m.n.en, m.n.bn)); b.onclick = () => { speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel(); cur = i; paint(); }; tabs.append(b); });
-      const pend = el('span', 'm', ' ' + t('Modules 5 to 16 (including the capstone) are coming in the next releases.', 'মডিউল ৫ থেকে ১৬ (ক্যাপস্টোনসহ) পরের রিলিজে আসছে।')); tabs.append(pend);
-      body.replaceChildren(); const m = mods[cur]; if (!m) return;
-      body.append(el('h3', '', t(m.n.en, m.n.bn)), el('div', 'm', t(m.intro.en, m.intro.bn)));
-      const tools = el('div'); tools.style.margin = '8px 0';
-      const lt = el('button', 'pill', t('Listen to this module', 'এই মডিউল শুনুন')); lt.onclick = () => { const txt = m.lessons.map(ls => ls.t[LANG === 'bn' ? 'bn' : 'en'] + '. ' + ls.pts.map(p => p[LANG === 'bn' ? 'bn' : 'en']).join(' ') + ' ' + ls.ex[LANG === 'bn' ? 'bn' : 'en']).join(' '); speak(txt, LANG === 'bn' ? 'bn' : 'en', s => { say.textContent = s; }); };
-      const ls0 = el('button', 'pill', t('Stop audio', 'অডিও থামান')); ls0.onclick = () => speechSynthesis && speechSynthesis.cancel();
-      const sl = el('button', 'pill', t('Slide view', 'স্লাইড ভিউ')); sl.onclick = () => slides(m);
-      [lt, ls0, sl].forEach(b => { b.style.marginRight = '6px'; tools.append(b); }); body.append(tools, say);
-      body.append(picture(m.svg));
-      m.lessons.forEach(ls => { const c = el('div', 'card'); c.style.marginTop = '12px'; c.append(el('h3', '', t(ls.t.en, ls.t.bn))); const ul = el('ul'); ls.pts.forEach(p => ul.append(el('li', '', t(p.en, p.bn)))); c.append(ul); c.append(el('div', 'm', t('Worked example: ', 'কাজের উদাহরণ: ') + t(ls.ex.en, ls.ex.bn))); body.append(c); });
-      const rc = el('div', 'notebox', t(m.reality.en, m.reality.bn)); rc.style.marginTop = '12px'; body.append(rc);
-      const cs = el('div', 'card'); cs.style.marginTop = '12px'; cs.append(el('h3', '', t('Case study (illustrative)', 'কেস স্টাডি (দৃষ্টান্তমূলক)')), el('div', '', t(m.cs.en, m.cs.bn))); body.append(cs);
-      const sc = el('div', 'm', t('Sources: ', 'উৎস: ')); m.src.forEach(s => { const a = el('a', '', s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; sc.append(a, document.createTextNode(' ')); }); sc.style.marginTop = '10px'; body.append(sc);
-      quiz(m);
-    };
-    function quiz(m) {
-      const q = el('div', 'card'); q.style.marginTop = '12px'; q.append(el('h3', '', t('Practice quiz: 6 random questions', 'অনুশীলন কুইজ: ৬টি এলোমেলো প্রশ্ন')), el('div', 'm', t('Questions and answer order change every time. Pass mark 70%, which means 5 of 6. Practice only: no record is issued from a module quiz.', 'প্রশ্ন ও উত্তরের ক্রম প্রতিবার বদলায়। পাস নম্বর ৭০%, অর্থাৎ ৬-এর মধ্যে ৫। শুধু অনুশীলন: মডিউল কুইজ থেকে কোনো রেকর্ড দেওয়া হয় না।')));
-      const area = el('div'); const go = el('button', 'pill on', t('Start quiz', 'কুইজ শুরু')); go.style.marginTop = '8px';
-      go.onclick = () => {
-        const gens = (GEN[m.id] || []).map(g => g()); const pool = shuffle(m.qs.concat(gens)).slice(0, 6);
-        const items = pool.map(x => { const idx = shuffle(x[1].map((_, k) => k)); return { q: x[0], o: idx.map(k => x[1][k]), r: idx.indexOf(x[2]), why: x[3] }; });
-        area.replaceChildren(); const ans = {};
-        items.forEach((it, i) => { const d = el('div'); d.style.margin = '8px 0'; d.append(el('div', '', (i + 1) + '. ' + t(it.q.en, it.q.bn))); it.o.forEach((o, k) => { const lb = el('label', '', ' ' + t(o.en, o.bn)); lb.style.display = 'block'; const r = document.createElement('input'); r.type = 'radio'; r.name = 'q' + i; r.onchange = () => { ans[i] = k; }; lb.prepend(r); d.append(lb); }); area.append(d); });
-        const fin = el('button', 'pill', t('Check answers', 'উত্তর যাচাই')); const out = el('div'); out.style.marginTop = '8px';
-        fin.onclick = () => { out.replaceChildren(); let ok = 0; items.forEach((it, i) => { const good = ans[i] === it.r; if (good) ok++; const f = el('div', 'm', (i + 1) + '. ' + (good ? t('Correct. ', 'ঠিক। ') : t('Not quite. ', 'ঠিক হয়নি। ')) + t(it.why.en, it.why.bn)); f.style.color = good ? 'var(--good)' : 'var(--bad)'; out.append(f); }); const pct = Math.round(100 * ok / items.length); out.prepend(el('h3', '', t('Score: ', 'স্কোর: ') + ok + ' / ' + items.length + ' (' + pct + '%) ' + (pct >= 70 ? t('Pass mark reached.', 'পাস নম্বর পেয়েছেন।') : t('Below 70%. Re-read the module and try again.', '৭০%-এর নিচে। মডিউল আবার পড়ে চেষ্টা করুন।')))); };
-        area.append(fin, out); go.textContent = t('New set of questions', 'নতুন প্রশ্নসেট');
-      };
-      q.append(go, area); body.append(q);
-    }
-    function slides(m) {
-      const S = []; S.push([m.n, m.intro]); m.lessons.forEach(ls => { S.push([ls.t, ls.pts[0]]); ls.pts.slice(1).forEach(p => S.push([ls.t, p])); S.push([{ en: 'Worked example', bn: 'কাজের উদাহরণ' }, ls.ex]); }); S.push([{ en: 'Reality check', bn: 'বাস্তব যাচাই' }, m.reality]); S.push([{ en: 'Case study (illustrative)', bn: 'কেস স্টাডি (দৃষ্টান্তমূলক)' }, m.cs]);
-      body.replaceChildren(); let i = 0; const card = el('div', 'card'); card.style.cssText = 'min-height:260px;display:flex;flex-direction:column;justify-content:center;padding:24px'; const h = el('h3'); h.style.fontSize = '22px'; const p = el('p'); p.style.cssText = 'font-size:19px;line-height:1.5'; const c = el('div', 'm'); card.append(h, p, c);
-      const nav = el('div'); nav.style.marginTop = '10px'; const pv = el('button', 'pill', t('Back', 'পেছনে')), nx = el('button', 'pill on', t('Next', 'পরের')), cl = el('button', 'pill', t('Close slides', 'স্লাইড বন্ধ')), au = el('button', 'pill', t('Read this slide', 'এই স্লাইড শুনুন'));
-      const show = () => { h.textContent = t(S[i][0].en, S[i][0].bn); p.textContent = t(S[i][1].en, S[i][1].bn); c.textContent = (i + 1) + ' / ' + S.length; pv.disabled = i === 0; nx.disabled = i === S.length - 1; };
-      pv.onclick = () => { i--; show(); }; nx.onclick = () => { i++; show(); }; cl.onclick = () => paint(); au.onclick = () => speak(h.textContent + '. ' + p.textContent, LANG === 'bn' ? 'bn' : 'en', s => { c.textContent = s || (i + 1) + ' / ' + S.length; });
-      [pv, nx, au, cl].forEach(b => { b.style.marginRight = '6px'; nav.append(b); }); body.append(card, nav); show();
-    }
-    onLangChange(paint); paint(); root.append(wrap);
+    const mods = (window.AIMODS || []).map(m => (window.AIDEEP || {})[m.id] || m);
+    const rel = mods.length;
+    const h = window.COURSEKIT.run(root, {
+      id: 'full', mods, examN: 20, course: 'AI-Driven Supply Chain' + (rel < 16 ? ', modules 1-' + rel : ''),
+      note: { en: 'Original course by Global SCM Guide, written in our own words from general knowledge and the open or public sources listed at the end of each module (with the date we read them). It is self-study: not accredited, not endorsed by any university or company, and the record you can download is not a professional credential. Bangla text is our own translation and may contain mistakes. Case studies are illustrative with made-up numbers. Chapters unlock one by one when you pass each chapter quiz. Your progress and the lock are saved only on this device (browser storage) and nothing is sent anywhere. On a static website with no server, a determined person can bypass the lock by editing browser storage or reading the page source, so the lock is a study aid and not security. ' + (rel < 16 ? 'Released now: modules 1 to ' + rel + ' of 16. The rest follow.' : ''), bn: 'Global SCM Guide-এর নিজস্ব কোর্স, সাধারণ জ্ঞান এবং প্রতিটি মডিউলের শেষে দেওয়া উন্মুক্ত বা সরকারি উৎস (পড়ার তারিখসহ) থেকে নিজের ভাষায় লেখা। এটি নিজে-শেখার কোর্স: কোনো বিশ্ববিদ্যালয় বা কোম্পানির স্বীকৃত বা অনুমোদিত নয়, এবং ডাউনলোডযোগ্য রেকর্ড পেশাগত সনদ নয়। বাংলা আমাদের নিজস্ব অনুবাদ, ভুল থাকতে পারে। কেস স্টাডি দৃষ্টান্তমূলক, বানানো সংখ্যা। প্রতিটি অধ্যায়ের কুইজ পাস করলে পরের অধ্যায় খোলে। আপনার অগ্রগতি ও লক শুধু এই ডিভাইসে (ব্রাউজার স্টোরেজে) থাকে, কিছু কোথাও পাঠানো হয় না। সার্ভারহীন স্ট্যাটিক সাইটে কেউ ইচ্ছা করলে ব্রাউজার স্টোরেজ বদলে বা পেজের সোর্স পড়ে লক এড়াতে পারে, তাই লক পড়াশোনার সহায়ক, নিরাপত্তা নয়। ' + (rel < 16 ? 'এখন প্রকাশিত: ১৬টির মধ্যে মডিউল ১ থেকে ' + rel + '। বাকিগুলো আসছে।' : '') },
+      genFor: (m, ch) => (ch.gen ? (GEN[m.id] || []).map(g => g()) : [])
+    });
+    onLangChange(() => h.repaint());
   }
 });
 })();
