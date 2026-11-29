@@ -32,7 +32,7 @@ function cardText(svg) { const root = document.getElementById('content'); const 
   own.querySelectorAll('h3,.m').forEach(add);
   root.querySelectorAll('*').forEach(n => { if (bits.length < 30 && /\d/.test(n.textContent) && !own.contains(n)) add(n); });
   const merged = []; let cur = ''; bits.forEach(b => { if ((cur + ' | ' + b).length > 110) { merged.push(cur); cur = b; } else cur = cur ? cur + ' | ' + b : b; }); if (cur) merged.push(cur); return merged.slice(0, 12); }
-const DL_OK = ['landed', 'route', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight'];
+const DL_OK = ['landed', 'route', 'cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight', 'compare', 'demurrage', 'inventory', 'fx', 'cutoff', 'units'];
 function addButtons(content) {
   if (!DL_OK.includes(location.hash.replace('#/', ''))) return;
   content.querySelectorAll('svg').forEach(svg => {

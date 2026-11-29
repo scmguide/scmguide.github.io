@@ -3,7 +3,7 @@
 (function () {
 const BRAND = 'Global SCM Guide', URLTXT = 'scmguide.github.io', COPY = '\u00a9 2026 Global SCM Guide. All rights reserved.';
 const NOTE = 'Estimate for information only. Not a quote, not customs, legal, tax or professional advice. Rates and rules are our own assumptions or public figures and can be out of date. Check with carriers, customs and authorities before you decide.';
-const IDS = ['landed', 'route', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight'];
+const IDS = ['landed', 'route', 'cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight', 'compare', 'demurrage', 'inventory', 'fx', 'cutoff', 'units'];
 const pad2 = n => String(n).padStart(2, '0');
 const stamp = () => { const d = new Date(), o = -d.getTimezoneOffset(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' (UTC' + (o >= 0 ? '+' : '-') + pad2(Math.floor(Math.abs(o) / 60)) + ':' + pad2(Math.abs(o) % 60) + ')'; };
 const dstr = () => stamp().slice(0, 10);
