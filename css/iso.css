@@ -1,0 +1,41 @@
+.isoband{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(8,24,48,.16);background:var(--panel)}
+.isoband .iso{display:block;width:100%;height:auto}
+.isocap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.isocap button{font:inherit;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.iso{--sky1:#bfe3f3;--sky2:#f6fafc;--sea:#3a9bc1;--land:#d3dccb;--road:#5b6674;--ln:#f4f4f0;--door:#6a7c92;--plt:#8f9aa6;
+ --ca:#1d4f7a;--cb:#f2f5f8;--cr:#d6513f;--cg:#3fa56b;--cy:#f0b429;--co:#e8803a;--cbl:#3b82c4;--cgr:#9aa7b5;--cdk:#34404f;--cwh:#dfe6ee;--cro:#7b8da3;--cq:#b3bcc7;--cgl:#7fc4e6}
+[data-theme="dark"] .iso{--sky1:#07142a;--sky2:#17395a;--sea:#14506e;--land:#2a3a3a;--road:#252d38;--ln:#8c97a6;--door:#3f4f63;--plt:#3a4552;
+ --ca:#173a5a;--cb:#b8c4d4;--cr:#a8402f;--cg:#2f7d52;--cy:#c48f1c;--co:#b9632c;--cbl:#2d649a;--cgr:#6f7c8b;--cdk:#232d3a;--cwh:#8d9bb0;--cro:#56667a;--cq:#6b7785;--cgl:#4a86a8}
+.iso .s1{stop-color:var(--sky1)}.iso .s2{stop-color:var(--sky2)}
+.iso .sea{fill:var(--sea)}.iso .land{fill:var(--land)}.iso .road,.iso .runway{fill:var(--road)}.iso .dash{fill:var(--ln);opacity:.8}.iso .door{fill:var(--door)}
+.iso .plate-l,.iso .plate-r{fill:var(--plt)}.iso .plate-r{filter:brightness(.85)}
+.iso .wave{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.45}
+.iso .cloud ellipse{fill:#fff;opacity:.85}[data-theme="dark"] .iso .cloud ellipse{fill:#9fb4cc;opacity:.35}
+.iso .ca{--c:var(--ca)}.iso .cb{--c:var(--cb)}.iso .cr{--c:var(--cr)}.iso .cg{--c:var(--cg)}.iso .cy{--c:var(--cy)}.iso .co{--c:var(--co)}.iso .cbl{--c:var(--cbl)}.iso .cgr{--c:var(--cgr)}.iso .cdk{--c:var(--cdk)}.iso .cwh{--c:var(--cwh)}.iso .cro{--c:var(--cro)}.iso .cq{--c:var(--cq)}.iso .cgl{--c:var(--cgl)}
+.iso .bx .t{fill:color-mix(in srgb,var(--c),#fff 24%)}.iso .bx .l{fill:var(--c)}.iso .bx .r{fill:color-mix(in srgb,var(--c),#000 24%)}
+.iso .bx polygon{stroke:rgba(0,0,0,.12);stroke-width:.5;stroke-linejoin:round}
+/* animation: one 18 s loop, all parts share the timeline */
+.iso .a-ship{animation:isoBob 3s ease-in-out infinite}
+.iso .a-c1{animation:isoC1 18s ease-in-out infinite}
+.iso .a-t1{animation:isoT1 18s ease-in-out infinite}
+.iso .a-trol{animation:isoTrol 18s ease-in-out infinite}
+.iso .a-plane{animation:isoPlane 18s ease-in-out infinite}
+.iso .a-t2{animation:isoT2 18s ease-in-out infinite}
+.iso .a-c2{animation:isoC2 18s ease-in-out infinite}
+.iso .a-t3{animation:isoT3 9s linear infinite}
+.iso .a-fork{animation:isoFork 9s ease-in-out infinite alternate}
+.iso .c-a{animation:isoCloud 36s ease-in-out infinite alternate}.iso .c-b{animation:isoCloud 72s ease-in-out infinite alternate}
+.iso .wave{animation:isoWave 3s ease-in-out infinite}.iso .w1{animation-delay:-1s}.iso .w2{animation-delay:-2s}
+.isoband.paused .iso *{animation-play-state:paused!important}
+@keyframes isoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes isoC1{0%,8%{transform:translate(0,0);opacity:1}14%{transform:translate(0,-52px)}25%{transform:translate(-58px,-10px)}29%,31%{transform:translate(-58px,42px)}55%{transform:translate(77px,120px);opacity:1}60%,92%{transform:translate(77px,120px);opacity:0}93%{transform:translate(0,0);opacity:0}97%,100%{transform:translate(0,0);opacity:1}}
+@keyframes isoT1{0%,30%{transform:translate(0,0);opacity:1}55%{transform:translate(135px,78px);opacity:1}60%,92%{transform:translate(135px,78px);opacity:0}93%{transform:translate(0,0);opacity:0}97%,100%{transform:translate(0,0);opacity:1}}
+@keyframes isoTrol{0%,14%{transform:translate(0,0)}25%,31%{transform:translate(-58px,34px)}45%,100%{transform:translate(0,0)}}
+@keyframes isoPlane{0%{transform:translate(-250px,-264px);opacity:0}3%{opacity:1}18%{transform:translate(0,0);opacity:1}62%{transform:translate(0,0);opacity:1}90%{transform:translate(374px,46px);opacity:1}94%,99%{transform:translate(430px,30px);opacity:0}100%{transform:translate(-250px,-264px);opacity:0}}
+@keyframes isoT2{0%,20%{transform:translate(0,0);opacity:0}22%{transform:translate(0,0);opacity:1}32%,50%{transform:translate(-83px,-48px);opacity:1}62%{transform:translate(0,0);opacity:1}64%,100%{transform:translate(0,0);opacity:0}}
+@keyframes isoC2{0%,20%{transform:translate(0,0);opacity:0}22%{transform:translate(0,0);opacity:1}32%,36%{transform:translate(-83px,-48px);opacity:1}40%{transform:translate(-110px,-88px);opacity:1}46%{transform:translate(-145px,-12px);opacity:1}47%,100%{transform:translate(0,0);opacity:0}}
+@keyframes isoT3{0%{transform:translate(0,0);opacity:0}4%{opacity:1}96%{opacity:1}100%{transform:translate(520px,300px);opacity:0}}
+@keyframes isoFork{0%{transform:translate(0,0)}100%{transform:translate(-30px,-17px)}}
+@keyframes isoCloud{0%{transform:translateX(-30px)}100%{transform:translateX(30px)}}
+@keyframes isoWave{0%,100%{opacity:.2}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.iso *{animation:none!important}}
