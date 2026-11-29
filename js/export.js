@@ -1,7 +1,7 @@
 /* Branded downloads: PNG of any drawing (with its numbers) and a branded print/PDF. Everything is made on the user's device. */
 'use strict';
 (function () {
-const BRAND = 'SCM Guide', URLTXT = 'scmguide.github.io', COPY = '\u00a9 2026 SCM Guide. All rights reserved.';
+const BRAND = 'Global SCM Guide', URLTXT = 'scmguide.github.io', COPY = '\u00a9 2026 Global SCM Guide. All rights reserved.';
 const NOTE = 'Estimate for information only. Not a quote, not customs, legal, tax or professional advice. Check with carriers and authorities.';
 const pad2 = n => String(n).padStart(2, '0');
 const localDate = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };

@@ -1,4 +1,4 @@
-/* SCM Guide Toolkit - shared helpers. No network, no tracking. Works as an extension page or plain web page. */
+/* Global SCM Guide Toolkit - shared helpers. No network, no tracking. Works as an extension page or plain web page. */
 'use strict';
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];

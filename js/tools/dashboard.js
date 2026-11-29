@@ -76,7 +76,7 @@ registerTool({
     const mapBox=el('div','mapbox'); const info=el('div','mapinfo'); info.setAttribute('aria-live','polite');
     info.append(el('b','',t('Tap a port on the map','মানচিত্রে একটি বন্দরে ট্যাপ করুন')), el('span','',t('Illustrative major hubs and lanes. Not live ship data and not carrier schedules.','উদাহরণ হিসেবে প্রধান হাব ও লেন। লাইভ জাহাজের তথ্য বা ক্যারিয়ার সময়সূচি নয়।')));
     const draw=()=>{ mapBox.replaceChildren(worldMap(i=>{ info.replaceChildren(el('b','',HUBS[i][0]+' - '+t(['China','South Korea','Singapore','Malaysia','Bangladesh','Sri Lanka','India','UAE','Egypt','Italy','Netherlands','USA','USA','Brazil','South Africa'][i],HUBS[i][1])), el('span','',t(HUBNOTE[i],HUBNOTE_BN[i]))); const rb=el('button','hbtn g sm',t('Estimate a route cost','রুট খরচ হিসাব করুন')); rb.onclick=()=>go('route'); info.append(rb); }), info); };
-    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261129q'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
+    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261129r'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
     hero.append(txt,mapBox);
     wrap.append(hero);
     /* stats */
@@ -103,7 +103,7 @@ registerTool({
     wrap.append(tc);
     const lk=el('div','card'); lk.style.marginTop='12px';
     lk.append(el('h3','',t('More free tools','আরও ফ্রি টুল')));
-    const a=el('a','','SCM Guide - '+t('glossary, news and courses on the web','ওয়েবে শব্দকোষ, খবর ও কোর্স'));
+    const a=el('a','','Global SCM Guide - '+t('glossary, news and courses on the web','ওয়েবে শব্দকোষ, খবর ও কোর্স'));
     a.href='https://scmguide.github.io/'; a.target='_blank'; a.rel='noopener noreferrer';
     lk.append(a);
     wrap.append(lk);

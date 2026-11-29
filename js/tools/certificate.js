@@ -1,8 +1,8 @@
 /* Certificate of Completion: a self-study record made on your device. Not accredited. Original design. */
 'use strict';
 (function () {
-const BRAND = 'SCM Guide', URLTXT = 'scmguide.github.io';
-const STATEMENT = 'Issued by SCM Guide. Unproctored self-assessment completion record, not accredited, not equal to any professional credential, not verifiable by third parties. This site cannot prevent screenshots, recordings or help from others or AI, so it shows only that the holder finished the course on their own device.';
+const BRAND = 'Global SCM Guide', URLTXT = 'scmguide.github.io';
+const STATEMENT = 'Issued by Global SCM Guide. Unproctored self-assessment completion record, not accredited, not equal to any professional credential, not verifiable by third parties. This site cannot prevent screenshots, recordings or help from others or AI, so it shows only that the holder finished the course on their own device.';
 const pad2 = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 function wrap(ctx, text, maxW) { const out = []; let cur = ''; text.split(/\s+/).forEach(w => { const s = cur ? cur + ' ' + w : w; if (ctx.measureText(s).width > maxW && cur) { out.push(cur); cur = w; } else cur = s; }); if (cur) out.push(cur); return out; }
@@ -31,12 +31,12 @@ function draw(o) {
   c.fillStyle = '#0f766e'; c.beginPath(); for (let i = 0; i < 48; i++) { const a = i * Math.PI / 24, r = i % 2 ? 104 : 116; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill();
   c.fillStyle = '#fffdf7'; c.beginPath(); c.arc(0, 0, 90, 0, 7); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 80, 0, 7); c.stroke();
   c.fillStyle = '#0f766e'; c.font = 'bold 30px sans-serif'; c.fillText('SCM', 0, -6); c.fillText('GUIDE', 0, 28); c.font = '15px sans-serif'; c.fillText('SELF-STUDY', 0, 52); c.restore();
-  c.fillStyle = '#0f172a'; c.font = 'bold 28px sans-serif'; c.textAlign = 'center'; c.fillText('Authorised by SCM Guide', W / 2 + 160, 950);
+  c.fillStyle = '#0f172a'; c.font = 'bold 28px sans-serif'; c.textAlign = 'center'; c.fillText('Authorised by Global SCM Guide', W / 2 + 160, 950);
   c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 220, 920); c.lineTo(W / 2 + 540, 920); c.stroke();
   c.fillStyle = '#475569'; c.font = '22px sans-serif'; c.fillText('Automatic mark. No person has reviewed or signed this record.', W / 2 + 160, 982);
   c.fillStyle = '#0f172a'; c.font = 'bold 24px sans-serif'; c.fillText(STATEMENT.split('. ')[0] + '.', W / 2, 1050);
   c.font = '22px sans-serif'; c.fillStyle = '#334155'; wrap(c, STATEMENT.slice(STATEMENT.indexOf('. ') + 2) + ' Made on the learner\'s own device; the name was typed by the learner.', 1280).forEach((l, i) => c.fillText(l, W / 2, 1086 + i * 28));
-  c.fillStyle = '#0f766e'; c.font = '18px sans-serif'; c.fillText('\u00a9 2026 SCM Guide. All rights reserved.  |  ' + URLTXT + '  |  Made ' + o.date, W / 2, H - 66);
+  c.fillStyle = '#0f766e'; c.font = '18px sans-serif'; c.fillText('\u00a9 2026 Global SCM Guide. All rights reserved.  |  ' + URLTXT + '  |  Made ' + o.date, W / 2, H - 66);
   return cv;
 }
 function pdfFromJpeg(dataUrl, w, h) {
@@ -66,7 +66,7 @@ registerTool({
   async render(root) {
     const S = Object.assign({ name: '', course: '', score: '', extra: '' }, await store.get('cert_inputs', {}));
     const wrapEl = el('div');
-    const warn = el('div', 'card'); warn.append(el('div', '', t('This is a record of your own self-study. It is not an accredited certificate, it is not equal to any professional credential, and nobody outside SCM Guide can verify it. Anyone can type any name, so it proves nothing to a third party. The name you type stays on this device and is never sent anywhere. The "Authorised by SCM Guide" mark is automatic: no person has reviewed or signed it.', 'এটি আপনার নিজে-পড়ার একটি রেকর্ড। এটি স্বীকৃত সনদ নয়, কোনো পেশাদার সনদের সমান নয়, এবং SCM Guide-এর বাইরে কেউ যাচাই করতে পারে না। যে কেউ যেকোনো নাম লিখতে পারে, তাই তৃতীয় পক্ষের কাছে এটি কিছু প্রমাণ করে না। আপনার লেখা নাম এই ডিভাইসেই থাকে, কোথাও পাঠানো হয় না। "Authorised by SCM Guide" চিহ্নটি স্বয়ংক্রিয়: কোনো ব্যক্তি দেখেননি বা সই করেননি।'))); wrapEl.append(warn);
+    const warn = el('div', 'card'); warn.append(el('div', '', t('This is a record of your own self-study. It is not an accredited certificate, it is not equal to any professional credential, and nobody outside Global SCM Guide can verify it. Anyone can type any name, so it proves nothing to a third party. The name you type stays on this device and is never sent anywhere. The "Authorised by Global SCM Guide" mark is automatic: no person has reviewed or signed it.', 'এটি আপনার নিজে-পড়ার একটি রেকর্ড। এটি স্বীকৃত সনদ নয়, কোনো পেশাদার সনদের সমান নয়, এবং Global SCM Guide-এর বাইরে কেউ যাচাই করতে পারে না। যে কেউ যেকোনো নাম লিখতে পারে, তাই তৃতীয় পক্ষের কাছে এটি কিছু প্রমাণ করে না। আপনার লেখা নাম এই ডিভাইসেই থাকে, কোথাও পাঠানো হয় না। "Authorised by Global SCM Guide" চিহ্নটি স্বয়ংক্রিয়: কোনো ব্যক্তি দেখেননি বা সই করেননি।'))); wrapEl.append(warn);
     const form = el('div', 'card'); form.style.marginTop = '12px'; const inputs = {};
     const field = (k, en, bn, ph) => { const l = el('label', '', t(en, bn)); l.style.cssText = 'display:block;margin:8px 0 2px'; const i = document.createElement('input'); i.type = 'text'; i.maxLength = 80; i.value = S[k]; i.placeholder = ph; i.style.cssText = 'width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)'; i.oninput = () => { S[k] = i.value; store.set('cert_inputs', S); drawPrev(); }; inputs[k] = i; form.append(l, i); };
     field('name', 'Your name (as you want it printed)', 'আপনার নাম (যেভাবে ছাপাতে চান)', 'e.g. Your Name');

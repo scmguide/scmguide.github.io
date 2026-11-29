@@ -1,7 +1,7 @@
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-500.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-700.woff2) format("woff2")}
-/* SCM Guide Toolkit design system */
+/* Global SCM Guide Toolkit design system */
 :root{
   --bg:#eef2f7; --bg2:#e4eaf3; --panel:#ffffff; --panel2:#f6f8fc; --ink:#0f1c2e; --mute:#5b6b80;
   --line:#dde5ef; --acc:#0e7490; --acc2:#14b8a6; --grad:linear-gradient(135deg,#0e7490,#14b8a6);

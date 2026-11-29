@@ -154,7 +154,7 @@ registerTool({
     }
     function downloadCSV(){
       const lines=liveLines(), tot=totalOf(lines);
-      const rows=[['SCM Guide Toolkit - landed cost sheet'],[t('Product','পণ্য'),S.product],[t('Route','রুট'),`${S.originCountry} -> ${DEST[S.dest].name}`],['Incoterm',S.incoterm],[t('Mode','মাধ্যম'),S.mode],[t('Quantity','পরিমাণ'),S.qty],[],[t('Line','লাইন'),t('Amount','অঙ্ক'),t('Basis / note','ভিত্তি / নোট')]];
+      const rows=[['Global SCM Guide Toolkit - landed cost sheet'],[t('Product','পণ্য'),S.product],[t('Route','রুট'),`${S.originCountry} -> ${DEST[S.dest].name}`],['Incoterm',S.incoterm],[t('Mode','মাধ্যম'),S.mode],[t('Quantity','পরিমাণ'),S.qty],[],[t('Line','লাইন'),t('Amount','অঙ্ক'),t('Basis / note','ভিত্তি / নোট')]];
       lines.forEach(l=>rows.push([l.label,num(l.amount).toFixed(2),l.note]));
       rows.push(['TOTAL',tot.toFixed(2),''],[t('Per unit','প্রতি ইউনিট'),(num(S.qty)?tot/num(S.qty):0).toFixed(4),'']);
       rows.push([],[t('Estimate only - confirm rates with customs, carrier and your C&F agent.','শুধু অনুমান - কাস্টমস, ক্যারিয়ার ও C&F এজেন্টের কাছে হার নিশ্চিত করুন।')+' '+new Date().toISOString().slice(0,10)]);

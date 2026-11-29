@@ -51,7 +51,7 @@ registerTool({
       }
       scored.sort((a,b)=>b[0]-a[0]);
       const hits=scored.slice(0,25);
-      if(!hits.length){ out.append(el('div','empty',t('No match. Try a broader word - "plastic", "machine", "food" - or check the chapter list on the SCM Guide site.','মিলেনি। আরও সাধারণ শব্দ দিন - "plastic", "machine", "food"।'))); return; }
+      if(!hits.length){ out.append(el('div','empty',t('No match. Try a broader word - "plastic", "machine", "food" - or check the chapter list on the Global SCM Guide site.','মিলেনি। আরও সাধারণ শব্দ দিন - "plastic", "machine", "food"।'))); return; }
       const list=el('div'); 
       hits.forEach(([s,code,short,long,isHeading])=>{
         const desc=isHeading?long:short;

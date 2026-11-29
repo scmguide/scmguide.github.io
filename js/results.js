@@ -1,7 +1,7 @@
 /* Download results as Excel (.xlsx), PDF and Word (.docx). All files are made on the device with our own code, no library, nothing is sent anywhere. */
 'use strict';
 (function () {
-const BRAND = 'SCM Guide', URLTXT = 'scmguide.github.io', COPY = '\u00a9 2026 SCM Guide. All rights reserved.';
+const BRAND = 'Global SCM Guide', URLTXT = 'scmguide.github.io', COPY = '\u00a9 2026 Global SCM Guide. All rights reserved.';
 const NOTE = 'Estimate for information only. Not a quote, not customs, legal, tax or professional advice. Rates and rules are our own assumptions or public figures and can be out of date. Check with carriers, customs and authorities before you decide.';
 const IDS = ['landed', 'route', 'cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight', 'compare', 'demurrage', 'inventory', 'fx', 'cutoff'];
 const pad2 = n => String(n).padStart(2, '0');
@@ -86,7 +86,7 @@ function blocks(m) {
 }
 function model() {
   const content = document.getElementById('content'); const title = document.getElementById('pageTitle').textContent; const id = location.hash.replace('#/', '') || 'results';
-  let items = collect(content).filter(i => !(i.k === 'x' && /^SCM Guide \||^Estimate for information/.test(i.t)));
+  let items = collect(content).filter(i => !(i.k === 'x' && /^Global SCM Guide \||^Estimate for information/.test(i.t)));
   const merged = []; items.forEach(i => { const lastI = merged[merged.length - 1]; if (i.k === 'x' && i.t.length < 90 && /^(Total|Lowest|Highest)\b/i.test(i.t) && lastI && lastI.k === 'f' && !lastI.i && !lastI.n) lastI.n = i.t; else merged.push(i); }); items = merged;
   let seen = false; items = items.filter(i => { if (i.k !== 'x') seen = true; return seen; });
   const m = { title, items, id, when: stamp(), docTitle: DOCT[id] ? t(DOCT[id][0], DOCT[id][1]) : title };
