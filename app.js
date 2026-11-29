@@ -7,10 +7,11 @@
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
-    $('#sideFoot').textContent = 'v3.3d · '+t('build','বিল্ড')+' 20261130i · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
+    $('#sideFoot').textContent = 'v3.4 · '+t('build','বিল্ড')+' 20261130j · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
     { const ab = document.createElement('a'); ab.href = '#/about'; ab.textContent = t('About the creator','নির্মাতার পরিচয়'); ab.style.cssText = 'display:block;margin-top:6px'; $('#sideFoot').append(ab); }
     window.SCMLinkedIn = () => { const a = document.createElement('a'); a.href = 'https://www.linkedin.com/company/global-supply-chain-guide/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('Follow us on LinkedIn','LinkedIn-এ আমাদের ফলো করুন'); a.style.cssText = 'display:block;margin-top:6px'; return a; };
     $('#sideFoot').append(window.SCMLinkedIn());
+    if (location.protocol === 'https:' && location.hostname === 'scmguide.github.io') { const g = document.createElement('a'); g.href = '/guide/'; g.textContent = t('Guides (articles)','গাইড (প্রবন্ধ)'); g.style.cssText = 'display:block;margin-top:6px'; $('#sideFoot').append(g); }
     const sel = $('#langSel'); sel.replaceChildren(); LANGS.forEach(l => { const o = el('option', '', l[1] + (l[2] === 'machine' ? ' (auto)' : '')); o.value = l[0]; if (l[0] === LANG) o.selected = true; sel.append(o); });
     const note = $('#langNote'); const m = LANGS.find(l => l[0] === LANG);
     if (m && m[2] === 'machine') { note.hidden = false; note.textContent = t('Menu and titles are machine-translated and may contain mistakes. Calculators and long texts are in English.') + ' (' + m[3] + ')'; } else note.hidden = true;

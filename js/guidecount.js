@@ -1,0 +1,1 @@
+(function(){try{if(location.hostname!=='scmguide.github.io'||navigator.doNotTrack==='1')return;var i=new Image();i.referrerPolicy='no-referrer';i.src='https://scmguide.goatcounter.com/count?p='+encodeURIComponent(location.pathname.slice(0,80))+'&t='+encodeURIComponent(document.title.slice(0,80))+'&_='+Date.now();}catch(e){}})();
