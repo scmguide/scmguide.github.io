@@ -241,3 +241,7 @@ body.guard #content input,body.guard #content textarea{-webkit-user-select:text;
 @media print{body.guard .shell{display:none!important}body.guard::before{content:"Lessons and exams cannot be printed or saved as PDF. Use the tool downloads instead.";display:block;font:18px sans-serif;padding:40px}}
 
 img,svg,canvas,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+
+.aiband{margin:18px 0 6px;background:linear-gradient(120deg,#3b2a63,#0f3550)}.aibadge{display:inline-block;font-size:11px;letter-spacing:.12em;font-weight:700;color:#1b1b1b;background:var(--gold);padding:2px 10px;border-radius:999px;margin-bottom:6px}
+@keyframes flowmove{to{stroke-dashoffset:-44}}.flowline{stroke-dasharray:8 6;animation:flowmove 2.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.flowline{animation:none}}
