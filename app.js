@@ -7,7 +7,7 @@
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
-    $('#sideFoot').textContent = 'v3.3d · '+t('build','বিল্ড')+' 20261130h · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
+    $('#sideFoot').textContent = 'v3.3d · '+t('build','বিল্ড')+' 20261130i · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
     { const ab = document.createElement('a'); ab.href = '#/about'; ab.textContent = t('About the creator','নির্মাতার পরিচয়'); ab.style.cssText = 'display:block;margin-top:6px'; $('#sideFoot').append(ab); }
     window.SCMLinkedIn = () => { const a = document.createElement('a'); a.href = 'https://www.linkedin.com/company/global-supply-chain-guide/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('Follow us on LinkedIn','LinkedIn-এ আমাদের ফলো করুন'); a.style.cssText = 'display:block;margin-top:6px'; return a; };
     $('#sideFoot').append(window.SCMLinkedIn());
@@ -42,7 +42,7 @@
   onThemeChange(paintStatic);
   window.addEventListener('hashchange', route);
   /* Privacy-friendly page-view count, website only (never the extension). No cookies, no script, no referrer sent. Honours Do Not Track. */
-  const countView = () => { try { if (location.hostname !== 'scmguide.github.io' || navigator.doNotTrack === '1') return; const p = '/' + (location.hash.replace(/^#\/?/, '') || 'dashboard'); const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = 'https://scmguide.goatcounter.com/count?p=' + encodeURIComponent(p.slice(0, 60)) + '&t=' + encodeURIComponent(document.title.slice(0, 60)) + '&r=' + Date.now(); } catch (e) {} };
+  const countView = () => { try { if (location.hostname !== 'scmguide.github.io' || navigator.doNotTrack === '1') return; const p = '/' + (location.hash.replace(/^#\/?/, '') || 'dashboard'); const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = 'https://scmguide.goatcounter.com/count?p=' + encodeURIComponent(p.slice(0, 60)) + '&t=' + encodeURIComponent(document.title.slice(0, 60)) + '&_=' + Date.now(); } catch (e) {} };
   window.addEventListener('hashchange', countView); countView();
   paintStatic(); await route();
 })();
