@@ -22,7 +22,7 @@ const GROUPS = [
  ['Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
  ['Trade and customs','ট্রেড ও কাস্টমস',['hs','incoterms','checklist','cutoff']],
  ['Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','formulas','units','glossary','news']],
- ['Learn','শিখুন',['learn','aishort','aicourse','guide','concepts','topics','cookbook']]
+ ['Learn','শিখুন',['learn','aishort','aicourse','prompts','guide','concepts','topics','cookbook']]
 ];
 const FEATURED = [
  ['landed','container','c1'],['route','ship','c2'],['loadplan','crane','c3'],['truckload','truck','c4'],['pallet','forklift','c5'],['compare','racks','c6']
@@ -76,7 +76,7 @@ registerTool({
     const mapBox=el('div','mapbox'); const info=el('div','mapinfo'); info.setAttribute('aria-live','polite');
     info.append(el('b','',t('Tap a port on the map','মানচিত্রে একটি বন্দরে ট্যাপ করুন')), el('span','',t('Illustrative major hubs and lanes. Not live ship data and not carrier schedules.','উদাহরণ হিসেবে প্রধান হাব ও লেন। লাইভ জাহাজের তথ্য বা ক্যারিয়ার সময়সূচি নয়।')));
     const draw=()=>{ mapBox.replaceChildren(worldMap(i=>{ info.replaceChildren(el('b','',HUBS[i][0]+' - '+t(['China','South Korea','Singapore','Malaysia','Bangladesh','Sri Lanka','India','UAE','Egypt','Italy','Netherlands','USA','USA','Brazil','South Africa'][i],HUBS[i][1])), el('span','',t(HUBNOTE[i],HUBNOTE_BN[i]))); const rb=el('button','hbtn g sm',t('Estimate a route cost','রুট খরচ হিসাব করুন')); rb.onclick=()=>go('route'); info.append(rb); }), info); };
-    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261130j'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
+    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261130k'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
     hero.append(txt,mapBox);
     wrap.append(hero);
     { const ib=el('section','isoband'); ib.append(window.SCMIso()); const cap=el('div','isocap'); cap.append(el('span','',t('Original illustration: cargo moves from ship to warehouse to plane. Not live data.','নিজস্ব চিত্র: জাহাজ থেকে গুদাম ও বিমানে মাল যাচ্ছে। লাইভ তথ্য নয়।'))); const pb=el('button','',t('Pause','থামান')); pb.setAttribute('aria-pressed','false'); pb.onclick=()=>{ const p=ib.classList.toggle('paused'); pb.textContent=p?t('Play','চালান'):t('Pause','থামান'); pb.setAttribute('aria-pressed',String(p)); }; cap.append(pb); ib.append(cap); wrap.append(ib); }
