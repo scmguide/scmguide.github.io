@@ -30,6 +30,7 @@ function speak(text, lang, say) {
   if (!has && vs.length) say(t('No ' + (lang === 'bn' ? 'Bangla' : 'English') + ' voice found on this device. Try English, or install a voice in your device settings.', 'এই ডিভাইসে কোনো ' + (lang === 'bn' ? 'বাংলা' : 'ইংরেজি') + ' কণ্ঠ নেই। ইংরেজি চেষ্টা করুন বা ডিভাইস সেটিংসে কণ্ঠ যোগ করুন।')); else say('');
   speechSynthesis.speak(u);
 }
+window.AIKIT = { shuffle, ri, fmt, mkq, GEN, picture, speak };
 registerTool({
   id: 'aicourse', icon: 'book',
   title: ['AI-Driven Supply Chain (free course)', 'AI-চালিত সাপ্লাই চেইন (ফ্রি কোর্স)'],

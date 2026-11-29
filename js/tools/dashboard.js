@@ -22,7 +22,7 @@ const GROUPS = [
  ['Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
  ['Trade and customs','ট্রেড ও কাস্টমস',['hs','incoterms','checklist','cutoff']],
  ['Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','formulas','units','glossary','news']],
- ['Learn','শিখুন',['learn','aicourse','guide','concepts','topics','cookbook']]
+ ['Learn','শিখুন',['learn','aishort','aicourse','guide','concepts','topics','cookbook']]
 ];
 const FEATURED = [
  ['landed','container','c1'],['route','ship','c2'],['loadplan','crane','c3'],['truckload','truck','c4'],['pallet','forklift','c5'],['compare','racks','c6']
@@ -76,7 +76,7 @@ registerTool({
     const mapBox=el('div','mapbox'); const info=el('div','mapinfo'); info.setAttribute('aria-live','polite');
     info.append(el('b','',t('Tap a port on the map','মানচিত্রে একটি বন্দরে ট্যাপ করুন')), el('span','',t('Illustrative major hubs and lanes. Not live ship data and not carrier schedules.','উদাহরণ হিসেবে প্রধান হাব ও লেন। লাইভ জাহাজের তথ্য বা ক্যারিয়ার সময়সূচি নয়।')));
     const draw=()=>{ mapBox.replaceChildren(worldMap(i=>{ info.replaceChildren(el('b','',HUBS[i][0]+' - '+t(['China','South Korea','Singapore','Malaysia','Bangladesh','Sri Lanka','India','UAE','Egypt','Italy','Netherlands','USA','USA','Brazil','South Africa'][i],HUBS[i][1])), el('span','',t(HUBNOTE[i],HUBNOTE_BN[i]))); const rb=el('button','hbtn g sm',t('Estimate a route cost','রুট খরচ হিসাব করুন')); rb.onclick=()=>go('route'); info.append(rb); }), info); };
-    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261129w'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
+    if(window.SCM_LAND) draw(); else { const sc=document.createElement('script'); sc.src='js/data/map.js?v=20261129x'; sc.onload=draw; document.head.append(sc); mapBox.append(el('div','m',t('Loading map...','মানচিত্র লোড হচ্ছে...'))); mapBox.append(info); }
     hero.append(txt,mapBox);
     wrap.append(hero);
     /* stats */
@@ -84,7 +84,7 @@ registerTool({
     if(nC&&nF){ const st=el('div','stats'); [[nT,t('tools and pages','টুল ও পেজ')],[nC,t('countries and territories','দেশ ও অঞ্চল')],[nF,t('currencies','মুদ্রা')],['2+14',t('languages (14 machine-translated)','ভাষা (১৪টি মেশিন-অনুবাদ)')]].forEach(([n,l])=>{ const c=el('div','stat'); c.append(el('b','',String(n)),el('span','',l)); st.append(c); }); wrap.append(st); }
     /* key calculators */
     /* AI course band */
-    { const ab=el('section','learnband aiband'); const ai=el('span','lbi'); ai.append(window.SCMEquip('book',54)); const at=el('div','lbt'); const bd=el('span','aibadge',t('NEW · FREE COURSE','নতুন · ফ্রি কোর্স')); at.append(bd, el('h3','',t('AI-Driven Supply Chain','AI-চালিত সাপ্লাই চেইন')), el('p','',t('An original free course: how AI and data really work in supply chains. Lessons, case studies, audio, slides and practice quizzes. Self-study, not accredited. Modules are released in stages.','একটি নিজস্ব ফ্রি কোর্স: সাপ্লাই চেইনে AI ও ডেটা আসলে কীভাবে কাজ করে। পাঠ, কেস স্টাডি, অডিও, স্লাইড ও কুইজ। নিজে-শেখা, স্বীকৃত নয়। মডিউল ধাপে ধাপে আসছে।'))); const ag=el('button','hbtn p',t('Open the course','কোর্স খুলুন')); ag.onclick=()=>go('aicourse'); ab.append(ai,at,ag); wrap.append(ab); }
+    { const ab=el('section','learnband aiband'); const ai=el('span','lbi'); ai.append(window.SCMEquip('book',54)); const at=el('div','lbt'); const bd=el('span','aibadge',t('NEW · FREE COURSE','নতুন · ফ্রি কোর্স')); at.append(bd, el('h3','',t('AI-Driven Supply Chain','AI-চালিত সাপ্লাই চেইন')), el('p','',t('An original free course: how AI and data really work in supply chains. Lessons, case studies, audio, slides and practice quizzes. Self-study, not accredited. Modules are released in stages.','একটি নিজস্ব ফ্রি কোর্স: সাপ্লাই চেইনে AI ও ডেটা আসলে কীভাবে কাজ করে। পাঠ, কেস স্টাডি, অডিও, স্লাইড ও কুইজ। নিজে-শেখা, স্বীকৃত নয়। মডিউল ধাপে ধাপে আসছে।'))); const ag=el('button','hbtn p',t('Full course (depth)','পূর্ণ কোর্স (গভীরে)')); ag.onclick=()=>go('aicourse'); const ag2=el('button','hbtn',t('Short course (1 hour)','ছোট কোর্স (১ ঘণ্টা)')); ag2.onclick=()=>go('aishort'); const bx=el('div'); bx.style.cssText='display:flex;gap:8px;flex-wrap:wrap'; bx.append(ag2,ag); ab.append(ai,at,bx); wrap.append(ab); }
     wrap.append(el('h3','sec',t('Key calculators','মূল ক্যালকুলেটর')));
     const fg=el('div','feat');
     FEATURED.forEach(([id,ic,cl])=>{ const x=getTool(id); if(!x) return; const c=el('button','fcard '+cl); const ico=el('span','fic'); ico.append(window.SCMEquip(ic,44)); const tx=el('span','ftx'); tx.append(el('b','',t(x.title[0],x.title[1])), el('span','',t(x.blurb[0],x.blurb[1]))); const ar=el('span','far','→'); c.append(ico,tx,ar); c.onclick=()=>go(id); fg.append(c); });
