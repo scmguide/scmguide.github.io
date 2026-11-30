@@ -11,11 +11,11 @@ Static site on GitHub Pages. Client-side only: no backend, no keys, no ads. All 
 | Air and sea freight cost | Done | Freight & C&F Helper, Route Cost Estimator, Compare Modes |
 | Landed cost (incl. Bangladesh) | Done | Landed Cost Calculator (CD, RD, SD, VAT, AIT, excise, SWS, FX, per unit, CSV) |
 | Import duty | Done, user-entered rates | Landed Cost; HS Lookup links to official tariffs |
-| Customs valuation | Partial: CIF/transaction value base used inside Landed Cost; no stand-alone valuation tool | Landed Cost |
+| Customs valuation | Done as a user-entered build-up (v3.9); rules confirmed with customs | Customs Value Build-up (CIF) |
 | Demurrage, detention | Done | Demurrage & Detention |
-| Inventory turnover | Formula calculator only | A-Z Formulas |
+| Inventory turnover | Done (v3.9) | Reorder Point, Min-Max & Turnover |
 | Safety stock | Done | Inventory & Forecast Lab |
-| Reorder point | Formula calculator only | A-Z Formulas |
+| Reorder point, min-max | Done (v3.9) | Reorder Point, Min-Max & Turnover |
 | EOQ | Done | A-Z Formulas |
 | Demand forecasting | Done (moving average, smoothing) | Inventory & Forecast Lab |
 | Procurement cost comparison, supplier evaluation | Done | Quote & Supplier Compare (weighted scorecard) |
@@ -25,8 +25,7 @@ Static site on GitHub Pages. Client-side only: no backend, no keys, no ads. All 
 
 ## Real gaps (not built yet)
 - Country Resources section (Bangladesh, Malaysia, Indonesia, Singapore) with dated, sourced regulatory facts.
-- LC cost calculator, RFQ and PO generators, stand-alone reorder point / min-max tool, document templates (invoice, packing list).
-- Stand-alone customs valuation tool.
+- Document templates (commercial invoice, packing list). (LC cost, RFQ/PO, reorder point and customs value were added in v3.9.)
 - Written architecture and design docs beyond this folder; formal accessibility audit (WCAG 2.2 AA) not done.
 
 ## Needs a backend (not built, free hosting cannot do it)
