@@ -31,7 +31,7 @@ function search(q) {
   }).filter(x => x.sc > 0 && x.e.u !== '#/ask').sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.e);
 }
 
-function renderInto(root) {
+function renderInto(root, consume) {
   const card = el('div', 'card');
   card.append(el('h2', '', t('Ask a supply-chain question', 'সাপ্লাই চেইনের প্রশ্ন করুন')));
   card.append(el('p', 'm', t('We search this site first and link the right page. The search runs in your browser: nothing is sent anywhere. If the site does not cover it, a free AI can try.', 'আগে এই সাইটে খুঁজে সঠিক পেজের লিংক দেখাই। খোঁজ আপনার ব্রাউজারেই হয়: কিছু কোথাও পাঠানো হয় না। সাইটে না থাকলে ফ্রি AI চেষ্টা করতে পারে।')));
@@ -46,6 +46,7 @@ function renderInto(root) {
   root.append(card);
 
   form.onsubmit = (e) => { e.preventDefault(); run(); };
+  if (consume && window.SCMAskQ) { inp.value = String(window.SCMAskQ).slice(0, MAX_Q); window.SCMAskQ = null; run(); }
   async function run() {
     const q = inp.value.trim(); out.replaceChildren();
     if (!q) { out.append(el('div', 'm', t('Type a question first.', 'আগে একটি প্রশ্ন লিখুন।'))); return; }
@@ -107,5 +108,5 @@ function renderInto(root) {
 }
 
 window.SCMAsk = { renderInto, search };
-registerTool({ id: 'ask', icon: 'search', title: ['Ask or Search', 'জিজ্ঞাসা বা খোঁজ'], blurb: ['Search every tool, glossary term and guide. Free AI fallback for anything else.', 'সব টুল, শব্দকোষ ও গাইডে খোঁজ। বাকিটায় ফ্রি AI সহায়তা।'], async render(root) { renderInto(root); } });
+registerTool({ id: 'ask', icon: 'search', title: ['Ask or Search', 'জিজ্ঞাসা বা খোঁজ'], blurb: ['Search every tool, glossary term and guide. Free AI fallback for anything else.', 'সব টুল, শব্দকোষ ও গাইডে খোঁজ। বাকিটায় ফ্রি AI সহায়তা।'], async render(root) { renderInto(root, true); } });
 })();

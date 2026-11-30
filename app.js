@@ -7,7 +7,7 @@
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
-    $('#sideFoot').textContent = 'v3.6 · '+t('build','বিল্ড')+' 20261130m · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
+    $('#sideFoot').textContent = 'v3.7 · '+t('build','বিল্ড')+' 20261130n · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
     { const ab = document.createElement('a'); ab.href = '#/about'; ab.textContent = t('About the creator','নির্মাতার পরিচয়'); ab.style.cssText = 'display:block;margin-top:6px'; $('#sideFoot').append(ab); }
     window.SCMLinkedIn = () => { const a = document.createElement('a'); a.href = 'https://www.linkedin.com/company/global-supply-chain-guide/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('Follow us on LinkedIn','LinkedIn-এ আমাদের ফলো করুন'); a.style.cssText = 'display:block;margin-top:6px'; return a; };
     $('#sideFoot').append(window.SCMLinkedIn());
@@ -17,19 +17,41 @@
     if (m && m[2] === 'machine') { note.hidden = false; note.textContent = t('Menu and titles are machine-translated and may contain mistakes. Calculators and long texts are in English.') + ' (' + m[3] + ')'; } else note.hidden = true;
     $('#themeBtn').replaceChildren(THEME === 'light' ? iconEl('moon',15) : iconEl('sun',15), document.createTextNode(' ' + (THEME === 'light' ? t('Dark','ডার্ক') : t('Light','লাইট'))));
   }
+  const NAVG = [
+    ['L','Costs and routes','খরচ ও রুট',['landed','route','fx','freight','compare','demurrage','tripcost']],
+    ['L','Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
+    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','incoterms','checklist','cutoff']],
+    ['L','Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','formulas','units','glossary','news']],
+    ['R','Learn','শিখুন',['learn','aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
+    ['R','Help and legal','সহায়তা ও আইনি',['ask','legal']]
+  ];
+  const TOP = [['dashboard','Dashboard','ড্যাশবোর্ড'],['ask','Ask or Search','জিজ্ঞাসা বা খোঁজ'],['landed','Landed cost','ল্যান্ডেড কস্ট'],['route','Route cost','রুট খরচ'],['learn','Learn','শিখুন']];
+  let mobOpen = null;
+  const go = (id) => { if (location.hash === '#/' + id) route(); else location.hash = '#/' + id; };
+  function item(tl, active) { const b = el('button', tl.id === active ? 'on' : ''); b.append(iconEl(tl.icon, 18), el('span', '', t(tl.title[0], tl.title[1]))); b.onclick = () => go(tl.id); return b; }
   function paintNav(active) {
-    nav.replaceChildren();
-    tools.forEach((tl) => {
-      const b = el('button', tl.id === active ? 'on' : '');
-      b.append(iconEl(tl.icon, 18), el('span', '', t(tl.title[0], tl.title[1])));
-      b.onclick = () => { location.hash = '#/' + tl.id; $('#sidebar').classList.remove('open'); };
-      nav.append(b);
+    const nl = $('#nav'), nr = $('#navR'); nl.replaceChildren(); nr.replaceChildren();
+    NAVG.forEach(([side, en, bn, ids]) => {
+      const list = ids.map(getTool).filter(Boolean); if (!list.length) return;
+      const par = side === 'L' ? nl : nr; const box = el('div', 'ngroup'); box.append(el('div', 'ngh', t(en, bn))); list.forEach(x => box.append(item(x, active))); par.append(box);
     });
+    $('#tSearchIn').placeholder = t('Search tools, terms, guides...','টুল, শব্দ, গাইডে খুঁজুন...');
+    const tp = $('#topLinks'); tp.replaceChildren();
+    TOP.forEach(([id, en, bn]) => { const b = el('button', 'tl' + (id === active ? ' on' : ''), t(en, bn)); b.onclick = () => go(id); tp.append(b); });
+    paintMob(active);
+  }
+  function paintMob(active) {
+    const m = $('#mobNav'); m.replaceChildren();
+    const row = el('div', 'mrow');
+    TOP.slice(0, 2).forEach(([id, en, bn]) => { const b = el('button', 'chip' + (id === active ? ' on' : ''), t(en, bn)); b.onclick = () => { mobOpen = null; go(id); }; row.append(b); });
+    NAVG.slice(0, 5).forEach(([side, en, bn, ids], i) => { const b = el('button', 'chip cat' + (mobOpen === i ? ' open' : ''), t(en, bn) + (mobOpen === i ? ' \u25B4' : ' \u25BE')); b.setAttribute('aria-expanded', String(mobOpen === i)); b.onclick = () => { mobOpen = mobOpen === i ? null : i; paintMob(active); }; row.append(b); });
+    m.append(row);
+    if (mobOpen !== null) { const g = NAVG[mobOpen]; const pan = el('div', 'mpanel'); g[3].map(getTool).filter(Boolean).forEach(x => { const b = el('button', 'mi' + (x.id === active ? ' on' : '')); b.append(iconEl(x.icon, 16), el('span', '', t(x.title[0], x.title[1]))); b.onclick = () => { mobOpen = null; go(x.id); }; pan.append(b); }); m.append(pan); }
   }
   async function route() {
     const id = (location.hash.replace(/^#\//, '') || 'dashboard');
     const tl = getTool(id) || getTool('dashboard');
-    paintNav(tl.id);
+    mobOpen = null; paintNav(tl.id);
     pageTitle.textContent = t(tl.title[0], tl.title[1]);
     content.replaceChildren();
     await tl.render(content);
@@ -38,7 +60,7 @@
   }
   $('#langSel').onchange = async (e) => { await setLang(e.target.value); };
   $('#themeBtn').onclick = async () => { await setTheme(THEME === 'light' ? 'dark' : 'light'); };
-  $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
+  $('#tSearch').onsubmit = (e) => { e.preventDefault(); const q = $('#tSearchIn').value.trim(); if (!q) return; window.SCMAskQ = q; $('#tSearchIn').value = ''; go('ask'); };
   onLangChange(() => { paintStatic(); route(); });
   onThemeChange(paintStatic);
   window.addEventListener('hashchange', route);
