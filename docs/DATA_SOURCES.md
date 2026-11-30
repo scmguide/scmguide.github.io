@@ -1,0 +1,2 @@
+# Data sources
+Rule: no tariff, duty or tax rate is stored as data. Landed Cost shows the Bangladesh calculation method with citations (trade.gov Bangladesh import tariffs, NBR VAT FAQ, 2026) and tells users to confirm per HS code. Other destination notes cite their own authority in landed.js (CBP, gov.uk, CBIC, IRAS and others). Exchange rates: rates.json via a scheduled bot. Any new regulatory fact must carry an official source URL and an "as of" date before it is added.
