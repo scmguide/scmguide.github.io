@@ -22,7 +22,7 @@ const GROUPS = [
  ['Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
  ['Trade and customs','ট্রেড ও কাস্টমস',['hs','incoterms','checklist','cutoff']],
  ['Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','formulas','units','glossary','news']],
- ['Learn','শিখুন',['learn','aishort','aicourse','prompts','guide','concepts','topics','cookbook']]
+ ['Learn','শিখুন',['learn','aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']]
 ];
 const FEATURED = [
  ['landed','container','c1'],['route','ship','c2'],['loadplan','crane','c3'],['truckload','truck','c4'],['pallet','forklift','c5'],['compare','racks','c6']

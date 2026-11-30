@@ -3,7 +3,7 @@
    page is left, text is copied or Print-Screen is pressed (desktop only). A second warning voids the attempt. Nothing is recorded or sent anywhere. */
 'use strict';
 (function () {
-const PAGES = ['topics', 'learn', 'concepts', 'aicourse', 'aishort'];
+const PAGES = ['topics', 'learn', 'concepts', 'aicourse', 'aishort', 'logisticscourse'];
 const isGuard = () => PAGES.includes(location.hash.replace('#/', ''));
 const inField = e => { const n = e.target; return n && n.closest && n.closest('input,textarea,select'); };
 let exam = null;
