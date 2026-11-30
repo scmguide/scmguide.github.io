@@ -24,7 +24,7 @@ Static site on GitHub Pages. Client-side only: no backend, no keys, no ads. All 
 | Trade document checklists | Done | Shipment Checklists |
 
 ## Real gaps (not built yet)
-- Country Resources section (Bangladesh, Malaysia, Indonesia, Singapore) with dated, sourced regulatory facts.
+- Country Resources: Bangladesh done (v3.10, sourced and dated). Malaysia, Indonesia, Singapore not yet.
 - Document templates (commercial invoice, packing list). (LC cost, RFQ/PO, reorder point and customs value were added in v3.9.)
 - Written architecture and design docs beyond this folder; formal accessibility audit (WCAG 2.2 AA) not done.
 
