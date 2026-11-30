@@ -21,6 +21,28 @@ const DEST = {
 /* Every other country: generic entry with your own rates (we do not hold their tariff data). */
 const WORLD_DEST = WORLD_C.filter(c => !(c[7] && DEST[c[7]])).map(c => [c[0], c[1]]);
 WORLD_DEST.forEach(([id, nm]) => { DEST[id] = { name: nm, vatLabel: 'VAT / GST', vat: 0, note: 'We do not hold ' + nm + ' tariff or tax data. Enter duty, VAT/GST and other rates from that country\'s customs authority and check them before you rely on the result. Rates here start at zero on purpose.', bn: nm + '-এর শুল্ক বা করের তথ্য আমাদের কাছে নেই। সেই দেশের কাস্টমস কর্তৃপক্ষ থেকে শুল্ক, ভ্যাট/GST ও অন্যান্য হার নিয়ে বসান এবং ব্যবহারের আগে যাচাই করুন। হার ইচ্ছা করেই শূন্য থেকে শুরু।' }; });
+/* Sourced country layer (js/data/countrytax.js): only rates found on an official page on the read date. Everything else starts blank. */
+const CT = window.COUNTRYTAX || {}; const CT_KEY = {};
+WORLD_C.forEach(c => { if (c[7]) CT_KEY[c[7]] = DEST[c[7]] ? c[7] : c[0]; });
+Object.keys(DEST).forEach(k => { if (k !== 'BD') { DEST[k].vat = ''; DEST[k].ct = null; } });
+Object.entries(CT).forEach(([iso, d]) => { const k = CT_KEY[iso] || iso; const D = DEST[k]; if (!D) return; D.ct = d; if (d.vat) { D.vat = d.vat.rate; D.vatLabel = d.vatLabel || D.vatLabel; } });
+const BD_DEFAULTS = { duty: 10, rd: 0, sd: 0, ait: 5, excise: 0, sws: '' };
+const BLANK_DEFAULTS = { duty: '', rd: '', sd: '', ait: '', excise: '', sws: '' };
+function statusPanel(destKey) {
+  const D = DEST[destKey], box = el('div', 'notebox');
+  if (destKey === 'BD') { box.append(el('b', '', t('Bangladesh: sample defaults, NOT official rates. ', 'বাংলাদেশ: নমুনা ডিফল্ট, সরকারি হার নয়। ')), document.createTextNode(t('Duty 10%, VAT 15%, AIT 5% are example inputs. Check the current NBR / Bangladesh Customs tariff for your HS code. Official procedure pages are on the Country Resources page.', 'শুল্ক ১০%, ভ্যাট ১৫%, AIT ৫% উদাহরণ মাত্র। আপনার HS কোডের জন্য বর্তমান NBR / কাস্টমস ট্যারিফ দেখুন।'))); return box; }
+  const d = D.ct;
+  if (!d) { box.append(el('b', '', t('No official data held for ' + D.name + '. ', D.name + '-এর জন্য সরকারি তথ্য নেই। ')), document.createTextNode(t('Enter the duty and VAT/GST rates from the destination customs authority. Fields start blank on purpose; blank counts as 0.', 'গন্তব্য দেশের কাস্টমস কর্তৃপক্ষ থেকে শুল্ক ও ভ্যাট/GST হার দিন। ঘরগুলো ইচ্ছাকৃতভাবে ফাঁকা; ফাঁকা মানে ০।'))); return box; }
+  box.append(el('b', '', t('Official data for ' + D.name + ' (read ' + d.read + ')', D.name + '-এর সরকারি তথ্য (পড়া হয়েছে ' + d.read + ')')));
+  const ul = el('ul'); ul.style.margin = '6px 0 0 18px';
+  const add = (txt, src) => { const li = el('li'); li.append(document.createTextNode(txt + ' ')); const a = el('a', '', t('source', 'সূত্র')); a.href = src; a.target = '_blank'; a.rel = 'noopener'; li.append(a); ul.append(li); };
+  if (d.vat) add(d.vatLabel + ': ' + d.vat.rate + '%.', d.vat.src); else add(t('No standard rate confirmed here: enter yours.', 'স্ট্যান্ডার্ড হার নিশ্চিত নয়: নিজে দিন।'), (d.base && d.base.src) || (d.facts[0] && d.facts[0].src) || '#');
+  if (d.base) add(t('Tax base: ', 'করের ভিত্তি: ') + d.base.text + '.', d.base.src);
+  d.facts.forEach(f => add(f.text + '.', f.src));
+  (d.tariff || []).forEach(x => { const li = el('li'); const a = el('a', '', x.name); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; li.append(t('Duty by HS code: ', 'HS কোড অনুযায়ী শুল্ক: '), a); ul.append(li); });
+  box.append(ul, el('div', 'm', t('Duty rates depend on the HS code and are not stored here: enter the rate you find in the official tariff. Rates change; check the source before relying on the result.', 'শুল্কের হার HS কোডের ওপর নির্ভর করে এবং এখানে রাখা নেই: সরকারি ট্যারিফ থেকে দিন। হার বদলায়; ফলাফলের ওপর নির্ভর করার আগে সূত্র দেখুন।')));
+  return box;
+}
 const cargoCalc = (s) => {
   const cbmPerCarton = (num(s.l)*num(s.w)*num(s.h))/1e6, cartons = Math.ceil(num(s.cartons));
   const cbm = cbmPerCarton*cartons, grossKg = num(s.kg)*cartons, volKg = (num(s.l)*num(s.w)*num(s.h))/6000*cartons;
@@ -75,12 +97,13 @@ registerTool({
   blurb:['Full cost to your door: price, freight, insurance, duty, VAT, clearance. Every line editable.','দরজা পর্যন্ত পুরো খরচ: দাম, ফ্রেইট, বীমা, শুল্ক, ভ্যাট, ক্লিয়ারেন্স। প্রতিটি লাইন সম্পাদনাযোগ্য।'],
   async render(root){
     const saved = await store.get('landed_inputs', null);
-    const S = Object.assign({ product:'Example product', originCountry:'China', dest:'BD', incoterm:'FOB', mode:'sea-fcl', qty:1000, price:5, cartons:100, l:50, w:40, h:30, kg:12, containers:1, rate:2500, originCost:0, insPct:0.3, duty:10, excise:0, rd:0, sd:0, sws:10, xduty:0, ait:5, vat:15, thc:300, broker:150, inland:400, otherCost:0, fx:'' }, saved||{});
+    const S = Object.assign({ product:'Example product', originCountry:'China', originPort:'', destPort:'', dest:'BD', incoterm:'FOB', mode:'sea-fcl', qty:1000, price:5, cartons:100, l:50, w:40, h:30, kg:12, containers:1, rate:2500, originCost:0, insPct:0.3, duty:10, excise:0, rd:0, sd:0, sws:10, xduty:0, ait:5, vat:15, thc:300, broker:150, inland:400, otherCost:0, fx:'' }, saved||{});
     let OVER = {}, CUSTOM = await store.get('landed_custom', []);
     const FIELDS = [
       ['product',()=>t('Product name','পণ্যের নাম'),'t'],
-      ['originCountry',()=>t('Origin country','উৎস দেশ'),'t'],
+      ['originCountry',()=>t('Origin country','উৎস দেশ'),'sel',WORLD_C.map(c=>[c[1],c[1]])],['originPort',()=>t('Origin port / airport (optional label)','উৎস বন্দর / বিমানবন্দর (ঐচ্ছিক)'),'t'],
       ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]].concat(WORLD_DEST.map(x=>[x[0],x[1]+' ('+t('own rates','নিজের হার')+')']))],
+      ['destPort',()=>t('Destination port / airport (optional label)','গন্তব্য বন্দর / বিমানবন্দর (ঐচ্ছিক)'),'t'],
       ['incoterm',()=>'Incoterm','sel',Object.keys(LC_INCOTERMS).map(x=>[x,x])],
       ['mode',()=>t('Transport mode','পরিবহন মাধ্যম'),'sel',[['sea-fcl',t('Sea - full container (FCL)','সমুদ্র - পুরো কন্টেইনার (FCL)')],['sea-lcl',t('Sea - shared (LCL)','সমুদ্র - শেয়ারড (LCL)')],['air',t('Air freight','এয়ার ফ্রেইট')],['road',t('Road / courier (per kg)','রোড / কুরিয়ার (কেজি প্রতি)')]]],
       ['qty',()=>t('Quantity (units)','পরিমাণ (ইউনিট)')],
@@ -107,7 +130,7 @@ registerTool({
     ];
     const persist = ()=>store.set('landed_inputs', S);
     const wrap = el('div');
-    const note = el('div','notebox', t('Bangladesh and Malaysia presets come first. Every rate field and every cost line can be edited - the total updates instantly. All amounts in one currency of your choice.','বাংলাদেশ ও মালয়েশিয়া প্রিসেট আগে আছে। প্রতিটি হার ও খরচের লাইন সম্পাদনাযোগ্য - মোট সঙ্গে সঙ্গে বদলায়। সব অঙ্ক একই কারেন্সিতে দিন।'));
+    const note = el('div','notebox', t('Pick origin, destination, Incoterm and mode. Rates appear only where we found them on an official page (with source and date); otherwise fields stay blank for your own rates. Every rate and cost line can be edited. All amounts in one currency of your choice.','বাংলাদেশ ও মালয়েশিয়া প্রিসেট আগে আছে। প্রতিটি হার ও খরচের লাইন সম্পাদনাযোগ্য - মোট সঙ্গে সঙ্গে বদলায়। সব অঙ্ক একই কারেন্সিতে দিন।'));
     const grid = el('div','grid c3');
     const linesBox = el('div'); const totalBox = el('div');
     FIELDS.forEach(([k,labelFn,type,opts,only])=>{ if(!only && typeof opts==='string'){ only=opts; }
@@ -116,8 +139,8 @@ registerTool({
       if (type==='sel'){ inp = el('select'); opts.forEach(([v,n])=>{ const o=el('option','',n); o.value=v; inp.append(o); }); }
       else { inp = el('input'); if(type!=='t') inp.inputMode='decimal'; }
       inp.value = S[k];
-      inp.oninput = inp.onchange = ()=>{ S[k]=inp.value; if(k==='dest'){ S.vat=DEST[S.dest].vat; OVER={}; const vf=grid.querySelector('[data-k=vat]'); if(vf) vf.value=S.vat; } persist(); showHide(); recalc(); };
-      inp.dataset.k = k; w.append(lab, inp); grid.append(w);
+      inp.oninput = inp.onchange = ()=>{ S[k]=inp.value; if(k==='dest'){ S.vat=DEST[S.dest].vat; Object.assign(S, S.dest==='BD'?BD_DEFAULTS:BLANK_DEFAULTS); OVER={}; ['vat','duty','rd','sd','ait','excise','sws'].forEach(f=>{ const x=grid.querySelector('[data-k='+f+']'); if(x) x.value=S[f]; }); } persist(); showHide(); recalc(); };
+      inp.dataset.k = k; inp.id = 'lc_' + k; lab.htmlFor = inp.id; w.append(lab, inp); grid.append(w);
     });
     function showHide(){ grid.childNodes.forEach(w=>{ if(!w.dataset||!w.dataset.only) return; w.hidden = w.dataset.only!==S.dest; }); }
     let CUR = [];
@@ -150,11 +173,11 @@ registerTool({
         linesBox.append(row);
       });
       updTotal();
-      const dn=el('div','warnbox'); dn.textContent = LANG==='bn'? DEST[S.dest].bn : DEST[S.dest].note; linesBox.append(dn);
+      linesBox.append(statusPanel(S.dest));
     }
     function downloadCSV(){
       const lines=liveLines(), tot=totalOf(lines);
-      const rows=[['Global SCM Guide Toolkit - landed cost sheet'],[t('Product','পণ্য'),S.product],[t('Route','রুট'),`${S.originCountry} -> ${DEST[S.dest].name}`],['Incoterm',S.incoterm],[t('Mode','মাধ্যম'),S.mode],[t('Quantity','পরিমাণ'),S.qty],[],[t('Line','লাইন'),t('Amount','অঙ্ক'),t('Basis / note','ভিত্তি / নোট')]];
+      const rows=[['Global SCM Guide Toolkit - landed cost sheet'],[t('Product','পণ্য'),S.product],[t('Route','রুট'),`${S.originCountry}${S.originPort?' ('+S.originPort+')':''} -> ${DEST[S.dest].name}${S.destPort?' ('+S.destPort+')':''}`],['Incoterm',S.incoterm],[t('Mode','মাধ্যম'),S.mode],[t('Quantity','পরিমাণ'),S.qty],[],[t('Line','লাইন'),t('Amount','অঙ্ক'),t('Basis / note','ভিত্তি / নোট')]];
       lines.forEach(l=>rows.push([l.label,num(l.amount).toFixed(2),l.note]));
       rows.push(['TOTAL',tot.toFixed(2),''],[t('Per unit','প্রতি ইউনিট'),(num(S.qty)?tot/num(S.qty):0).toFixed(4),'']);
       rows.push([],[t('Estimate only - confirm rates with customs, carrier and your C&F agent.','শুধু অনুমান - কাস্টমস, ক্যারিয়ার ও C&F এজেন্টের কাছে হার নিশ্চিত করুন।')+' '+new Date().toISOString().slice(0,10)]);
