@@ -166,7 +166,8 @@ registerTool({
     const csvB=el('button','btn p'); csvB.append(iconEl('download',16), document.createTextNode(' '+t('Download CSV (Excel)','CSV ডাউনলোড (Excel)'))); csvB.onclick=downloadCSV;
     const prB=el('button','btn g',t('Print / save PDF','প্রিন্ট / PDF সেভ')); prB.onclick=()=>window.print();
     const clrB=el('button','btn g',t('Reset edits','এডিট রিসেট')); clrB.onclick=async()=>{ OVER={}; CUSTOM=[]; await store.set('landed_custom',[]); recalc(); };
-    btns.append(addB,csvB,prB,clrB);
+    const idB=el('button','btn g',t('Preset: Indonesia to Bangladesh','প্রিসেট: ইন্দোনেশিয়া থেকে বাংলাদেশ')); idB.onclick=()=>{ S.originCountry='Indonesia'; S.dest='BD'; S.vat=DEST.BD.vat; OVER={}; persist(); location.reload(); };
+    btns.append(idB,addB,csvB,prB,clrB);
     wrap.append(note,grid,btns,linesBox,totalBox,el('div','footer-note',DISCLAIMER()));
     root.append(wrap);
     showHide(); recalc();

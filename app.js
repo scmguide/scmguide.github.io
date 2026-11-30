@@ -3,11 +3,11 @@
 (async function () {
   await initLang(); await initTheme();
   const nav = $('#nav'), content = $('#content'), pageTitle = $('#pageTitle');
-  const order = ['dashboard','ask','visual','landed','route','fx','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','compare','demurrage','inventory','formulas','units','incoterms','checklist','guide','prompts','learn','aishort','aicourse','logisticscourse','concepts','topics','cookbook','cutoff','glossary','legal','news'];
+  const order = ['dashboard','ask','visual','landed','route','fx','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','modes','compare','demurrage','inventory','formulas','units','incoterms','checklist','guide','prompts','learn','aishort','aicourse','logisticscourse','concepts','topics','cookbook','cutoff','glossary','legal','news'];
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
-    $('#sideFoot').textContent = 'v3.7 · '+t('build','বিল্ড')+' 20261130n · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
+    $('#sideFoot').textContent = 'v3.8 · '+t('build','বিল্ড')+' 20261130o · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
     { const ab = document.createElement('a'); ab.href = '#/about'; ab.textContent = t('About the creator','নির্মাতার পরিচয়'); ab.style.cssText = 'display:block;margin-top:6px'; $('#sideFoot').append(ab); }
     window.SCMLinkedIn = () => { const a = document.createElement('a'); a.href = 'https://www.linkedin.com/company/global-supply-chain-guide/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('Follow us on LinkedIn','LinkedIn-এ আমাদের ফলো করুন'); a.style.cssText = 'display:block;margin-top:6px'; return a; };
     $('#sideFoot').append(window.SCMLinkedIn());
@@ -18,7 +18,7 @@
     $('#themeBtn').replaceChildren(THEME === 'light' ? iconEl('moon',15) : iconEl('sun',15), document.createTextNode(' ' + (THEME === 'light' ? t('Dark','ডার্ক') : t('Light','লাইট'))));
   }
   const NAVG = [
-    ['L','Costs and routes','খরচ ও রুট',['landed','route','fx','freight','compare','demurrage','tripcost']],
+    ['L','Costs and routes','খরচ ও রুট',['landed','route','fx','freight','modes','compare','demurrage','tripcost']],
     ['L','Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
     ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','incoterms','checklist','cutoff']],
     ['L','Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','formulas','units','glossary','news']],
