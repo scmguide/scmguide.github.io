@@ -22,7 +22,7 @@ window.TEMPLATE_LIB = CATS;
 
 function diagram(onPick) {
   const W = 720, H = 560, cx = W / 2, cy = H / 2 + 5;
-  const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Template library map: seven categories around the supply chain' });
+  const s = sv('svg', { viewBox: `-130 0 ${W + 260} ${H}`, role: 'group', 'aria-label': 'Template library map: seven categories around the supply chain' });
   s.setAttribute('class', 'ecomap');
   [190, 130].forEach((r, i) => sv('circle', { cx, cy, r, fill: 'none', stroke: 'currentColor', 'stroke-opacity': i ? .12 : .2, 'stroke-dasharray': i ? '' : '5 6' }, s));
   const mid = sv('g', {}, s);
