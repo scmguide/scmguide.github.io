@@ -117,7 +117,7 @@ registerTool({ id: 'alltools', icon: 'calculator', title: ['Tools & Calculators'
   function menu(){const nav=document.getElementById('topLinks');if(!nav||document.getElementById('menuBtn'))return;
     const btn=document.createElement('button');btn.id='menuBtn';btn.type='button';btn.textContent='Menu';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','topLinks');
     btn.onclick=()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);};
-    nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+    nav.addEventListener('click',e=>{if(e.target.closest('a,button')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
     nav.parentNode.insertBefore(btn,nav);}
   menu();document.addEventListener('DOMContentLoaded',menu);
 })();

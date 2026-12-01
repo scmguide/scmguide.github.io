@@ -13,22 +13,71 @@ const ls = {
 const today = () => new Date().toISOString().slice(0, 10);
 const dayCount = () => { const o = ls.get('scmask:day', { d: '', n: 0 }); return o.d === today() ? o.n : 0; };
 
+const SYN = {
+  shipping: ['freight', 'cargo', 'transport'], freight: ['shipping', 'cargo', 'transport'], cargo: ['freight', 'shipment'], shipment: ['cargo', 'freight'],
+  goods: ['cargo', 'products'], tax: ['vat', 'gst', 'duty'], vat: ['tax', 'gst'], gst: ['vat', 'tax'], duty: ['tariff', 'customs', 'tax'],
+  tariff: ['duty', 'hs'], customs: ['duty', 'clearance', 'import'], clearance: ['customs'], import: ['customs', 'duty'],
+  container: ['cbm', 'teu', 'fcl', 'lcl'], warehouse: ['storage', 'inventory', 'wms'], storage: ['warehouse', 'inventory'], stock: ['inventory'],
+  price: ['cost'], cost: ['charge', 'price', 'fee'], charge: ['cost', 'fee'], fee: ['charge', 'cost'],
+  eta: ['arrival', 'transit'], hs: ['tariff', 'classification'], demurrage: ['detention', 'port'], detention: ['demurrage'],
+  incoterm: ['incoterms'], incoterms: ['fob', 'cif', 'exw'], fob: ['incoterms'], cif: ['incoterms'], exw: ['incoterms'],
+  truck: ['road'], lorry: ['truck', 'road'], documents: ['documentation'], paperwork: ['documents'],
+  reorder: ['rop'], weight: ['chargeable'], volume: ['cbm']
+};
+const STOP = new Set(('what,is,the,a,an,of,to,for,in,on,how,does,do,i,we,you,me,my,and,or,vs,are,with,from,at,by,it,its,much,many,which,need,needed').split(','));
+const INCO = [['EXW', 'Ex Works: buyer collects at the seller premises'], ['FCA', 'Free Carrier: seller hands goods to the buyer carrier at a named place'], ['FAS', 'Free Alongside Ship: sea, seller places goods alongside the vessel'], ['FOB', 'Free on Board: sea, seller loads the goods on the vessel'], ['CFR', 'Cost and Freight: sea, seller pays freight to the destination port'], ['CIF', 'Cost, Insurance and Freight: sea, seller pays freight and insurance'], ['CPT', 'Carriage Paid To: any mode, seller pays carriage to the named place'], ['CIP', 'Carriage and Insurance Paid To: any mode, seller also pays insurance'], ['DAP', 'Delivered at Place: seller brings goods to the named place, buyer clears import'], ['DPU', 'Delivered at Place Unloaded: seller also unloads'], ['DDP', 'Delivered Duty Paid: seller delivers import-cleared goods']];
+const wsplit = s => s.toLowerCase().split(/[^a-z0-9ঀ-৿]+/).filter(x => x.length > 1);
+
+let IDX = null;
 function entries() {
   const E = [];
   TOOLS.forEach(x => E.push({ kind: ['Tool', 'টুল'], t: [x.title[0], x.title[1]], s: [(x.blurb && x.blurb[0]) || '', (x.blurb && x.blurb[1]) || ''], u: '#/' + x.id }));
   if (typeof TERMS !== 'undefined') TERMS.forEach(g => E.push({ kind: ['Glossary', 'শব্দকোষ'], t: [g.term, g.term], s: [g.en, g.bn], u: '#/glossary' }));
   if (typeof GUIDES !== 'undefined') GUIDES.forEach(g => { const txt = (g.body || []).map(r => Array.isArray(r) ? r.join(' ') : String(r)).join(' '); E.push({ kind: ['Guide', 'গাইড'], t: [g.title[0], g.title[1]], s: [txt.slice(0, 220), ''], u: '#/guide' }); });
   if (window.PROMPTLIB) (PROMPTLIB.areas || []).forEach(a => (a.prompts || []).forEach(p => E.push({ kind: ['AI prompt', 'AI প্রম্পট'], t: [p.title, p.title], s: [p.use || '', ''], u: '#/prompts' })));
+  INCO.forEach(([c, d]) => E.push({ kind: ['Incoterms', 'ইনকোটার্মস'], t: [c + ' Incoterms 2020', c], s: [d, ''], u: '#/incoterms' }));
+  if (typeof WORLD_C !== 'undefined') WORLD_C.forEach(c => E.push({ kind: ['Country', 'দেশ'], t: [c[1] + ' ' + c[0], c[1]], s: ['Import VAT, duty and customs links with official sources', 'আমদানি ভ্যাট, শুল্ক ও কাস্টমস'], u: '#/country' }));
   return E;
 }
+function index() { if (!IDX) IDX = entries().map(e => ({ e, T: wsplit(e.t[0] + ' ' + e.t[1]), S: wsplit(e.s[0] + ' ' + e.s[1]).slice(0, 120) })); return IDX; }
+function ed1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, d = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++d > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return (d + (a.length - i) + (b.length - j)) <= 1;
+}
+function tokScore(tok, words) {
+  let best = 0;
+  for (const w of words) {
+    if (w === tok) return 1;
+    if (w.length > 2 && tok.length > 2 && (w.startsWith(tok) || tok.startsWith(w))) { best = Math.max(best, .8); continue; }
+    if (tok.length > 3 && Math.abs(w.length - tok.length) < 2 && w[0] === tok[0] && ed1(tok, w)) best = Math.max(best, .6);
+  }
+  return best;
+}
+function popular() {
+  const want = ['landed', 'hs', 'incoterms', 'assistant', 'country'];
+  return index().filter(r => want.indexOf(r.e.u.slice(2)) > -1).sort((a, b) => want.indexOf(a.e.u.slice(2)) - want.indexOf(b.e.u.slice(2))).map(r => r.e);
+}
 function search(q) {
-  const toks = q.toLowerCase().split(/[^a-z0-9ঀ-৿]+/).filter(x => x.length > 1);
-  if (!toks.length) return [];
-  return entries().map(e => {
-    const T = (e.t[0] + ' ' + e.t[1]).toLowerCase(), S = (e.s[0] + ' ' + e.s[1]).toLowerCase();
-    let sc = 0; toks.forEach(w => { if (T.includes(w)) sc += 3; else if (S.includes(w)) sc += 1; });
-    return { e, sc };
-  }).filter(x => x.sc > 0 && x.e.u !== '#/ask').sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.e);
+  const toks = wsplit(q).filter(x => !STOP.has(x));
+  if (!toks.length) return { hits: popular(), nearest: 2 };
+  const ex = toks.map(x => [x, 1]);
+  toks.forEach(x => (SYN[x] || []).forEach(y => ex.push([y, .5])));
+  const scored = index().map(r => {
+    let sc = 0;
+    ex.forEach(([tok, w]) => { sc += w * (3 * tokScore(tok, r.T) + tokScore(tok, r.S)); });
+    return { e: r.e, sc };
+  }).filter(x => x.sc > 0 && x.e.u !== '#/ask').sort((a, b) => b.sc - a.sc);
+  const strong = scored.filter(x => x.sc >= 1.5).slice(0, 6);
+  if (strong.length) return { hits: strong.map(x => x.e), nearest: 0 };
+  const near = scored.slice(0, 5);
+  if (near.length) return { hits: near.map(x => x.e), nearest: 1 };
+  return { hits: popular(), nearest: 2 };
 }
 
 function renderInto(root, consume) {
@@ -36,7 +85,7 @@ function renderInto(root, consume) {
   card.append(el('h2', '', t('Ask a supply-chain question', 'সাপ্লাই চেইনের প্রশ্ন করুন')));
   card.append(el('p', 'm', t('We search this site first and link the right page. The search runs in your browser: nothing is sent anywhere. If the site does not cover it, a free AI can try.', 'আগে এই সাইটে খুঁজে সঠিক পেজের লিংক দেখাই। খোঁজ আপনার ব্রাউজারেই হয়: কিছু কোথাও পাঠানো হয় না। সাইটে না থাকলে ফ্রি AI চেষ্টা করতে পারে।')));
   const form = el('form'); form.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
-  const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = MAX_Q;
+  const inp = document.createElement('input'); inp.id = 'askQ'; inp.type = 'text'; inp.maxLength = MAX_Q;
   inp.placeholder = t('e.g. What is a reorder point?', 'যেমন: রিঅর্ডার পয়েন্ট কী?');
   inp.style.cssText = 'flex:1;min-width:220px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)';
   inp.setAttribute('aria-label', t('Your question', 'আপনার প্রশ্ন'));
@@ -50,9 +99,8 @@ function renderInto(root, consume) {
   async function run() {
     const q = inp.value.trim(); out.replaceChildren();
     if (!q) { out.append(el('div', 'm', t('Type a question first.', 'আগে একটি প্রশ্ন লিখুন।'))); return; }
-    const hits = search(q);
-    out.append(el('h3', '', t('On this site', 'এই সাইটে')));
-    if (!hits.length) out.append(el('div', 'm', t('No matching page on this site.', 'সাইটে মিলে এমন পেজ নেই।')));
+    const res = search(q), hits = res.hits;
+    out.append(el('h3', '', res.nearest ? t('No exact match - nearest pages', 'হুবহু মিল নেই - সবচেয়ে কাছের পেজ') : t('On this site', 'এই সাইটে')));
     hits.forEach(h => {
       const a = el('a'); a.href = h.u; a.style.cssText = 'display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit';
       const top = el('div'); const badge = el('span', 'aibadge', t(h.kind[0], h.kind[1])); badge.style.marginRight = '8px';
