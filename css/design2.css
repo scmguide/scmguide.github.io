@@ -110,3 +110,30 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 @keyframes mhpan{from{transform:scale(1.05) translate(-4%,-2%)}to{transform:scale(1.16) translate(4%,2%)}}
 @keyframes hshine{from{background-position:150% 0}to{background-position:-150% 0}}
 @media (prefers-reduced-motion:reduce){.hero4 .hbg,.hero4 .hshine{animation:none}.hero4 .mpause{display:none}}
+
+/* tappable cards */
+.feat{border:0;background:none;gap:16px}
+.feat a.tcard{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-top:4px solid var(--ac,var(--teal));border-radius:10px;background:var(--panel);box-shadow:0 1px 2px rgba(18,38,58,.08),0 6px 16px rgba(18,38,58,.06);min-height:44px;transition:transform .15s,box-shadow .15s}
+.feat a.tcard:last-child{border-right:1px solid var(--line)}
+.feat a.tcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,38,58,.1),0 12px 24px rgba(18,38,58,.14);background:var(--panel)}
+.feat a.tcard:active{transform:translateY(0) scale(.99);box-shadow:0 1px 2px rgba(18,38,58,.12)}
+.feat a.tcard:focus-visible{outline:3px solid var(--ac,var(--teal));outline-offset:2px}
+.tcard .tic{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ac) 14%,var(--panel));color:var(--ac)}
+.tcard b{margin:2px 0 0!important}
+.tcard .tdesc{flex:1}
+.tcard .tgo{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--ac)}
+[data-theme="dark"] .tcard .tic,[data-theme="dark"] .tcard .tgo{color:color-mix(in srgb,var(--ac) 45%,#fff)}
+[data-theme="dark"] .feat a.tcard{box-shadow:0 1px 2px rgba(0,0,0,.4)}
+@media (max-width:980px){.feat a.tcard{border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.feat{grid-template-columns:1fr}}
+.lrow{display:flex;flex-direction:column;position:relative;padding:14px 48px 14px 16px;margin:0 0 10px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;background:var(--panel);min-height:56px;box-shadow:0 1px 2px rgba(18,38,58,.06);transition:transform .15s,box-shadow .15s}
+.lrow::after{content:"\2192";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--teal2)}
+.lrow:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(18,38,58,.12)}.lrow:hover b{text-decoration:none}
+.lrow:active{transform:scale(.99)}.lrow:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[data-theme="dark"] .lrow::after{color:#7fd6cf}
+
+.tcard .tart{display:block;margin:-20px -20px 4px;height:88px;border-radius:6px 6px 0 0;color:var(--ac);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--panel)),color-mix(in srgb,var(--ac) 5%,var(--panel)))}
+.tcard .tart svg{width:100%;height:100%;display:block}
+.tcard .tic{margin-top:-30px;background:var(--panel);box-shadow:0 2px 8px rgba(18,38,58,.15);border:1px solid var(--line)}
+[data-theme="dark"] .tcard .tart{color:color-mix(in srgb,var(--ac) 45%,#fff)}
+@media (prefers-reduced-motion:no-preference){.tcard:hover .tart svg{transform:scale(1.04)}.tcard .tart svg{transition:transform .3s}}

@@ -8,3 +8,6 @@
 - Data: rates.json and news.json are refreshed by scheduled bots. Rates and news are informational.
 - Cache busting: the ?v= tag in index.html is bumped on each release.
 - Tests (outside repo): headless-browser checks for the course, Ask, navigation and Compare Modes, run before each release.
+
+## Card illustrations
+The four featured-tool card illustrations and icons (js/tools/site2.js, ART array) are original inline SVG drawn for this site. No third-party assets, no licence needed. Copyright: All Rights Reserved.
