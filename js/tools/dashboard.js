@@ -80,7 +80,6 @@ registerTool({
     hero.append(txt,mapBox);
     wrap.append(hero);
     if(window.SCMAsk) window.SCMAsk.renderInto(wrap);
-    { const ib=el('section','isoband'); ib.append(window.SCMIso()); const cap=el('div','isocap'); cap.append(el('span','',t('Original illustration: cargo moves from ship to warehouse to plane. Not live data.','নিজস্ব চিত্র: জাহাজ থেকে গুদাম ও বিমানে মাল যাচ্ছে। লাইভ তথ্য নয়।'))); const pb=el('button','',t('Pause','থামান')); pb.setAttribute('aria-pressed','false'); pb.onclick=()=>{ const p=ib.classList.toggle('paused'); pb.textContent=p?t('Play','চালান'):t('Pause','থামান'); pb.setAttribute('aria-pressed',String(p)); }; cap.append(pb); ib.append(cap); wrap.append(ib); }
     /* stats */
     const nC=(typeof WORLD_C!=='undefined')?WORLD_C.length:0, nF=(typeof FX_SNAPSHOT!=='undefined'&&FX_SNAPSHOT.rates)?Object.keys(FX_SNAPSHOT.rates).length:0, nT=TOOLS.length-1;
     if(nC&&nF){ const st=el('div','stats'); [[nT,t('tools and pages','টুল ও পেজ')],[nC,t('countries and territories','দেশ ও অঞ্চল')],[nF,t('currencies','মুদ্রা')],['2+14',t('languages (14 machine-translated)','ভাষা (১৪টি মেশিন-অনুবাদ)')]].forEach(([n,l])=>{ const c=el('div','stat'); c.append(el('b','',String(n)),el('span','',l)); st.append(c); }); wrap.append(st); }
@@ -108,7 +107,7 @@ registerTool({
     const lk=el('div','card'); lk.style.marginTop='12px';
     lk.append(el('h3','',t('More free tools','আরও ফ্রি টুল')));
     const a=el('a','','Global SCM Guide - '+t('glossary, news and courses on the web','ওয়েবে শব্দকোষ, খবর ও কোর্স'));
-    a.href='https://scmguide.github.io/'; a.target='_blank'; a.rel='noopener noreferrer';
+    a.href=((window.SITE&&window.SITE.base)||location.origin)+'/'; a.target='_blank'; a.rel='noopener noreferrer';
     lk.append(a);
     wrap.append(lk);
     wrap.append(el('div','footer-note',t('Map: Natural Earth (public domain). Fonts: Fraunces and Manrope (SIL Open Font License). Equipment icons: drawn by us. ','মানচিত্র: Natural Earth (পাবলিক ডোমেইন)। ফন্ট: Fraunces ও Manrope (SIL Open Font License)। ইকুইপমেন্ট আইকন: আমাদের আঁকা। ')+DISCLAIMER()));

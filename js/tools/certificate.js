@@ -1,7 +1,7 @@
 /* Certificate of Completion: a self-study record made on your device. Not accredited. Original design. */
 'use strict';
 (function () {
-const BRAND = 'Global SCM Guide', URLTXT = 'scmguide.github.io';
+const BRAND = 'Global SCM Guide', URLTXT = (window.SITE && window.SITE.host) || location.host;
 const STATEMENT = 'Self-study record only. From an unproctored online exam. Not accredited and not verifiable by others.';
 const pad2 = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };

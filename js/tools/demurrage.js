@@ -11,8 +11,8 @@ registerTool({
     wrap.append(el('div','notebox',t('Lines give free days, then charge per container per day, and the daily rate usually climbs in tiers. Enter your line\'s tariff - examples shown. Demurrage = inside the port. Detention = outside the port, same math.','লাইনগুলো ফ্রি দিন দেয়, তারপর প্রতি কন্টেইনার প্রতিদিন চার্জ, আর দৈনিক রেট সাধারণত স্তরে স্তরে বাড়ে। আপনার লাইনের ট্যারিফ দিন - উদাহরণ দেখানো আছে। ডেমারেজ = বন্দরের ভিতরে। ডিটেনশন = বন্দরের বাইরে, হিসাব একই।')));
     const grid=el('div','frow c3');
     [['freeDays',()=>t('Free days','ফ্রি দিন')],['daysUsed',()=>t('Days actually used','আসলে ব্যবহৃত দিন')],['containers',()=>t('Containers','কন্টেইনার')],
-     ['t1d',()=>t('Tier 1: up to N days over','স্তর ১: প্রথম N দিন')],['t1r',()=>t('Tier 1 rate per day','স্তর ১ রেট /দিন')],
-     ['t2d',()=>t('Tier 2: up to N days over','স্তর ২: পরের N দিন')],['t2r',()=>t('Tier 2 rate per day','স্তর ২ রেট /দিন')],
+     ['t1d',()=>t('Tier 1: number of days (first days over free time)','স্তর ১: দিনের সংখ্যা (ফ্রি সময়ের পর প্রথম দিনগুলো)')],['t1r',()=>t('Tier 1 rate per day','স্তর ১ রেট /দিন')],
+     ['t2d',()=>t('Tier 2: number of days (the next days)','স্তর ২: দিনের সংখ্যা (পরের দিনগুলো)')],['t2r',()=>t('Tier 2 rate per day','স্তর ২ রেট /দিন')],
      ['t3r',()=>t('Tier 3 rate per day (after)','স্তর ৩ রেট /দিন (পরে)')]].forEach(([k,lf])=>{ const w=el('div'); w.append(el('label','',lf())); const i=el('input'); i.inputMode='decimal'; i.value=S[k]; i.oninput=()=>{S[k]=i.value;store.set('dem_inputs',S);calc();}; w.append(i); grid.append(w); });
     const out=el('div'); wrap.append(grid,out);
     function calc(){

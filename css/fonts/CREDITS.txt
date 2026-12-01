@@ -3,3 +3,5 @@ Fraunces, Copyright 2018 The Fraunces Project Authors (https://github.com/underc
 Manrope, Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope), SIL Open Font License 1.1.
 Font files obtained from Fontsource packages (https://fontsource.org), which redistribute the original OFL fonts.
 Bangla text uses the visitor's own system Bengali font.
+
+Inter (variable) and IBM Plex Sans: SIL Open Font License 1.1, via Fontsource (jsDelivr). Self-hosted.

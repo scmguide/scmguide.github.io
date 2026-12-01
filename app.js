@@ -25,7 +25,8 @@
     ['R','Learn','শিখুন',['learn','aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
     ['R','Help and legal','সহায়তা ও আইনি',['ask','legal']]
   ];
-  const TOP = [['dashboard','Dashboard','ড্যাশবোর্ড'],['ask','Ask or Search','জিজ্ঞাসা বা খোঁজ'],['landed','Landed cost','ল্যান্ডেড কস্ট'],['route','Route cost','রুট খরচ'],['learn','Learn','শিখুন']];
+  const TOP = [['home','Home','হোম'],['knowledge','SCM Knowledge','SCM জ্ঞান'],['trade','Global Trade','গ্লোবাল ট্রেড'],['alltools','Tools & Calculators','টুল ও ক্যালকুলেটর'],['country','Country Resources','কান্ট্রি রিসোর্স'],['learn','Knowledge Centre','নলেজ সেন্টার'],['about','About','সম্পর্কে']];
+  const SECT = {knowledge:'knowledge',topics:'knowledge',trade:'trade',incoterms:'trade',hs:'trade',valuation:'trade',lccost:'trade',checklist:'trade',country:'country',learn:'learn',home:'home',dashboard:'home',about:'about'};
   let mobOpen = null;
   const go = (id) => { if (location.hash === '#/' + id) route(); else location.hash = '#/' + id; };
   function item(tl, active) { const b = el('button', tl.id === active ? 'on' : ''); b.append(iconEl(tl.icon, 18), el('span', '', t(tl.title[0], tl.title[1]))); b.onclick = () => go(tl.id); return b; }
@@ -49,12 +50,13 @@
     if (mobOpen !== null) { const g = NAVG[mobOpen]; const pan = el('div', 'mpanel'); g[3].map(getTool).filter(Boolean).forEach(x => { const b = el('button', 'mi' + (x.id === active ? ' on' : '')); b.append(iconEl(x.icon, 16), el('span', '', t(x.title[0], x.title[1]))); b.onclick = () => { mobOpen = null; go(x.id); }; pan.append(b); }); m.append(pan); }
   }
   async function route() {
-    const id = (location.hash.replace(/^#\//, '') || 'dashboard');
+    const id0 = (location.hash.replace(/^#\//, '') || 'home'); const id = id0 === 'dashboard' ? 'home' : id0;
     const tl = getTool(id) || getTool('dashboard');
-    mobOpen = null; paintNav(tl.id);
+    mobOpen = null; paintNav(SECT[tl.id] || 'alltools');
     pageTitle.textContent = t(tl.title[0], tl.title[1]);
     content.replaceChildren();
     await tl.render(content);
+    if (!['home','knowledge','trade','alltools','imglib'].includes(tl.id)) { const hd = el('div','pghead'); const cr = el('div','crumb'); const ca = el('a','',t('Home','হোম')); ca.href='#/home'; cr.append(ca, document.createTextNode(' / ')); const cb = el('a','',t('Tools & Calculators','টুল ও ক্যালকুলেটর')); cb.href='#/alltools'; cr.append(cb); hd.append(cr, el('h1','',t(tl.title[0],tl.title[1])), el('p','',t(tl.blurb[0],tl.blurb[1]))); const bd = el('div','pgbody'); while (content.firstChild) bd.append(content.firstChild); content.append(hd, bd); }
     if (window.initExport) window.initExport(content);
     window.scrollTo(0, 0);
   }

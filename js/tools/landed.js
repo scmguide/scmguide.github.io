@@ -102,7 +102,7 @@ registerTool({
     const FIELDS = [
       ['product',()=>t('Product name','পণ্যের নাম'),'t'],
       ['originCountry',()=>t('Origin country','উৎস দেশ'),'sel',WORLD_C.map(c=>[c[1],c[1]])],['originPort',()=>t('Origin port / airport (optional label)','উৎস বন্দর / বিমানবন্দর (ঐচ্ছিক)'),'t'],
-      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]].concat(WORLD_DEST.map(x=>[x[0],x[1]+' ('+t('own rates','নিজের হার')+')']))],
+      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]].concat(WORLD_DEST.map(x=>[x[0],x[1]+(DEST[x[0]].ct?'':' ('+t('own rates','নিজের হার')+')')]))],
       ['destPort',()=>t('Destination port / airport (optional label)','গন্তব্য বন্দর / বিমানবন্দর (ঐচ্ছিক)'),'t'],
       ['incoterm',()=>'Incoterm','sel',Object.keys(LC_INCOTERMS).map(x=>[x,x])],
       ['mode',()=>t('Transport mode','পরিবহন মাধ্যম'),'sel',[['sea-fcl',t('Sea - full container (FCL)','সমুদ্র - পুরো কন্টেইনার (FCL)')],['sea-lcl',t('Sea - shared (LCL)','সমুদ্র - শেয়ারড (LCL)')],['air',t('Air freight','এয়ার ফ্রেইট')],['road',t('Road / courier (per kg)','রোড / কুরিয়ার (কেজি প্রতি)')]]],

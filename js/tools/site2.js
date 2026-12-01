@@ -1,0 +1,150 @@
+/* Preview: homepage, SCM Knowledge, Global Trade, Tools index, image library. Original text. */
+'use strict';
+(function () {
+const A = (h, c, txt) => { const a = el('a', c || '', txt); a.href = h; return a; };
+const row = (h, b, s, st) => { const a = A(h, 'lrow'); a.append(el('b', '', b)); if (s) a.append(el('span', '', s)); if (st) { const x = el('span', 'stat' + (st === 'soon' ? ' soon' : ''), st === 'soon' ? t('In progress', 'চলমান') : t('Available', 'আছে')); x.style.display = 'inline-block'; x.style.marginTop = '6px'; a.append(x); } return a; };
+const sec = (eyebrow, h, sub) => { const s = el('section', 'sec4'); s.append(el('div', 'eyebrow', eyebrow), el('h2', '', h)); if (sub) s.append(el('p', 'sub', sub)); return s; };
+const pghead = (crumb, h, p) => { const d = el('div', 'pghead'); const c = el('div', 'crumb'); c.append(A('#/home', '', t('Home', 'হোম')), document.createTextNode(' / ' + crumb)); d.append(c, el('h1', '', h), el('p', '', p)); return d; }; window.pghead = pghead;
+const T = (a, b) => t(a, b);
+
+const KNOW = [
+ ['Supply Chain Fundamentals', 'What a supply chain is, who is in it and how goods, money and information flow.'],
+ ['Supply Chain Strategy', 'Matching network design and service level to what the business competes on.'],
+ ['Supply Chain Planning', 'Turning demand and capacity into a plan for buying, making and moving.'],
+ ['Demand Planning', 'Forecasting demand, handling error and agreeing one number across the business.'],
+ ['Supply Chain Operations', 'Day-to-day execution: orders, fulfilment, exceptions and performance measures.'],
+ ['Inventory Management', 'How much to hold and when to reorder: safety stock, EOQ, ABC, turnover.'],
+ ['Warehouse Management', 'Layout, receiving, put-away, picking, packing and warehouse KPIs.'],
+ ['Distribution Management', 'Getting product from warehouses to customers through the right network.'],
+ ['Logistics Management', 'Moving and storing goods: modes, carriers, cost and service trade-offs.'],
+ ['Transportation Management', 'Choosing modes, loading vehicles, routing and controlling freight cost.'],
+ ['Procurement Management', 'Buying the right goods at the right total cost: RFQ, PO, contracts, spend.'],
+ ['Sourcing and Supplier Management', 'Finding, scoring and developing suppliers; managing supplier risk.'],
+ ['Production Planning', 'Scheduling materials, capacity and labour to meet the demand plan.'],
+ ['Forecasting', 'Moving average, smoothing and measuring forecast accuracy.'],
+ ['Risk Management', 'Spotting disruptions in supply, transport and trade, and planning responses.'],
+ ['Supply Chain Analytics', 'Using data to explain cost, service and inventory, and to decide.'],
+ ['Sustainability', 'Emissions, packaging and responsible sourcing in supply chain decisions.']
+];
+const LINKS = { 'Inventory Management': '#/inventory', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '#/freight', 'Supply Chain Fundamentals': '#/topics', 'Warehouse Management': '#/topics', 'Demand Planning': '#/topics' };
+
+registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blurb: ['', ''], async render(root) {
+  const w = el('div');
+  const hero = el('section', 'hero4'); const hbg = el('div','hbg'); hbg.style.backgroundImage = 'url(img/lib/hero-network.webp)'; hbg.setAttribute('aria-hidden','true'); hero.append(hbg, el('div','hshine')); const mp = el('button','mpause',t('Pause motion','মোশন বন্ধ')); mp.type='button'; mp.setAttribute('aria-pressed','false'); mp.onclick=()=>{const o=hero.classList.toggle('still'); mp.setAttribute('aria-pressed',o); mp.textContent=o?t('Play motion','মোশন চালু'):t('Pause motion','মোশন বন্ধ');}; hero.append(mp);
+  const hin = el('div', 'in');
+  hin.append(el('h1', '', T('Plan, price and move goods across borders with confidence', 'সীমান্ত পেরিয়ে মাল পরিকল্পনা, খরচ নির্ধারণ ও পরিবহন, আত্মবিশ্বাসের সাথে')),
+    el('p', 'lead', T('Free supply chain, logistics and international trade tools and guides. Work out landed cost, plan container loads, check Incoterms and learn the method behind each result.', 'বিনামূল্যে সাপ্লাই চেইন, লজিস্টিকস ও আন্তর্জাতিক বাণিজ্যের টুল ও গাইড। ল্যান্ডেড কস্ট হিসাব, কন্টেইনার লোড পরিকল্পনা, Incoterms যাচাই এবং প্রতিটি ফলাফলের পদ্ধতি শিখুন।')));
+  const f = el('form'); f.setAttribute('role', 'search'); const i = el('input'); i.placeholder = T('Search tools, terms and guides', 'টুল, শব্দ ও গাইড খুঁজুন'); i.setAttribute('aria-label', T('Search', 'খুঁজুন')); const b = el('button', '', T('Search', 'খুঁজুন')); b.type = 'submit'; f.append(i, b);
+  f.onsubmit = e => { e.preventDefault(); if (i.value.trim()) { window.SCMAskQ = i.value.trim(); location.hash = '#/ask'; } };
+  hin.append(f, el('div', 'who', T('For students, supply chain and procurement professionals, importers, exporters and freight teams. Free, no ads, no sign-up. Figures are estimates for planning.', 'শিক্ষার্থী, সাপ্লাই চেইন ও প্রকিউরমেন্ট পেশাজীবী, আমদানিকারক, রপ্তানিকারক ও ফ্রেইট টিমের জন্য। বিনামূল্যে, বিজ্ঞাপন নেই, সাইন-আপ নেই। সংখ্যাগুলো পরিকল্পনার অনুমান।')));
+  hero.append(hin);
+  w.append(hero);
+  // 4 featured tools
+  const s4 = sec(T('Featured tools', 'প্রধান টুল'), T('Start with the numbers that decide a shipment', 'যে সংখ্যা শিপমেন্ট ঠিক করে, সেখান থেকে শুরু'), '');
+  const ft = el('div', 'feat');
+  [['#/landed', '01', 'Landed Cost', T('Full cost to your door: goods, freight, insurance, duty, VAT and clearance. Bangladesh method built in.', 'দরজা পর্যন্ত পুরো খরচ: পণ্য, ফ্রেইট, বীমা, শুল্ক, ভ্যাট ও ক্লিয়ারেন্স। বাংলাদেশ পদ্ধতিসহ।')],
+   ['#/cbm', '02', T('CBM and container fill', 'CBM ও কন্টেইনার ভরা'), T('Volume, weight and how much fits in 20ft, 40ft and 40HC.', 'আয়তন, ওজন এবং ২০ফুট, ৪০ফুট ও ৪০HC-তে কতটা ধরে।')],
+   ['#/modes', '03', T('Air vs LCL vs FCL', 'এয়ার বনাম LCL বনাম FCL'), T('Compare cost and days for the same cargo, side by side.', 'একই মালের খরচ ও দিন পাশাপাশি তুলনা।')],
+   ['#/hs', '04', T('HS code lookup', 'HS কোড খোঁজ'), T('Find the 6-digit code and open the official tariff.', '৬-সংখ্যার কোড খুঁজে অফিসিয়াল ট্যারিফ খুলুন।')]].forEach(([h, n, ti, d]) => { const a = A(h); a.append(el('div', 'n', n), el('b', '', ti), el('span', '', d)); ft.append(a); });
+  s4.append(ft); w.append(s4);
+  // popular calculators
+  const s5 = sec(T('Popular calculators', 'জনপ্রিয় ক্যালকুলেটর'), T('Calculators you can use in a minute', 'এক মিনিটে ব্যবহার করার ক্যালকুলেটর'), '');
+  const c5 = el('div', 'cols2'); const L1 = el('div'), L2 = el('div');
+  [['#/demurrage', T('Demurrage and detention', 'ডেমারেজ ও ডিটেনশন'), T('Free days, tiers and total charge.', 'ফ্রি ডে, টায়ার ও মোট চার্জ।')], ['#/lccost', T('LC cost', 'এলসি খরচ'), T('Bank charges and cash tied up.', 'ব্যাংক চার্জ ও আটকে থাকা টাকা।')], ['#/valuation', T('Customs value (CIF)', 'কাস্টমস মূল্য (CIF)'), T('Build the value duty is charged on.', 'যে মূল্যে শুল্ক ধরা হয় তা তৈরি।')]].forEach(x => L1.append(row(...x)));
+  [['#/reorder', T('Reorder point and turnover', 'রিঅর্ডার পয়েন্ট ও টার্নওভার'), T('Min-max levels and days of stock.', 'মিন-ম্যাক্স ও স্টকের দিন।')], ['#/compare', T('Supplier compare and scorecard', 'সাপ্লায়ার তুলনা ও স্কোরকার্ড'), T('Landed cost per unit plus weighted score.', 'প্রতি ইউনিট ল্যান্ডেড কস্ট ও ওজনযুক্ত স্কোর।')], ['#/alltools', T('All 30+ tools and calculators', 'সব ৩০+ টুল ও ক্যালকুলেটর'), T('Browse by category.', 'ক্যাটাগরি অনুযায়ী দেখুন।')]].forEach(x => L2.append(row(...x)));
+  c5.append(L1, L2); s5.append(c5); w.append(s5);
+  // SCM categories
+  const s6 = sec(T('SCM Knowledge', 'SCM জ্ঞান'), T('Supply chain topics, from basics to analytics', 'সাপ্লাই চেইনের বিষয়, মৌলিক থেকে অ্যানালিটিক্স'), '');
+  const c6 = el('div', 'cols3'); [0, 1, 2].forEach(k => { const col = el('div'); KNOW.filter((_, i) => i % 3 === k).forEach(([n]) => col.append(row('#/knowledge', n))); c6.append(col); }); s6.append(c6, A('#/knowledge', 'btn g', T('All SCM topics', 'সব SCM বিষয'))); s6.lastChild.style.marginTop = '18px'; w.append(s6);
+  // global trade
+  const s7 = sec(T('Global Trade', 'গ্লোবাল ট্রেড'), T('Import and export, step by step', 'আমদানি ও রপ্তানি, ধাপে ধাপে'), T('Incoterms, customs, HS codes, valuation, documents and letters of credit, with tools that match each step.', 'Incoterms, কাস্টমস, HS কোড, মূল্যায়ন, ডকুমেন্ট ও এলসি, প্রতিটি ধাপের টুলসহ।'));
+  const c7 = el('div', 'cols2'); const a7 = el('div'), b7 = el('div');
+  [['#/incoterms', 'Incoterms 2020', T('All 11 rules and who pays what.', '১১টি নিয়ম এবং কে কী দেয়।')], ['#/hs', T('HS codes', 'HS কোড'), T('How classification works and where to check.', 'শ্রেণিবিন্যাস কীভাবে হয় ও কোথায় যাচাই।')], ['#/valuation', T('Customs valuation', 'কাস্টমস মূল্যায়ন'), T('What goes into the value.', 'মূল্যে কী কী ধরা হয়।')]].forEach(x => a7.append(row(...x)));
+  [['#/checklist', T('Import documentation', 'আমদানি ডকুমেন্ট'), T('Checklists for each shipment.', 'প্রতিটি শিপমেন্টের চেকলিস্ট।')], ['#/lccost', T('Letters of credit', 'লেটার অব ক্রেডিট'), T('Cost and cash impact.', 'খরচ ও নগদে প্রভাব।')], ['#/trade', T('All Global Trade topics', 'সব গ্লোবাল ট্রেড বিষয়'), T('Status of each topic.', 'প্রতিটি বিষয়ের অবস্থা।')]].forEach(x => b7.append(row(...x)));
+  c7.append(a7, b7); s7.append(c7); w.append(s7);
+  // country
+  const s8 = sec(T('Country Resources', 'কান্ট্রি রিসোর্স'), T('Country import information with sources and dates', 'উৎস ও তারিখসহ দেশভিত্তিক আমদানি তথ্য'), T('Every fact links to an official page and shows the date it was read. No unsourced rates.', 'প্রতিটি তথ্য অফিসিয়াল পেজে লিংকযুক্ত এবং পড়ার তারিখসহ। সোর্সবিহীন কোনো হার নেই।'));
+  const c8 = el('div', 'cols2'); const a8 = el('div'), b8 = el('div');
+  a8.append(row('#/country', T('Bangladesh', 'বাংলাদেশ'), T('Customs clearance steps, documents, IRC, official links.', 'কাস্টমস ক্লিয়ারেন্সের ধাপ, ডকুমেন্ট, IRC, অফিসিয়াল লিংক।'), 'ok'), row('#/country', T('Malaysia', 'মালয়েশিয়া'), '', 'soon'));
+  b8.append(row('#/country', T('Indonesia', 'ইন্দোনেশিয়া'), '', 'soon'), row('#/country', T('Singapore', 'সিঙ্গাপুর'), '', 'soon')); c8.append(a8, b8); s8.append(c8); w.append(s8);
+  // articles
+  const s9 = sec(T('Knowledge articles', 'জ্ঞান নিবন্ধ'), T('Short guides with worked examples', 'উদাহরণসহ সংক্ষিপ্ত গাইড'), '');
+  const c9 = el('div', 'cols2'); const a9 = el('div'), b9 = el('div');
+  [['guide/cbm-calculation.html', T('How to calculate CBM', 'CBM কীভাবে হিসাব করবেন'), ''], ['guide/landed-cost.html', T('Landed cost explained', 'ল্যান্ডেড কস্ট ব্যাখ্যা'), '']].forEach(x => a9.append(row(...x)));
+  [['guide/incoterms.html', T('Incoterms 2020 guide', 'Incoterms ২০২০ গাইড'), ''], ['guide/demurrage-vs-detention.html', T('Demurrage vs detention', 'ডেমারেজ বনাম ডিটেনশন'), ''], ['guide/hs-code.html', T('What is an HS code?', 'HS কোড কী?'), '']].forEach(x => b9.append(row(...x)));
+  c9.append(a9, b9); s9.append(c9); w.append(s9);
+  // insights
+  const s10 = sec(T('Industry insights', 'ইন্ডাস্ট্রি ইনসাইট'), T('Supply chain news, collected automatically', 'স্বয়ংক্রিয়ভাবে সংগৃহীত সাপ্লাই চেইন খবর'), T('Headlines from public news feeds with links to the original publishers. We do not rewrite or claim them.', 'পাবলিক নিউজ ফিডের শিরোনাম, মূল প্রকাশকের লিংকসহ। আমরা সেগুলো নিজের বলে দাবি করি না।'));
+  s10.append(A('#/news', 'btn g', T('Open the news feed', 'খবর দেখুন'))); w.append(s10);
+  // methodology
+  const m = el('section', 'method'); m.append(el('div', 'eyebrow', T('Methodology and credibility', 'পদ্ধতি ও বিশ্বাসযোগ্যতা')), el('h2', '', T('How we keep this useful and honest', 'কীভাবে এটি কার্যকর ও সৎ রাখি')));
+  const mc = el('div', 'cols3');
+  [[T('Original content', 'মৌলিক কনটেন্ট'), T('Guides and lessons are written for this site. Standards and laws are cited, not copied.', 'গাইড ও পাঠ এই সাইটের জন্য লেখা। মান ও আইন উদ্ধৃত, কপি নয়।')], [T('Sourced facts only', 'শুধু সোর্সসহ তথ্য'), T('Duty, VAT and regulatory facts come from official pages, with the link and the date read. If we cannot source it, we leave it out.', 'শুল্ক, ভ্যাট ও নিয়মের তথ্য অফিসিয়াল পেজ থেকে, লিংক ও পড়ার তারিখসহ। সোর্স না পেলে বাদ।')], [T('Calculations you can check', 'যাচাইযোগ্য হিসাব'), T('Each calculator shows its formula and assumptions. Rates are yours to enter. Results are estimates, not customs or legal advice.', 'প্রতিটি ক্যালকুলেটর সূত্র ও অনুমান দেখায়। হার আপনি দেন। ফলাফল অনুমান, কাস্টমস বা আইনি পরামর্শ নয়।')]].forEach(([a, b]) => { const d = el('div'); d.append(el('b', '', a), el('p', '', b)); mc.append(d); });
+  m.append(mc, el('p', 'sub', T('Bangla text is machine-translated and may contain errors.', 'বাংলা লেখা মেশিন-অনুবাদ, ভুল থাকতে পারে।'))); w.append(m);
+  // footer
+  const ft2 = el('footer', 'foot4'); const g = el('div', 'cols4');
+  const c1 = el('div'); c1.append(el('h3', '', 'Global Supply Chain Management Guide'), el('p', '', T('Free supply chain, logistics and trade tools and guides.', 'বিনামূল্যে সাপ্লাই চেইন, লজিস্টিকস ও ট্রেড টুল ও গাইড।')));
+  const cb = (h, items) => { const c = el('div'); c.append(el('h3', '', h)); items.forEach(([l, tx]) => c.append(A(l, '', tx))); return c; };
+  g.append(c1, cb(T('Explore', 'দেখুন'), [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/alltools', T('Tools and calculators', 'টুল ও ক্যালকুলেটর')], ['#/country', 'Country Resources']]), cb(T('Learn', 'শিখুন'), [['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/glossary', T('Glossary', 'শব্দকোষ')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')]]), cb(T('About', 'সম্পর্কে'), [['#/about', T('About the creator', 'নির্মাতা সম্পর্কে')], ['#/legal', T('Terms, disclaimer, privacy', 'শর্ত, দাবিত্যাগ, গোপনীয়তা')]]));
+  ft2.append(g, el('div', 'legal', T('Estimates for planning only, not legal, tax or customs advice. All rights reserved. No ads, no tracking cookies.', 'শুধু পরিকল্পনার অনুমান, আইনি, কর বা কাস্টমস পরামর্শ নয়। সর্বস্বত্ব সংরক্ষিত। বিজ্ঞাপন নেই, ট্র্যাকিং কুকি নেই।'))); w.append(ft2);
+  root.append(w); } });
+
+registerTool({ id: 'knowledge', icon: 'book', title: ['SCM Knowledge', 'SCM জ্ঞান'], blurb: ['', ''], async render(root) {
+  const w = el('div'); w.append(pghead('SCM Knowledge', T('SCM Knowledge', 'SCM জ্ঞান'), T('Seventeen topics that make up supply chain management. Each line says what the topic covers and links to the best page we have today.', 'সাপ্লাই চেইন ব্যবস্থাপনার সতেরোটি বিষয়। প্রতিটির সারাংশ এবং এখন যে সেরা পেজ আছে তার লিংক।')));
+  const b = el('div', 'pgbody'); const tb = el('table', 'tbl'); const h = el('tr'); [T('Topic', 'বিষয়'), T('What it covers', 'কী নিয়ে'), T('Go to', 'যান'), T('Status', 'অবস্থা')].forEach(x => h.append(el('th', '', x))); tb.append(h);
+  KNOW.forEach(([n, d]) => { const tr = el('tr'); const l = LINKS[n]; tr.append(el('td', '', n), el('td', '', d)); const td = el('td'); if (l) td.append(A(l, '', l === '#/topics' ? T('Lessons by area', 'এলাকাভিত্তিক পাঠ') : T('Related tool', 'সংশ্লিষ্ট টুল'))); else td.textContent = '-'; tr.append(td); const s = el('td'); s.append(el('span', 'stat' + (l ? '' : ' soon'), l ? T('Partly covered', 'আংশিক') : T('Article in progress', 'নিবন্ধ চলমান'))); tr.append(s); tb.append(tr); });
+  b.append(tb, el('div', 'notebox', T('Honest status: today these topics are covered by lessons and tools, not by a dedicated article each. Articles are being written one topic at a time.', 'সৎ অবস্থা: এখন এই বিষয়গুলো পাঠ ও টুলে আছে, প্রতিটির আলাদা নিবন্ধ নেই। একটি একটি করে নিবন্ধ লেখা হচ্ছে।'))); b.lastChild.style.marginTop = '20px'; w.append(b); root.append(w); } });
+
+registerTool({ id: 'trade', icon: 'globe', title: ['Global Trade', 'গ্লোবাল ট্রেড'], blurb: ['', ''], async render(root) {
+  const w = el('div'); w.append(pghead('Global Trade', T('Global Trade', 'গ্লোবাল ট্রেড'), T('How goods are bought, shipped, cleared and paid for across borders, with the tool or page for each step.', 'সীমান্ত পেরিয়ে মাল কেনা, পাঠানো, ছাড় করা ও দাম মেটানো, প্রতিটি ধাপের টুল বা পেজসহ।')));
+    const b = el('div', 'pgbody'); const tb = el('table', 'tbl'); const h = el('tr'); [T('Topic', 'বিষয়'), T('What it covers', 'কী নিয়ে'), T('Go to', 'যান'), T('Status', 'অবস্থা')].forEach(x => h.append(el('th', '', x))); tb.append(h);
+  [['Import and Export Fundamentals', 'The steps of an import or export shipment from order to delivery.', '#/checklist', 'Shipment checklists', 1], ['Incoterms', 'Who pays, who carries risk and where delivery happens.', '#/incoterms', 'Incoterms 2020', 1], ['International Shipping', 'Sea, air and road options and how to compare them.', '#/modes', 'Compare modes', 1], ['Freight Forwarding', 'What a forwarder and C&F agent do and how their charges add up.', '#/freight', 'Freight and C&F helper', 1], ['Customs Clearance', 'Declaration, assessment, payment and release.', '#/country', 'Country resources', 1], ['HS Codes', 'How classification works and where to confirm a code.', '#/hs', 'HS lookup', 1], ['Customs Valuation', 'Which costs make up the value duty is charged on.', '#/valuation', 'Customs value build-up', 1], ['Import Documentation', 'Documents customs and banks ask for.', '#/checklist', 'Checklists', 1], ['Export Documentation', 'Commercial invoice, packing list, certificates of origin.', '', '', 0], ['International Payment Methods', 'Open account, advance payment, collection and LC.', '', '', 0], ['Letter of Credit', 'How an LC works and what it costs.', '#/lccost', 'LC cost calculator', 1], ['Trade Compliance', 'Licences, restricted goods and screening.', '', '', 0], ['Tariffs and Duties', 'How duty and tax stack on the customs value. You enter the rates.', '#/landed', 'Landed cost', 1]].forEach(([n, d, l, lt, ok]) => { const tr = el('tr'); tr.append(el('td', '', n), el('td', '', d)); const td = el('td'); if (l) td.append(A(l, '', lt)); else td.textContent = '-'; tr.append(td); const s = el('td'); s.append(el('span', 'stat' + (ok ? '' : ' soon'), ok ? T('Tool or page available', 'টুল/পেজ আছে') : T('Article in progress', 'নিবন্ধ চলমান'))); tr.append(s); tb.append(tr); });
+  b.append(tb); w.append(b); root.append(w); } });
+
+registerTool({ id: 'alltools', icon: 'calculator', title: ['Tools & Calculators', 'টুল ও ক্যালকুলেটর'], blurb: ['', ''], async render(root) {
+  const w = el('div'); const tfig = el('div','imgfig'); const tband = el('div','imgband'); tband.style.backgroundImage='url(img/lib/tools-banner.webp)'; tfig.append(tband); w.append(pghead(T('Tools and Calculators', 'টুল ও ক্যালকুলেটর'), T('Tools and Calculators', 'টুল ও ক্যালকুলেটর'), T('Every calculator on the site, grouped by the job it does. You enter the rates; the tool shows the formula.', 'সাইটের প্রতিটি ক্যালকুলেটর, কাজ অনুযায়ী সাজানো। হার আপনি দেন; টুল সূত্র দেখায়।'))); w.append(tfig);
+  const b = el('div', 'pgbody');
+  [['Costs and routes', ['assistant', 'landed', 'route', 'fx', 'freight', 'modes', 'lccost', 'compare', 'rfqpo', 'demurrage', 'tripcost']], ['Loading and transport', ['cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'roadrules', 'visual']], ['Trade and customs', ['hs', 'valuation', 'incoterms', 'checklist', 'cutoff']], ['Planning and reference', ['inventory', 'reorder', 'formulas', 'units', 'glossary']]].forEach(([g, ids]) => { const s = el('section', 'sec4'); s.append(el('h2', '', g)); const c = el('div', 'cols2'); const a = el('div'), bb = el('div'); ids.map(getTool).filter(Boolean).forEach((x, i) => (i % 2 ? bb : a).append(row('#/' + x.id, t(x.title[0], x.title[1]), t(x.blurb[0], x.blurb[1])))); c.append(a, bb); s.append(c); b.append(s); });
+  w.append(b); root.append(w); } });
+
+
+})();
+
+/* v2 fixes: keep the download bar under the page header; mobile menu button */
+(function(){
+  function fixBar(){const b=document.getElementById('resBar'),h=document.querySelector('.pghead'),body=document.querySelector('.pgbody');if(b&&h&&body&&b.parentNode!==body)body.prepend(b);}
+  new MutationObserver(fixBar).observe(document.body,{childList:true,subtree:true});
+  function menu(){const nav=document.getElementById('topLinks');if(!nav||document.getElementById('menuBtn'))return;
+    const btn=document.createElement('button');btn.id='menuBtn';btn.type='button';btn.textContent='Menu';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','topLinks');
+    btn.onclick=()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);};
+    nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+    nav.parentNode.insertBefore(btn,nav);}
+  menu();document.addEventListener('DOMContentLoaded',menu);
+})();
+
+/* accessibility pass: connect every visible label to its control, name unlabeled selects */
+(function(){
+  let n=0;
+  function pass(){
+    document.querySelectorAll('label:not([for])').forEach(l=>{
+      if(l.querySelector('input,select,textarea'))return;
+      let c=l.nextElementSibling; while(c&&!/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName)&&!c.querySelector?.('input,select,textarea'))c=c.nextElementSibling;
+      if(c&&!/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName))c=c.querySelector('input,select,textarea');
+      if(!c&&l.parentElement)c=l.parentElement.querySelector('input,select,textarea');
+      if(!c)return; if(!c.id)c.id='f'+(++n)+'_'+Math.random().toString(36).slice(2,6); l.htmlFor=c.id;});
+    document.querySelectorAll('select:not([id]):not([aria-label])').forEach(s=>{const l=s.closest('div')&&s.closest('div').querySelector('label');if(l&&!l.htmlFor){s.id='s'+(++n);l.htmlFor=s.id;}});
+  }
+  new MutationObserver(()=>{clearTimeout(pass.t);pass.t=setTimeout(pass,60);}).observe(document.body,{childList:true,subtree:true});
+  pass();
+})();
+
+(function(){
+  function pass2(){
+    document.querySelectorAll('.line-edit').forEach(d=>{const i=d.querySelector('input:not([aria-label])'),b=d.querySelector('.lbl b');if(i&&b)i.setAttribute('aria-label',b.textContent);});
+    const pt=document.getElementById('pageTitle'),c=document.getElementById('content');
+    if(pt&&c&&c.querySelector('h1')&&!pt.hidden)pt.hidden=true;
+    document.querySelectorAll('#content h3').forEach(h=>{if(h.getAttribute('aria-level'))return;let p=h.previousElementSibling,found=false;
+      const hs=[...document.querySelectorAll('#content h1,#content h2,#content h3')];const i=hs.indexOf(h);if(i>0&&hs[i-1].tagName==='H1'){h.setAttribute('role','heading');h.setAttribute('aria-level','2');}});
+  }
+  new MutationObserver(()=>{clearTimeout(pass2.t);pass2.t=setTimeout(pass2,80);}).observe(document.body,{childList:true,subtree:true});
+})();

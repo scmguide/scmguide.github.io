@@ -15,7 +15,7 @@ registerTool({
     const wrap=el('div');
     wrap.append(el('div','notebox',t('Incoterms 2020 (ICC) define who pays which leg and where risk moves from seller to buyer. They are not law by themselves - they apply when written into the contract.','ইনকোটার্মস ২০২০ (ICC) ঠিক করে দেয় কে কোন অংশের খরচ দেয় এবং ঝুঁকি কোথায় বিক্রেতা থেকে ক্রেতার কাছে যায়। এগুলো নিজে থেকে আইন নয় - চুক্তিতে লিখলে প্রযোজ্য হয়।')));
     const h1=el('h3','',t('Who pays what','কে কী দেয়')); h1.style.margin='18px 0 8px'; wrap.append(h1);
-    const tbl=el('table','tbl matrix');
+    const tbl=el('table','tbl matrix'); tbl.tabIndex=0; /* keyboard-scrollable on small screens */
     const head=el('tr');
     ['Incoterm',t('Export clearance','এক্সপোর্ট ক্লিয়ারেন্স'),t('Main freight','মূল ফ্রেইট'),t('Insurance','বীমা'),t('Import duty & tax','ইমপোর্ট শুল্ক ও কর')].forEach(x=>head.append(el('th','',x)));
     tbl.append(head);

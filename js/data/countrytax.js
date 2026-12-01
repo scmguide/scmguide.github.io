@@ -159,5 +159,83 @@ window.COUNTRYTAX={
    "text": "Value of the goods plus duty (if any) plus freight/postal/courier and insurance",
    "src": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst"
   }
+ },
+ "NO": {
+  "name": "Norway",
+  "vatLabel": "VAT (MVA)",
+  "read": "2026-12-01",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Food items carry a lower rate of 15%",
+    "src": "https://www.toll.no/en/online-shopping/calculation-norwegian-vat"
+   }
+  ],
+  "vat": {
+   "rate": 25,
+   "src": "https://www.toll.no/en/online-shopping/calculation-norwegian-vat"
+  },
+  "base": {
+   "text": "Item price plus customs duties and other taxes, shipping, insurance and any fees or commissions",
+   "src": "https://www.toll.no/en/online-shopping/calculation-norwegian-vat"
+  }
+ },
+ "CH": {
+  "name": "Switzerland",
+  "vatLabel": "Import VAT",
+  "read": "2026-12-01",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A reduced rate of 2.6% applies to goods listed in Article 25(2)(a) and (abis) of the VAT Act (the standard rate is used for other goods)",
+    "src": "https://www.bazg.admin.ch/dam/en/sd-web/E6uJ8zU45LH4/vat-rates-2025-en.pdf"
+   }
+  ],
+  "vat": {
+   "rate": 8.1,
+   "src": "https://www.bazg.admin.ch/dam/en/sd-web/E6uJ8zU45LH4/vat-rates-2025-en.pdf"
+  }
+ },
+ "SA": {
+  "name": "Saudi Arabia",
+  "vatLabel": "VAT",
+  "read": "2026-12-01",
+  "facts": [],
+  "vat": {
+   "rate": 15,
+   "src": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx"
+  }
+ },
+ "MX": {
+  "name": "Mexico",
+  "vatLabel": "IVA",
+  "read": "2026-12-01",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The IVA law sets other rates for some cases (for example 0% and border-region rules); check the law for your goods",
+    "src": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_del_Impuesto_al_Valor_Agregado.pdf"
+   }
+  ],
+  "vat": {
+   "rate": 16,
+   "src": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_del_Impuesto_al_Valor_Agregado.pdf"
+  }
+ },
+ "TH": {
+  "name": "Thailand",
+  "vatLabel": "VAT",
+  "read": "2026-12-01",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "This is the general VAT rate from the Revenue Department; zero-rate and exempt cases exist",
+    "src": "https://www.rd.go.th/english/6043.html"
+   }
+  ],
+  "vat": {
+   "rate": 7,
+   "src": "https://www.rd.go.th/english/6043.html"
+  }
  }
 };

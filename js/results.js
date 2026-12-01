@@ -1,7 +1,7 @@
 /* Download results as Excel (.xlsx), PDF and Word (.docx). All files are made on the device with our own code, no library, nothing is sent anywhere. */
 'use strict';
 (function () {
-const BRAND = 'Global SCM Guide', URLTXT = 'scmguide.github.io', COPY = '\u00a9 2026 Global SCM Guide. All rights reserved.';
+const BRAND = 'Global SCM Guide', URLTXT = (window.SITE && window.SITE.host) || location.host, COPY = '\u00a9 2026 Global SCM Guide. All rights reserved.';
 const NOTE = 'Estimate for information only. Not a quote, not customs, legal, tax or professional advice. Rates and rules are our own assumptions or public figures and can be out of date. Check with carriers, customs and authorities before you decide.';
 const IDS = ['landed', 'route', 'cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight', 'compare', 'demurrage', 'inventory', 'fx', 'cutoff', 'units'];
 const pad2 = n => String(n).padStart(2, '0');
