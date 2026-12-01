@@ -15,6 +15,7 @@ Calculators run in the browser and send no inputs anywhere. The optional Ask pag
 ## Calculators and tools (open in the app)
 
 - [Landed cost calculator](https://scmguide.github.io/#/landed): Route-based landed cost with Incoterm and mode; official country data shown only where sourced
+- [Free Excel templates](https://scmguide.github.io/#/templates): Downloadable xlsx trackers and planners with formulas and sample data; Procurement set available, more areas coming
 - [CBM calculator](https://scmguide.github.io/#/cbm): Cubic metres and weight from carton sizes
 - [HS code lookup](https://scmguide.github.io/#/hs): Search the HS 2022 nomenclature; no duty rates held
 - [Incoterms 2020 table](https://scmguide.github.io/#/incoterms): Who pays and who carries risk under each term

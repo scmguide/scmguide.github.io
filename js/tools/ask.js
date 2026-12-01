@@ -35,6 +35,7 @@ function entries() {
   if (typeof TERMS !== 'undefined') TERMS.forEach(g => E.push({ kind: ['Glossary', 'শব্দকোষ'], t: [g.term, g.term], s: [g.en, g.bn], u: '#/glossary' }));
   if (typeof GUIDES !== 'undefined') GUIDES.forEach(g => { const txt = (g.body || []).map(r => Array.isArray(r) ? r.join(' ') : String(r)).join(' '); E.push({ kind: ['Guide', 'গাইড'], t: [g.title[0], g.title[1]], s: [txt.slice(0, 220), ''], u: '#/guide' }); });
   if (window.PROMPTLIB) (PROMPTLIB.areas || []).forEach(a => (a.prompts || []).forEach(p => E.push({ kind: ['AI prompt', 'AI প্রম্পট'], t: [p.title, p.title], s: [p.use || '', ''], u: '#/prompts' })));
+  if (window.TEMPLATE_LIB) TEMPLATE_LIB.forEach(c => { E.push({ kind: ['Template', 'টেমপ্লেট'], t: [c.n + ' templates', c.bn], s: [c.d, c.bd], u: '#/templates' }); c.files.forEach(f => E.push({ kind: ['Template', 'টেমপ্লেট'], t: [f[1], f[1]], s: [f[2] + ' Excel xlsx template download', ''], u: '#/templates' })); });
   INCO.forEach(([c, d]) => E.push({ kind: ['Incoterms', 'ইনকোটার্মস'], t: [c + ' Incoterms 2020', c], s: [d, ''], u: '#/incoterms' }));
   if (typeof WORLD_C !== 'undefined') WORLD_C.forEach(c => E.push({ kind: ['Country', 'দেশ'], t: [c[1] + ' ' + c[0], c[1]], s: ['Import VAT, duty and customs links with official sources', 'আমদানি ভ্যাট, শুল্ক ও কাস্টমস'], u: '#/country' }));
   return E;
