@@ -1,0 +1,50 @@
+# Global Supply Chain Management Guide
+
+> A free, ad-free supply chain toolkit and plain-language guides for importers, exporters and students, in English and Bangla (Bangla is machine-translated). Content is original; country data is shown only with an official source link and read date; where no official data is held, the site says so and the user enters their own rate.
+
+Calculators run in the browser and send no inputs anywhere. The optional Ask page can send a typed question to a free third-party AI service, only when the visitor presses its AI button. Results are estimates to check, not legal, tax or customs advice.
+
+## Guides
+
+- [How to calculate CBM (cubic metres) for cargo](https://scmguide.github.io/guide/cbm-calculation.html): CBM is length x width x height in metres. Worked carton example, and the standard external size of 20 ft and 40 ft shipping containers.
+- [Demurrage vs detention: what is the difference?](https://scmguide.github.io/guide/demurrage-vs-detention.html): Demurrage is a charge for a container left in the terminal past free time. Detention is a charge for a container kept outside the terminal past free time.
+- [What is an HS code? How the Harmonized System works](https://scmguide.github.io/guide/hs-code.html): An HS code is a standard number for classifying traded goods. The first six digits are the same worldwide; countries add their own digits for tariffs.
+- [Incoterms 2020 explained: who pays and who carries the risk](https://scmguide.github.io/guide/incoterms.html): Incoterms 2020 are eleven ICC trade terms. They set where the seller delivers, who carries risk, and who pays which costs. Short plain-language guide.
+- [How to calculate landed cost for imported goods](https://scmguide.github.io/guide/landed-cost.html): Landed cost is the full cost of getting goods to your door: price, freight, insurance, duty, taxes and fees. Formula and a worked example with made-up numbers.
+
+## Calculators and tools (open in the app)
+
+- [Landed cost calculator](https://scmguide.github.io/#/landed): Route-based landed cost with Incoterm and mode; official country data shown only where sourced
+- [CBM calculator](https://scmguide.github.io/#/cbm): Cubic metres and weight from carton sizes
+- [HS code lookup](https://scmguide.github.io/#/hs): Search the HS 2022 nomenclature; no duty rates held
+- [Incoterms 2020 table](https://scmguide.github.io/#/incoterms): Who pays and who carries risk under each term
+- [Demurrage and detention calculator](https://scmguide.github.io/#/demurrage): Free-time and charge estimate from your own tariff
+- [Freight cost estimator](https://scmguide.github.io/#/freight): Cost per container, CBM or kg from your own rates
+- [Reorder point](https://scmguide.github.io/#/reorder): Demand x lead time + safety stock
+- [Glossary](https://scmguide.github.io/#/glossary): Supply chain terms in English and Bangla
+- [Country resources](https://scmguide.github.io/#/country): Sourced import notes, starting with Bangladesh
+- [Import and export checklists](https://scmguide.github.io/#/checklist): Typical documents and steps
+
+## AI prompt library
+
+- [AI prompts for supply chain analytics: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-analytics.html): 4 free, original prompts for analytics in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain exceptions: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-exceptions.html): 4 free, original prompts for exceptions in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain forecasting: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-forecasting.html): 4 free, original prompts for forecasting in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain logistics: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-logistics.html): 4 free, original prompts for logistics in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain planning: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-planning.html): 4 free, original prompts for planning in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain procurement: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-procurement.html): 4 free, original prompts for procurement in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain supplier risk: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-risk.html): 4 free, original prompts for supplier risk in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain spend analysis: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-spend-analysis.html): 4 free, original prompts for spend analysis in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompts for supply chain supplier checks: copy-ready templates](https://scmguide.github.io/guide/ai-prompts-supplier-checks.html): 4 free, original prompts for supplier checks in supply chain work. Copy, fill in the brackets, paste into any AI assistant, then check the answer.
+- [AI prompt library for supply chain work: free, copy-ready](https://scmguide.github.io/guide/ai-prompts.html): A free library of 36 original AI prompts for planning, forecasting, procurement, supplier checks, spend analysis, logistics, risk, exceptions and analytics.
+- [Three AI-assisted supply chain workflows (supplier, planning, exceptions)](https://scmguide.github.io/guide/ai-workflows-supply-chain.html): Three step-by-step workflows that combine the prompt library: onboarding a supplier, a monthly planning cycle, and handling a shipment exception.
+
+## Optional
+
+- [All guides](https://scmguide.github.io/guide/)
+- [Sitemap](https://scmguide.github.io/sitemap.xml)
+
+## Limits
+
+- Not an AI model or advisor; do not treat tool output as binding.
+- Tariff, duty and tax rates change: always confirm on the official customs or tax authority site.
