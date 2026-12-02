@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory management: how much to hold and when to reorder | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Why inventory exists, the four types (cycle, safety, pipeline, anticipation), the reorder point and EOQ ideas, the service level vs cost trade-off and ABC thinking, with a worked example. Chapter 6 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/inventory-management.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Inventory management: how much to hold and when to reorder"><meta property="og:description" content="Why inventory exists, the four types, reorder point and EOQ, service vs cost and ABC thinking, with a worked example. Chapter 6 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/inventory-management.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inventory management: how much to hold and when to reorder">
+<meta name="twitter:description" content="Why inventory exists, the four types, reorder point and EOQ, service vs cost and ABC thinking, with a worked example.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Inventory management: how much to hold and when to reorder", "description": "Why inventory exists, the four types (cycle, safety, pipeline, anticipation), the reorder point and EOQ ideas, the service level vs cost trade-off and ABC thinking.", "dateModified": "2026-12-02", "datePublished": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/inventory-management.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Inventory management", "item": "https://scmguide.github.io/guide/inventory-management.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Inventory management: how much to hold and when to reorder</h1>
+<p class="meta">Chapter 6 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-02">2 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Inventory exists because supply and demand never line up perfectly in time. Managing it means answering two questions for every item: how much to order when you order, and when to order it. Bigger batches cut ordering effort but raise stock; more safety stock protects service but ties up cash. The craft is in making those trade-offs item by item, with a reorder point you can compute and check, not in holding as little as possible.</div>
+
+<h2>Why inventory exists at all</h2>
+<p>Chapter 5 measured operations on service; inventory is one of the main levers that buys that service. Stock sits in a business for four honest reasons, and each reason has its own name.</p>
+<table>
+<tr><th>Type</th><th>Why it is there</th><th>If you cut it blindly</th></tr>
+<tr><td><b>Cycle stock</b></td><td>You order in batches (a full pallet, a container, a production run), so stock falls from full to empty between orders</td><td>Orders get small and frequent; ordering and transport costs climb</td></tr>
+<tr><td><b>Safety stock</b></td><td>Demand and lead time vary; the buffer absorbs the bad weeks</td><td>Stockouts appear exactly when a key customer orders</td></tr>
+<tr><td><b>Pipeline stock</b></td><td>Goods already paid for and moving: on the ship, on the truck, in customs</td><td>You cannot cut it without shorter routes or faster modes</td></tr>
+<tr><td><b>Anticipation stock</b></td><td>Built ahead of a known peak: festive season, a promotion, a factory shutdown</td><td>The peak arrives and the shelves are empty</td></tr>
+</table>
+<p>Naming matters because the levers differ. Cutting cycle stock means smaller batches or better ordering economics. Cutting safety stock means reducing the variability it covers, or accepting worse service. Pipeline stock only moves with lead time. A total "reduce inventory 20%" target that ignores the types usually cuts the wrong one first.</p>
+
+<h2>The trade-off you are really managing</h2>
+<p>Every inventory decision trades service against cost. More stock means better availability and more cash, space, insurance, damage and obsolescence. Less stock means the reverse. There is no free end of the scale; there is only a chosen point on it, set item by item. High-service promises on slow, cheap-to-store items are often sensible; the same promise on fast, expensive, fashion-driven items is how warehouses fill with last season's mistakes.</p>
+
+<h2>How much to order: the EOQ idea</h2>
+<p>Ordering a batch costs effort and money (raising the order, receiving, inspecting, paying), and holding stock costs money per unit per year. Order small and often and the ordering cost climbs; order huge and rare and the holding cost climbs. The economic order quantity (EOQ) is the batch size where the two annual costs balance: <code>EOQ = sqrt(2 x annual demand x ordering cost / holding cost per unit per year)</code>. Treat it as a compass, not a verdict: the inputs are estimates, and real constraints (full containers, minimum order quantities, shelf life) often matter more than the exact number.</p>
+
+<h2>When to order: the reorder point</h2>
+<p>The reorder point (ROP) is the stock level that triggers the next order: <code>ROP = demand during lead time + safety stock</code>. Demand during lead time is simply how much you expect to sell while the order travels. The safety stock on top covers the weeks when demand runs hot or the ship arrives late. Setting the reorder point honestly requires two numbers businesses often guess: real average daily demand, and the real, measured lead time including its bad days.</p>
+
+<h2>A worked example: the filter shop</h2>
+<p>A spare-parts shop sells a filter with steady demand and wants a defensible policy.</p>
+<ul>
+<li>Average demand: <b>40 units per working day</b>, 300 working days a year, so annual demand = 40 x 300 = <b>12,000 units</b>.</li>
+<li>Supplier lead time: <b>5 working days</b>. Demand during lead time = 40 x 5 = <b>200 units</b>.</li>
+<li>From the last year's ups and downs they judge <b>60 units</b> of safety stock enough for the service they promise. Reorder point = 200 + 60 = <b>260 units</b>. When the shelf shows 260, they order.</li>
+<li>Ordering cost is about <b>RM 90</b> per order; holding one filter costs about <b>RM 6 per year</b>. EOQ = sqrt(2 x 12,000 x 90 / 6) = sqrt(360,000) = <b>600 units</b>.</li>
+<li>Check the balance: 12,000 / 600 = <b>20 orders a year</b>, so annual ordering cost = 20 x 90 = <b>RM 1,800</b>. Average cycle stock = 600 / 2 = 300 units, so annual holding cost = 300 x 6 = <b>RM 1,800</b>. The two costs are equal, which is exactly what the balancing point looks like.</li>
+<li>Rhythm: 600 units lasts 600 / 40 = <b>15 working days</b>, so an order goes out roughly every three weeks.</li>
+</ul>
+<p>Two honest caveats. If the supplier only sells in boxes of 250, the real batch is 500 or 750, and the policy shifts with it. And if demand doubles in the rainy season, one average-based reorder point will be wrong half the year; seasonal items need the arithmetic re-done per season.</p>
+
+<h2>ABC thinking: not all items deserve the same care</h2>
+<p>Multiply each item's annual units by its unit cost and sort the list. In most businesses a small group (the A items) carries most of the value, a long tail (the C items) carries very little, and the B items sit between. The response is different effort, not different respect: A items get frequent counts, watched reorder points and supplier attention; C items get simple two-bin rules and generous buffers because the cash at stake is small; B items get the standard treatment. The point is to spend limited attention where the money and the risk actually sit.</p>
+
+<h2>Common inventory mistakes</h2>
+<ul>
+<li><b>One rule for everything</b>: the same safety-stock formula on an A item and a C item wastes cash on one and service on the other.</li>
+<li><b>Trusting the system stock</b>: if the shelf and the screen disagree, every reorder point built on the screen is fiction. Cycle counts exist for this.</li>
+<li><b>Cutting the buffer, not the variability</b>: safety stock covers demand swings and unreliable lead times; removing it without fixing either just converts stock into stockouts.</li>
+<li><b>The annual stock take as the only count</b>: discovering a year of errors in one weekend is audit, not management.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/supply-chain-operations.html">Chapter 5: Supply chain operations</a>: the daily execution this inventory feeds.</li>
+<li><a href="/#/inventory">Inventory policy calculator</a> and <a href="/#/reorder">reorder point tool</a> on the main site: try the formulas above on your own numbers (need JavaScript).</li>
+<li>Chapter 7 will cover warehouse management: where stock physically lives and how it moves inside the building. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/esd-260j-logistics-systems-fall-2006/" rel="noopener">MIT OpenCourseWare: Logistics Systems (free course materials, including inventory models)</a></li>
+<li><a href="https://www.investopedia.com/terms/i/inventory-management.asp" rel="noopener">Investopedia: inventory management overview</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
