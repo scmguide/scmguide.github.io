@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply chain operations: day-to-day execution, exceptions and performance | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="What supply chain operations covers: the order-to-cash fulfilment cycle, handling exceptions, and the performance measures that matter (OTIF, fill rate, perfect order, cycle time), with a worked example. Chapter 5 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/supply-chain-operations.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Supply chain operations: day-to-day execution, exceptions and performance"><meta property="og:description" content="The order-to-cash fulfilment cycle, handling exceptions, and the performance measures that matter, with a worked example. Chapter 5 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/supply-chain-operations.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supply chain operations: day-to-day execution, exceptions and performance">
+<meta name="twitter:description" content="The order-to-cash fulfilment cycle, handling exceptions, and the performance measures that matter, with a worked example.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Supply chain operations: day-to-day execution, exceptions and performance", "description": "What supply chain operations covers: the order-to-cash fulfilment cycle, handling exceptions, and the performance measures that matter (OTIF, fill rate, perfect order, cycle time).", "dateModified": "2026-12-02", "datePublished": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/supply-chain-operations.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Supply chain operations", "item": "https://scmguide.github.io/guide/supply-chain-operations.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Supply chain operations: day-to-day execution, exceptions and performance</h1>
+<p class="meta">Chapter 5 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-02">2 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Supply chain operations is the daily execution of the plan: taking customer orders, picking and packing the goods, shipping and delivering them, invoicing, collecting payment, and handling everything that goes wrong along the way. Strategy decided the network and planning agreed the numbers; operations is where promises are actually kept, one order at a time, and measured with a small set of honest metrics like OTIF, fill rate and cycle time.</div>
+
+<h2>Where operations sits</h2>
+<p>Chapters 2 to 4 built the thinking: a strategy, a plan, a forecast. Operations is the shift that starts after all that. Its raw material is the order book and the plan; its output is delivered orders, paid invoices and actuals that flow back into next month's planning. When a company says "our supply chain is good", it usually means its operations are quiet: orders flow, exceptions are few and handled fast, and nobody phones the warehouse in a panic.</p>
+
+<h2>The order-to-cash cycle</h2>
+<p>The backbone of operations is the fulfilment cycle, from the moment an order arrives to the moment cash lands. A mirror cycle runs on the buying side, procure-to-pay, with the same logic in reverse.</p>
+<table>
+<tr><th>Step</th><th>What happens</th><th>What typically goes wrong</th></tr>
+<tr><td><b>Order receipt</b></td><td>Order arrives by EDI, portal, email or phone and enters the system</td><td>Unread emails, retyping errors, missing references</td></tr>
+<tr><td><b>Validation</b></td><td>Prices, terms, credit limit and addresses are checked</td><td>Wrong price list, blocked credit, bad delivery address</td></tr>
+<tr><td><b>Allocation</b></td><td>Stock is reserved against the order, or a backorder is created</td><td>System stock and shelf stock disagree</td></tr>
+<tr><td><b>Pick and pack</b></td><td>Warehouse picks, checks, packs and labels</td><td>Wrong item, wrong quantity, poor packing</td></tr>
+<tr><td><b>Ship</b></td><td>Carrier booked, documents printed, goods dispatched</td><td>Missed cutoff, missing documents, wrong Incoterm on the paperwork</td></tr>
+<tr><td><b>Deliver</b></td><td>Proof of delivery captured, receiving confirmed</td><td>Refused delivery, damage discovered at the door</td></tr>
+<tr><td><b>Invoice and collect</b></td><td>Invoice issued against delivery, payment chased</td><td>Invoice disputes that silently hold up cash</td></tr>
+</table>
+<p>Every step has an owner and a clock. Good operations teams know the normal time for each step and watch the orders that exceed it.</p>
+
+<h2>Exceptions: the real daily work</h2>
+<p>Routine orders look after themselves; operations earns its pay on the exceptions. The classic daily pattern is an exception queue reviewed each morning: orders past their step time, failed allocations, carrier delays, short picks, damaged receipts, invoices under dispute. Each exception gets an owner, a next action and a deadline. The discipline is triage: a late order for a key customer is not the same priority as a late order for a one-off sample, and pretending they are equal just means both are handled badly. Serious exceptions are escalated while there is still time to act, with the bad news delivered early and with options, not late and with excuses.</p>
+
+<h2>The measures that matter</h2>
+<table>
+<tr><th>Measure</th><th>Definition</th><th>What it tells you</th></tr>
+<tr><td><b>OTIF</b> (on time in full)</td><td>Orders delivered both on the promised date and complete, as a share of all orders</td><td>The customer's experience in one number</td></tr>
+<tr><td><b>Fill rate</b></td><td>Order lines (or units) shipped complete, as a share of lines ordered</td><td>Availability, independent of timing</td></tr>
+<tr><td><b>Perfect order</b></td><td>Orders complete, on time, undamaged and correctly documented</td><td>The strictest version; multiplies every weakness together</td></tr>
+<tr><td><b>Order cycle time</b></td><td>Days from order receipt to delivery</td><td>Speed, and whether you can promise less</td></tr>
+<tr><td><b>Backorder rate</b></td><td>Share of orders that could not be filled at first attempt</td><td>Stock policy and allocation quality</td></tr>
+<tr><td><b>Cost per order</b></td><td>Total fulfilment cost divided by orders shipped</td><td>Whether service is bought at a sane price</td></tr>
+</table>
+<p>Definitions must be fixed in writing. "On time" against which date: the customer's requested date, the first promised date, or the last re-promised date? Companies have won awards on the third definition while customers experienced the first.</p>
+
+<h2>A worked example: one week at a distributor</h2>
+<p>A spare-parts distributor shipped <b>40 orders</b> last week and counted honestly:</p>
+<ul>
+<li>36 orders arrived complete: fill rate by orders = 36 / 40 = <b>90%</b>. By lines it was 380 of 400 lines = <b>95%</b>.</li>
+<li>34 orders arrived on the promised date: on-time = 34 / 40 = <b>85%</b>.</li>
+<li>33 orders were both complete and on time: <b>OTIF = 33 / 40 = 82.5%</b>. Note that OTIF is lower than either ingredient, because the failures are different orders.</li>
+<li>Of those 33, two deliveries arrived with damaged cartons and one more had a missing packing list: perfect order = 30 / 40 = <b>75%</b>.</li>
+<li>Average order cycle time was 3.2 days against a 3-day promise.</li>
+</ul>
+<p>The week's lesson is in the structure of the misses, not the averages. Six late orders had one shared cause (a carrier's Tuesday truck change), and both damages came from one fragile parts family packed the same way. One call with the carrier and one packaging change fix most of next week's misses, which no amount of exhorting the warehouse to "try harder" would have done. Measure weekly, review causes, fix the few shared ones, and the averages move by themselves.</p>
+
+<h2>The daily rhythm</h2>
+<p>Operations runs on a short, predictable rhythm: a brief morning meeting (yesterday's numbers, today's risks, the exception queue), clear escalation rules (who is told what, by when), and a short weekly review of causes like the example above. The rhythm matters more than the meeting's length: ten minutes every day beats two hours every Friday, because exceptions age badly. And the loop closes upward: actuals on lead times, availability and carrier performance flow back into planning and forecasting, so next month's plan is built on what operations really did, not what it was hoped they would do.</p>
+
+<h2>Common operations mistakes</h2>
+<ul>
+<li><b>Measuring averages only</b>: a 95% fill rate can hide the same customer being failed every week.</li>
+<li><b>Re-promising quietly</b>: moving the promised date so "on time" improves while the customer's reality worsens.</li>
+<li><b>Exceptions by memory</b>: no queue, no owners, so the same failure recurs until a big customer shouts.</li>
+<li><b>Heroics as a system</b>: if every week is saved by overtime and panic freight, the plan or the promise is wrong, not the people.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/demand-planning.html">Chapter 4: Demand planning</a>: the forecast that operations executes against.</li>
+<li><a href="/#/checklist">Shipment checklists</a> and <a href="/#/demurrage">demurrage and detention</a> on the main site: two everyday operational tools (need JavaScript).</li>
+<li>Chapter 6 will cover inventory management: how much to hold and when to reorder. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/" rel="noopener">MIT OpenCourseWare: Logistics and Supply Chain Management (free course materials)</a></li>
+<li><a href="https://ocw.mit.edu/courses/15-769-operations-strategy-fall-2010/" rel="noopener">MIT OpenCourseWare: Operations Strategy (free course materials)</a></li>
+<li><a href="https://www.investopedia.com/terms/o/operations-management.asp" rel="noopener">Investopedia: operations management overview</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
