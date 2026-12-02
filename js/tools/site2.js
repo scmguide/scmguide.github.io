@@ -26,7 +26,7 @@ const KNOW = [
  ['Supply Chain Analytics', 'Using data to explain cost, service and inventory, and to decide.'],
  ['Sustainability', 'Emissions, packaging and responsible sourcing in supply chain decisions.']
 ];
-const LINKS = { 'Inventory Management': '#/inventory', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '#/freight', 'Supply Chain Fundamentals': '#/topics', 'Warehouse Management': '#/topics', 'Demand Planning': '#/topics' };
+const LINKS = { 'Inventory Management': '#/inventory', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '#/freight', 'Supply Chain Fundamentals': '/guide/supply-chain-fundamentals.html', 'Warehouse Management': '#/topics', 'Demand Planning': '#/topics' };
 
 registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blurb: ['', ''], async render(root) {
   const w = el('div');
@@ -98,7 +98,7 @@ const ART = [
 registerTool({ id: 'knowledge', icon: 'book', title: ['SCM Knowledge', 'SCM জ্ঞান'], blurb: ['', ''], async render(root) {
   const w = el('div'); w.append(pghead('SCM Knowledge', T('SCM Knowledge', 'SCM জ্ঞান'), T('Seventeen topics that make up supply chain management. Each line says what the topic covers and links to the best page we have today.', 'সাপ্লাই চেইন ব্যবস্থাপনার সতেরোটি বিষয়। প্রতিটির সারাংশ এবং এখন যে সেরা পেজ আছে তার লিংক।')));
   const b = el('div', 'pgbody'); const tb = el('table', 'tbl'); const h = el('tr'); [T('Topic', 'বিষয়'), T('What it covers', 'কী নিয়ে'), T('Status', 'অবস্থা')].forEach(x => h.append(el('th', '', x))); tb.append(h);
-  KNOW.forEach(([n, d]) => { const tr = el('tr'); const l = LINKS[n]; const tdn = el('td'); if (l) tdn.append(A(l, 'tlink', n)); else tdn.append(el('span', '', n)); tr.append(tdn, el('td', '', d)); const s = el('td'); s.append(el('span', 'stat' + (l ? '' : ' soon'), l ? T('Partly covered', 'আংশিক') : T('Article in progress', 'নিবন্ধ চলমান'))); tr.append(s); tb.append(tr); });
+  KNOW.forEach(([n, d]) => { const tr = el('tr'); const l = LINKS[n]; const tdn = el('td'); if (l) tdn.append(A(l, 'tlink', n)); else tdn.append(el('span', '', n)); tr.append(tdn, el('td', '', d)); const s = el('td'); const isCh = l && l.indexOf('/guide/') === 0; s.append(el('span', 'stat' + (l ? '' : ' soon'), isCh ? T('Chapter available', 'অধ্যায় আছে') : (l ? T('Partly covered', 'আংশিক') : T('Article in progress', 'নিবন্ধ চলমান')))); tr.append(s); tb.append(tr); });
   b.append(tb, el('div', 'notebox', T('Honest status: today these topics are covered by lessons and tools, not by a dedicated article each. Articles are being written one topic at a time. A topic only becomes tappable when its page has real detail. Tap a topic name to open its page.', 'সৎ অবস্থা: এখন এই বিষয়গুলো পাঠ ও টুলে আছে, প্রতিটির আলাদা নিবন্ধ নেই। একটি একটি করে নিবন্ধ লেখা হচ্ছে। কোনো বিষয় তখনই ট্যাপযোগ্য হয় যখন তার পেজে যথেষ্ট বিস্তারিত থাকে। পেজ খুলতে বিষয়ের নামে ট্যাপ করুন।'))); b.lastChild.style.marginTop = '20px'; w.append(b); root.append(w); } });
 
 registerTool({ id: 'trade', icon: 'globe', title: ['Global Trade', 'গ্লোবাল ট্রেড'], blurb: ['', ''], async render(root) {
