@@ -155,3 +155,45 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 @media (max-width:980px){.tgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.tgrid{grid-template-columns:1fr}.tplrow{flex-direction:column;align-items:stretch}.tpldl{width:100%}.ecomap text{font-size:13px}}
 @media(max-width:640px){.ecomap .dlbl{font-size:0}.ecomap circle[r]{}}
+
+/* home: supply-chain hero scene, category band, ports map */
+.scwrap{position:relative;z-index:2;width:100%;max-width:640px;margin:18px auto 0}
+.scscene{width:100%;height:auto;display:block;max-height:250px}
+@media (min-width:1000px){.scwrap{position:absolute;right:2.5%;bottom:0;width:min(44%,620px);margin:0}}
+.hero4.still .scscene *{animation-play-state:paused!important}
+.sc-plane{animation:scplane 16s linear infinite}
+@keyframes scplane{0%{transform:translate(660px,26px) rotate(5deg);opacity:0}5%{opacity:1}45%{transform:translate(70px,148px) rotate(1deg);opacity:1}58%{opacity:1}66%{opacity:0}100%{transform:translate(70px,148px);opacity:0}}
+.sc-ship{animation:scbob 6s ease-in-out infinite}
+@keyframes scbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.sc-trolley{animation:sctrolley 9s ease-in-out infinite}
+@keyframes sctrolley{0%,15%{transform:translateX(0)}50%,65%{transform:translateX(86px)}100%{transform:translateX(0)}}
+.sc-hook{animation:schook 9s ease-in-out infinite}
+@keyframes schook{0%,18%{transform:translateY(0)}32%,42%{transform:translateY(24px)}58%,100%{transform:translateY(0)}}
+.sc-truck{animation:sctruck 12s linear infinite}
+.sc-truck.t2{animation-delay:-6s}
+@keyframes sctruck{0%{transform:translate(-90px,242px);opacity:0}4%{opacity:1}94%{opacity:1}100%{transform:translate(700px,242px);opacity:0}}
+.catband{margin:0 calc(50% - 50vw);padding:46px 40px;background:var(--bg2)}
+.catband h2{margin:6px 0 6px}.catband .sub{color:var(--mute);margin:0}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.catcard{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;color:inherit;transition:transform .15s}
+.catcard:hover{transform:translateY(-2px)}
+.catcard b{display:block;font-size:17px;color:var(--navy);margin-bottom:6px}
+[data-theme="dark"] .catcard b{color:#fff}
+.catcard span{font-size:14px;color:var(--mute);display:block}
+.catcard .cgo{margin-top:10px;color:var(--teal2);font-weight:600;font-size:13.5px}
+.portband{position:relative;background:var(--navy);color:#e8eef4;margin:56px calc(50% - 50vw) 0;padding:48px 40px 36px}
+.portband h2{color:#fff;margin:6px 0}.portband .sub{color:#c3d0dc;margin:0 0 18px;max-width:60em}
+.portband .pstill{position:absolute;right:14px;top:14px;background:rgba(18,38,58,.75);color:#fff;border:1px solid #5a7690;border-radius:6px;padding:8px 12px;font-size:13px;min-height:36px;cursor:pointer}
+.portband.still .ports *{animation-play-state:paused!important}
+.portmap{overflow-x:auto}
+.portmap .ports{width:100%;min-width:780px;height:auto;display:block}
+.ports path.grat{stroke:#7fc4d6;stroke-opacity:.12;stroke-width:.6;fill:none}
+.ports .pdot{fill:#ffd98c;stroke:#7a5a1e;stroke-width:1}
+.ports .pping{fill:#ffd98c;opacity:.7;animation:pping 2.8s ease-out infinite}
+@keyframes pping{0%{r:4;opacity:.75}75%{r:13;opacity:0}100%{r:13;opacity:0}}
+.ports .plabel{fill:#eaf2f8;font:600 12.5px Inter,system-ui,sans-serif;paint-order:stroke;stroke:rgba(11,26,42,.9);stroke-width:3.5px}
+.ports .plabel .pc{font-size:10.5px;font-weight:500;fill:#b9c8d6}
+@media (prefers-reduced-motion:reduce){.sc-plane,.sc-ship,.sc-trolley,.sc-hook,.sc-truck,.ports .pping{animation:none}}
+@media (min-width:1000px){.hero4 .who{max-width:46%}}
+.hero4 input{min-width:0}
+@media (max-width:999px){.hero4{flex-wrap:wrap}.hero4 .in{flex:1 1 100%}}

@@ -38,7 +38,64 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   f.onsubmit = e => { e.preventDefault(); if (i.value.trim()) { window.SCMAskQ = i.value.trim(); location.hash = '#/ask'; } };
   hin.append(f, el('div', 'who', T('For students, supply chain and procurement professionals, importers, exporters and freight teams. Free, no ads, no sign-up. Figures are estimates for planning.', 'শিক্ষার্থী, সাপ্লাই চেইন ও প্রকিউরমেন্ট পেশাজীবী, আমদানিকারক, রপ্তানিকারক ও ফ্রেইট টিমের জন্য। বিনামূল্যে, বিজ্ঞাপন নেই, সাইন-আপ নেই। সংখ্যাগুলো পরিকল্পনার অনুমান।')));
   hero.append(hin);
+  // original supply-chain motion scene: plane landing, crane unloading a ship, trucks leaving the warehouse. No text inside the artwork; CSS motion only.
+  const sc = el('div', 'scwrap'); sc.setAttribute('aria-hidden', 'true');
+  sc.innerHTML = '<svg class="scscene" viewBox="0 0 640 300" preserveAspectRatio="xMidYMax meet">'
+    + '<rect x="0" y="170" width="400" height="130" fill="rgba(13,30,46,.55)"/>'
+    + '<rect x="380" y="170" width="260" height="130" fill="rgba(21,52,74,.65)"/>'
+    + '<path d="M380 185q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="rgba(127,214,207,.25)" stroke-width="2" fill="none"/>'
+    + '<path d="M395 215q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="rgba(127,214,207,.16)" stroke-width="2" fill="none"/>'
+    + '<rect x="20" y="158" width="250" height="7" rx="3" fill="rgba(219,229,238,.5)"/>'
+    + '<path d="M40 161.5h18M76 161.5h18M112 161.5h18M148 161.5h18M184 161.5h18M220 161.5h18" stroke="rgba(18,38,58,.9)" stroke-width="2.5"/>'
+    + '<g class="sc-plane"><path d="M0 0l-34 6l-8 -12l-10 1l6 12l-16 3l2 5l20 2l-4 9l9 1l8 -10l27 -3z" fill="rgba(224,232,240,.92)"/><path d="M-12 2l-6 -14l8 0l6 12z" fill="rgba(127,214,207,.85)"/></g>'
+    + '<g class="sc-ship"><path d="M430 172h150l-12 26h-126z" fill="rgba(224,232,240,.85)"/><rect x="446" y="150" width="26" height="20" rx="2" fill="rgba(224,164,88,.9)"/><rect x="476" y="150" width="26" height="20" rx="2" fill="rgba(127,214,207,.9)"/><rect x="506" y="150" width="26" height="20" rx="2" fill="rgba(127,179,213,.9)"/><rect x="461" y="132" width="26" height="16" rx="2" fill="rgba(217,140,140,.9)"/><rect x="491" y="132" width="26" height="16" rx="2" fill="rgba(224,164,88,.75)"/></g>'
+    + '<g><rect x="296" y="86" width="10" height="86" fill="rgba(159,216,210,.8)"/><rect x="262" y="80" width="150" height="8" rx="2" fill="rgba(159,216,210,.8)"/><rect x="262" y="80" width="8" height="34" fill="rgba(159,216,210,.6)"/><g class="sc-trolley"><rect x="330" y="88" width="14" height="8" rx="2" fill="rgba(224,232,240,.9)"/><g class="sc-hook"><rect x="336" y="96" width="2" height="34" fill="rgba(224,232,240,.8)"/><rect x="327" y="130" width="20" height="13" rx="2" fill="rgba(224,164,88,.95)"/></g></g></g>'
+    + '<g><rect x="56" y="112" width="128" height="60" rx="3" fill="rgba(127,179,213,.28)" stroke="rgba(159,216,210,.55)" stroke-width="2"/><path d="M48 112l72 -30l72 30z" fill="rgba(159,216,210,.5)"/><rect x="96" y="132" width="30" height="40" rx="2" fill="rgba(13,30,46,.8)"/><rect x="134" y="146" width="16" height="12" rx="1" fill="rgba(224,164,88,.85)"/><rect x="152" y="146" width="16" height="12" rx="1" fill="rgba(127,214,207,.8)"/><rect x="143" y="132" width="16" height="12" rx="1" fill="rgba(217,140,140,.8)"/></g>'
+    + '<rect x="0" y="238" width="640" height="16" fill="rgba(219,229,238,.16)"/>'
+    + '<g class="sc-truck t1"><rect x="0" y="-22" width="52" height="22" rx="3" fill="rgba(127,179,213,.9)"/><rect x="52" y="-16" width="18" height="16" rx="3" fill="rgba(224,232,240,.9)"/><circle cx="14" cy="2" r="5" fill="#0d1e2e" stroke="rgba(219,229,238,.9)" stroke-width="2"/><circle cx="58" cy="2" r="5" fill="#0d1e2e" stroke="rgba(219,229,238,.9)" stroke-width="2"/></g>'
+    + '<g class="sc-truck t2"><rect x="0" y="-22" width="52" height="22" rx="3" fill="rgba(224,164,88,.9)"/><rect x="52" y="-16" width="18" height="16" rx="3" fill="rgba(224,232,240,.9)"/><circle cx="14" cy="2" r="5" fill="#0d1e2e" stroke="rgba(219,229,238,.9)" stroke-width="2"/><circle cx="58" cy="2" r="5" fill="#0d1e2e" stroke="rgba(219,229,238,.9)" stroke-width="2"/></g>'
+    + '</svg>';
+  hero.append(sc);
   w.append(hero);
+  // category cards, full width so the side gaps are used
+  const cat = el('section', 'catband');
+  cat.append(el('div', 'eyebrow', T('Browse by category', 'ক্যাটাগরি অনুযায়ী দেখুন')), el('h2', '', T('Everything on the site, grouped by job', 'কাজ অনুযায়ী সাজানো পুরো সাইট')), el('p', 'sub', T('Pick a category to open its page. Free, no sign-up.', 'ক্যাটাগরি বেছে পেজ খুলুন। ফ্রি, সাইন-আপ নেই।')));
+  const cg = el('div', 'catgrid');
+  [['#/knowledge', 'SCM Knowledge', T('Seventeen supply chain topics with honest status; chapters published one at a time.', 'সতেরোটি বিষয় সৎ অবস্থাসহ; অধ্যায় একে একে প্রকাশিত।')],
+   ['#/trade', 'Global Trade', T('Incoterms, customs, HS codes, valuation, documents, letters of credit.', 'Incoterms, কাস্টমস, HS কোড, মূল্যায়ন, ডকুমেন্ট, এলসি।')],
+   ['#/alltools', T('Tools and calculators', 'টুল ও ক্যালকুলেটর'), T('Landed cost, CBM, truck loads, modes, reorder point and 30+ more.', 'ল্যান্ডেড কস্ট, CBM, ট্রাক লোড, মোড, রিঅর্ডার পয়েন্টসহ ৩০+।')],
+   ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট'), T('Excel trackers and planners with working formulas. No sign-up.', 'কাজ করা ফর্মুলাসহ এক্সেল ট্র্যাকার ও প্ল্যানার। সাইন-আপ নেই।')],
+   ['#/country', 'Country Resources', T('Import facts per country with official sources and read dates.', 'অফিসিয়াল উৎস ও তারিখসহ দেশভিত্তিক আমদানি তথ্য।')],
+   ['#/learn', T('Learning Hub', 'লার্নিং হাব'), T('Free study path, honest course labels, lessons and quiz.', 'ফ্রি পড়ার পথ, সৎ কোর্স তালিকা, পাঠ ও কুইজ।')]].forEach(([h, n, d]) => { const a = A(h, 'catcard'); a.append(el('b', '', n), el('span', '', d)); const ar = el('span', 'cgo', t('Open', 'খুলুন') + ' \u2192'); a.append(ar); cg.append(a); });
+  cat.append(cg); w.append(cat);
+  // world ports map with blinking dots, names and countries (text is real HTML text, not baked into an image)
+  const pb = el('section', 'portband');
+  pb.append(el('div', 'eyebrow', T('World trade in motion', 'চলমান বিশ্ব বাণিজ্য')), el('h2', '', T('Major world ports', 'প্রধান বিশ্ব বন্দর')), el('p', 'sub', T('Approximate locations on an illustrative map, not for navigation. Each port is marked with its name and country.', 'চিত্রমূলক মানচিত্রে আনুমানিক অবস্থান, নৌচলাচলের জন্য নয়। প্রতিটি বন্দর নাম ও দেশসহ চিহ্নিত।')));
+  const pbtn = el('button', 'mpause pstill', t('Pause motion', 'মোশন বন্ধ')); pbtn.type = 'button'; pbtn.setAttribute('aria-pressed', 'false'); pbtn.onclick = () => { const o = pb.classList.toggle('still'); pbtn.setAttribute('aria-pressed', o); pbtn.textContent = o ? t('Play motion', 'মোশন চালু') : t('Pause motion', 'মোশন বন্ধ'); };
+  pb.append(pbtn);
+  const pmap = el('div', 'portmap'); pb.append(pmap); w.append(pb);
+  const PORTS = [
+    ['Shanghai', 'China', 121.5, 31.2, 'start', 10, 16], ['Busan', 'South Korea', 129.0, 35.1, 'start', 9, -12],
+    ['Singapore', 'Singapore', 103.8, 1.3, 'start', 9, 16], ['Port Klang', 'Malaysia', 101.4, 3.0, 'start', 9, -16],
+    ['Chattogram', 'Bangladesh', 91.8, 22.3, 'start', 9, -10], ['Colombo', 'Sri Lanka', 79.85, 6.95, 'start', 7, 18],
+    ['Nhava Sheva', 'India', 72.95, 18.95, 'start', 9, 14], ['Jebel Ali', 'UAE', 55.0, 25.0, 'end', -9, -11],
+    ['Port Said', 'Egypt', 32.3, 31.3, 'end', -9, 14], ['Genoa', 'Italy', 8.9, 44.4, 'end', -10, -15],
+    ['Rotterdam', 'Netherlands', 4.1, 51.9, 'start', 7, -9], ['New York / New Jersey', 'USA', -74.0, 40.7, 'start', 9, -9],
+    ['Los Angeles / Long Beach', 'USA', -118.2, 33.7, 'end', -9, -9], ['Santos', 'Brazil', -46.3, -23.95, 'start', 9, 5],
+    ['Durban', 'South Africa', 31.0, -29.9, 'start', 9, 5]];
+  const drawPorts = () => {
+    const S = 1000 / 360, px = lon => (lon + 180) * S, py = lat => (80 - lat) * S;
+    let s = '<svg class="wmap ports" viewBox="0 0 1000 383" role="img" aria-label="' + t('World map marking 15 major ports with name and country. Illustrative, approximate locations.', 'নাম ও দেশসহ ১৫টি প্রধান বন্দর চিহ্নিত বিশ্ব মানচিত্র। চিত্রমূলক, আনুমানিক অবস্থান।') + '">';
+    s += '<rect width="1000" height="383" fill="rgba(29,111,138,.18)"/>';
+    for (let lon = -150; lon <= 180; lon += 30) s += '<path class="grat" d="M' + px(lon) + ' 0V383"/>';
+    for (let lat = 60; lat >= -40; lat -= 20) s += '<path class="grat" d="M0 ' + py(lat) + 'H1000"/>';
+    s += '<path class="land" d="' + (window.SCM_LAND || '') + '"/>';
+    PORTS.forEach((p, i) => { const x = px(p[2]).toFixed(1), y = py(p[3]).toFixed(1);
+      s += '<g class="port"><circle class="pping" cx="' + x + '" cy="' + y + '" r="4" style="animation-delay:' + (i * 0.45).toFixed(2) + 's"/><circle class="pdot" cx="' + x + '" cy="' + y + '" r="4"/><text class="plabel" x="' + x + '" y="' + y + '" text-anchor="' + p[4] + '" dx="' + p[5] + '" dy="' + p[6] + '"><tspan class="pn">' + p[0] + '</tspan><tspan class="pc" x="' + x + '" dx="' + p[5] + '" dy="' + (p[6] > 0 ? 11 : -11) + '">' + p[1] + '</tspan></text></g>'; });
+    s += '</svg>';
+    pmap.innerHTML = s;
+  };
+  if (window.SCM_LAND) drawPorts(); else { const scr = document.createElement('script'); scr.src = 'js/data/map.js?v=20261202e'; scr.onload = drawPorts; document.head.append(scr); pmap.append(el('div', 'm', t('Loading map...', 'মানচিত্র লোড হচ্ছে...'))); }
   // 4 featured tools
   const s4 = sec(T('Featured tools', 'প্রধান টুল'), T('Start with the numbers that decide a shipment', 'যে সংখ্যা শিপমেন্ট ঠিক করে, সেখান থেকে শুরু'), '');
 const ART = [
