@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse management: layout, picking, accuracy and safety | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="What a warehouse is for, the six flows of the building (receiving, putaway, storage, pick, pack, ship), slotting, pick methods, cycle counting and safety basics, with a worked staffing example. Chapter 7 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/warehouse-management.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Warehouse management: layout, picking, accuracy and safety"><meta property="og:description" content="What a warehouse is for, the six flows of the building, slotting, pick methods, cycle counting and safety basics, with a worked staffing example. Chapter 7 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/warehouse-management.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warehouse management: layout, picking, accuracy and safety">
+<meta name="twitter:description" content="What a warehouse is for, the six flows of the building, slotting, pick methods, cycle counting and safety basics, with a worked staffing example.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Warehouse management: layout, picking, accuracy and safety", "description": "What a warehouse is for, the six flows of the building (receiving, putaway, storage, pick, pack, ship), slotting, pick methods, cycle counting and safety basics.", "dateModified": "2026-12-02", "datePublished": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/warehouse-management.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Warehouse management", "item": "https://scmguide.github.io/guide/warehouse-management.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Warehouse management: layout, picking, accuracy and safety</h1>
+<p class="meta">Chapter 7 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-02">2 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> A warehouse is where the supply chain's buffers physically live. Managing one well means three things: flow the goods through a clear path from receiving to shipping, put the fast movers where pickers spend the least time walking, and keep the count honest so the system stock in chapter 6 stays true. Most warehouse cost is labour, most picking labour is travel, and most travel is layout, so the building's design is the biggest lever most teams already own.</div>
+
+<h2>What a warehouse is for</h2>
+<p>Three honest jobs. First, a <b>buffer</b>: it holds the cycle, safety and anticipation stock from chapter 6 so supply and demand do not have to arrive at the same moment. Second, <b>consolidation and break-bulk</b>: big, cheap shipments come in (a container, a truckload) and small, customer-shaped orders go out, or the reverse for exports. Third, <b>value-added work</b>: labelling, kitting, quality checks, returns triage. A building that does none of these well is just expensive rent.</p>
+
+<h2>The six flows of the building</h2>
+<table>
+<tr><th>Step</th><th>What happens</th><th>What typically goes wrong</th></tr>
+<tr><td><b>Receiving</b></td><td>Truck unloaded, quantities and condition checked against the purchase order or ASN</td><td>Unchecked deliveries; today's shortage becomes next month's dispute</td></tr>
+<tr><td><b>Putaway</b></td><td>Goods moved to a recorded location</td><td>"Temporary" floor pallets that the system never sees again</td></tr>
+<tr><td><b>Storage</b></td><td>Stock held safely and accessibly, heavy low and stable</td><td>Crushed cartons, blocked aisles, unreachable locations</td></tr>
+<tr><td><b>Pick</b></td><td>Items collected for orders; usually the biggest labour cost in the building</td><td>Wrong item or quantity; long walks between picks</td></tr>
+<tr><td><b>Pack</b></td><td>Orders checked, protected, labelled and documented</td><td>Damage in transit; wrong documents on international shipments</td></tr>
+<tr><td><b>Ship</b></td><td>Loaded to the right vehicle, proof captured, stock relieved in the system</td><td>Right parcel on the wrong truck; system stock left wrong</td></tr>
+</table>
+<p>Every step either protects or corrupts two things at once: the physical goods and the data about them. A warehouse where the shelf and the screen disagree is running on fiction.</p>
+
+<h2>Slotting: where things live</h2>
+<p>In most picker-to-parts warehouses, walking is the majority of picking time, so the single cheapest productivity lever is deciding what lives where. Fast movers go close to dispatch and at waist-to-shoulder height (the "golden zone"); slow movers go further and higher or lower; heavy items go low; items often ordered together go near each other. Slotting is never finished: demand shifts by season and promotion, so the map is reviewed on a rhythm, not once at opening.</p>
+
+<h2>Pick methods, at concept level</h2>
+<table>
+<tr><th>Method</th><th>How it works</th><th>Fits when</th></tr>
+<tr><td><b>Discrete</b></td><td>One picker completes one order start to finish</td><td>Few orders, urgent orders, simple operation</td></tr>
+<tr><td><b>Batch</b></td><td>One picker collects the same items for many orders in one walk</td><td>Many small orders sharing the same SKUs</td></tr>
+<tr><td><b>Zone</b></td><td>Each picker owns an area; orders pass between zones or are merged later</td><td>Big buildings, different storage types</td></tr>
+<tr><td><b>Wave</b></td><td>Work is released in timed groups aligned to carrier cutoffs</td><td>High volume with fixed dispatch times</td></tr>
+</table>
+<p>Real warehouses mix these. The mistake is choosing a method because it is fashionable rather than because the order profile (lines per order, orders per day, cutoff times) calls for it.</p>
+
+<h2>Accuracy: cycle counting beats the annual stock take</h2>
+<p>The annual stock take closes the building, counts everything in a weekend, and discovers a year of errors at once. Cycle counting counts a few locations every day instead: A items often, C items rarely, and always the locations the system and the shelf might disagree on. Each count either confirms the record or fixes it while the cause is still traceable. The measure is location accuracy (counted locations matching the system), and it should be reviewed weekly, the same way chapter 5 reviews service.</p>
+
+<h2>Safety basics</h2>
+<p>Warehouses concentrate the classic industrial hazards in one building: forklifts and pedestrians sharing aisles, docks with moving trailers, racking under load, manual handling. The basics that regulators and insurers keep repeating are also the ones that work: separate people from trucks with marked walkways, inspect racking and forklifts on a schedule, keep aisles and exits clear, train before assigning, and treat every near-miss report as a free lesson. Safety is not a poster on the wall; it is layout, maintenance and routine.</p>
+
+<h2>A worked example: staffing the pick</h2>
+<p>A distributor ships <b>1,600 order lines a day</b> from a single-shift warehouse and has measured its pick rate honestly at <b>50 lines per picker-hour</b>, travel included.</p>
+<ul>
+<li>Required picker-hours = 1,600 / 50 = <b>32 hours a day</b>, so the pick needs 32 / 8 = <b>4 pickers</b> on a full shift, with nothing left for absence or peak.</li>
+<li>A slotting review moves the top 100 fast movers beside dispatch. Measured rate rises to <b>64 lines per picker-hour</b>. Now 1,600 / 64 = <b>25 picker-hours</b>: the same day is covered with 7 hours to spare, roughly one picker freed for value-added work or absence cover.</li>
+<li>Seen as capacity: 32 hours x 64 lines = <b>2,048 lines a day</b>, so the same four pickers can absorb 2,048 / 1,600 = <b>28% growth</b> before hiring. No software, no extension to the building: just shorter walks.</li>
+</ul>
+<p>The same arithmetic runs in reverse as a warning: if the real rate is 40 lines an hour and the budget assumed 60, the building is quietly 16 picker-hours (1,600 / 40 = 40 hours, minus the 24 budgeted) short every day, and "the team is slow" is actually "the plan was wrong". Measure the rate; do not inherit it.</p>
+
+<h2>Common warehouse mistakes</h2>
+<ul>
+<li><b>Receiving on trust</b>: booking in what the paperwork says instead of what is on the truck.</li>
+<li><b>Slotting once, forever</b>: last year's fast movers still own the golden zone.</li>
+<li><b>Chasing pick rate alone</b>: fast wrong picks are just faster errors; accuracy is part of the rate.</li>
+<li><b>The stock take as the only count</b>: see chapter 6; the building and the system drift apart daily.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/inventory-management.html">Chapter 6: Inventory management</a>: how much stock the warehouse should hold and when to reorder it.</li>
+<li><a href="/#/pallet">Pallet configuration</a> and <a href="/#/cbm">CBM calculator</a> on the main site: two everyday warehouse tools (need JavaScript).</li>
+<li>Chapter 8 will cover distribution management: getting finished goods to customers through channels and networks. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/esd-260j-logistics-systems-fall-2006/pages/lecture-notes/" rel="noopener">MIT OpenCourseWare: Logistics Systems lecture notes (free course materials)</a></li>
+<li><a href="https://www.scl.gatech.edu/education/professional-education/fundamentals/scfwo" rel="noopener">Georgia Tech Supply Chain and Logistics Institute: warehousing operations course description</a></li>
+<li><a href="https://www.osha.gov/warehousing" rel="noopener">US OSHA: warehousing hazards and solutions (official safety guidance)</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
