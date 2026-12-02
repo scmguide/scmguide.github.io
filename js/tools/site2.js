@@ -57,6 +57,31 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
     + '</svg>';
   hero.append(sc);
   w.append(hero);
+  // world ports map high on the page: blinking ports with names, tap a port for a short fact, stylised trade routes with moving lights
+  const pb = el('section', 'portband');
+  pb.append(el('div', 'eyebrow', T('World trade in motion', 'চলমান বিশ্ব বাণিজ্য')), el('h2', '', T('Major world ports', 'প্রধান বিশ্ব বন্দর')), el('p', 'sub', T('Tap a port for a short fact. Approximate locations on an illustrative map, not for navigation; routes are stylised, not actual shipping lanes.', 'বন্দরে ট্যাপ করলে সংক্ষিপ্ত তথ্য দেখুন। চিত্রমূলক মানচিত্রে আনুমানিক অবস্থান, নৌচলাচলের জন্য নয়; রুটগুলো রূপক, প্রকৃত নৌপথ নয়।')));
+  const pbtn = el('button', 'mpause pstill', t('Pause motion', 'মোশন বন্ধ')); pbtn.type = 'button'; pbtn.setAttribute('aria-pressed', 'false'); pbtn.onclick = () => { const o = pb.classList.toggle('still'); pbtn.setAttribute('aria-pressed', o); pbtn.textContent = o ? t('Play motion', 'মোশন চালু') : t('Pause motion', 'মোশন বন্ধ'); };
+  pb.append(pbtn);
+  const pmap = el('div', 'portmap'); const pinfo = el('div', 'pinfo'); pinfo.hidden = true; pb.append(pmap, pinfo); w.append(pb);
+  const drawPorts = () => {
+    const PORTS = window.SCM_PORTS || [], ROUTES = window.SCM_ROUTES || [];
+    const S = 1000 / 360, px = lon => (lon + 180) * S, py = lat => (80 - lat) * S;
+    let s = '<svg class="wmap ports" viewBox="0 0 1000 383" role="img" aria-label="' + t('World map marking 31 major ports with name and country, plus stylised trade routes. Illustrative, approximate locations.', 'নাম ও দেশসহ ৩১টি প্রধান বন্দর ও রূপক বাণিজ্য পথ চিহ্নিত বিশ্ব মানচিত্র। চিত্রমূলক, আনুমানিক অবস্থান।') + '">';
+    s += '<rect width="1000" height="383" fill="rgba(29,111,138,.18)"/>';
+    for (let lon = -150; lon <= 180; lon += 30) s += '<path class="grat" d="M' + px(lon) + ' 0V383"/>';
+    for (let lat = 60; lat >= -40; lat -= 20) s += '<path class="grat" d="M0 ' + py(lat) + 'H1000"/>';
+    s += '<path class="land" d="' + (window.SCM_LAND || '') + '"/>';
+    const byName = {}; PORTS.forEach(p => byName[p[0]] = p);
+    ROUTES.forEach((r, i) => { const a = byName[r[0]], b = byName[r[1]]; if (!a || !b) return; const x1 = px(a[2]), y1 = py(a[3]), x2 = px(b[2]), y2 = py(b[3]); const mx = (x1 + x2) / 2; let cy = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.25; if (cy < 4) cy = 4; const d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1); s += '<path class="proute2" d="' + d + '"/><path class="proute" d="' + d + '" style="animation-delay:' + (i * 0.33).toFixed(2) + 's"/>'; });
+    PORTS.forEach((p, i) => { const x = px(p[2]).toFixed(1), y = py(p[3]).toFixed(1);
+      s += '<g class="port" data-i="' + i + '" tabindex="0" role="button" aria-label="' + p[0] + ', ' + p[1] + '"><circle class="pping" cx="' + x + '" cy="' + y + '" r="4" style="animation-delay:' + (i * 0.31).toFixed(2) + 's"/><circle class="pdot" cx="' + x + '" cy="' + y + '" r="4"/><text class="plabel" x="' + x + '" y="' + y + '" text-anchor="' + p[4] + '" dx="' + p[5] + '" dy="' + p[6] + '"><tspan class="pn">' + p[0] + '</tspan><tspan class="pc" x="' + x + '" dx="' + p[5] + '" dy="' + (p[6] > 0 ? 11 : -11) + '">' + p[1] + '</tspan></text></g>'; });
+    s += '</svg>';
+    pmap.innerHTML = s;
+  };
+  const showPort = i => { const p = (window.SCM_PORTS || [])[i]; if (!p) return; pmap.querySelectorAll('.port.sel').forEach(g => g.classList.remove('sel')); const g = pmap.querySelector('.port[data-i="' + i + '"]'); if (g) g.classList.add('sel'); pinfo.innerHTML = ''; const cb = el('button', 'px', '\u00d7'); cb.type = 'button'; cb.setAttribute('aria-label', t('Close', 'বন্ধ')); cb.onclick = () => { pinfo.hidden = true; if (g) g.classList.remove('sel'); }; pinfo.append(el('b', '', p[0]), el('span', 'pco', p[1]), el('span', 'pf', t(p[7], p[8])), cb); pinfo.hidden = false; };
+  pmap.addEventListener('click', e => { const g = e.target.closest('.port'); if (g) showPort(+g.dataset.i); });
+  pmap.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const g = e.target.closest('.port'); if (g) { e.preventDefault(); showPort(+g.dataset.i); } });
+  if (window.SCM_LAND && window.SCM_PORTS) drawPorts(); else { const scr = document.createElement('script'); scr.src = 'js/data/map.js?v=20261202e'; const scr2 = document.createElement('script'); scr2.src = 'js/data/ports.js?v=20261202f'; let n = 0; const go = () => { if (++n === 2 && window.SCM_LAND && window.SCM_PORTS) drawPorts(); }; scr.onload = go; scr2.onload = go; document.head.append(scr, scr2); pmap.append(el('div', 'm', t('Loading map...', 'মানচিত্র লোড হচ্ছে...'))); }
   // category cards, full width so the side gaps are used
   const cat = el('section', 'catband');
   cat.append(el('div', 'eyebrow', T('Browse by category', 'ক্যাটাগরি অনুযায়ী দেখুন')), el('h2', '', T('Everything on the site, grouped by job', 'কাজ অনুযায়ী সাজানো পুরো সাইট')), el('p', 'sub', T('Pick a category to open its page. Free, no sign-up.', 'ক্যাটাগরি বেছে পেজ খুলুন। ফ্রি, সাইন-আপ নেই।')));
@@ -68,34 +93,6 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
    ['#/country', 'Country Resources', T('Import facts per country with official sources and read dates.', 'অফিসিয়াল উৎস ও তারিখসহ দেশভিত্তিক আমদানি তথ্য।')],
    ['#/learn', T('Learning Hub', 'লার্নিং হাব'), T('Free study path, honest course labels, lessons and quiz.', 'ফ্রি পড়ার পথ, সৎ কোর্স তালিকা, পাঠ ও কুইজ।')]].forEach(([h, n, d]) => { const a = A(h, 'catcard'); a.append(el('b', '', n), el('span', '', d)); const ar = el('span', 'cgo', t('Open', 'খুলুন') + ' \u2192'); a.append(ar); cg.append(a); });
   cat.append(cg); w.append(cat);
-  // world ports map with blinking dots, names and countries (text is real HTML text, not baked into an image)
-  const pb = el('section', 'portband');
-  pb.append(el('div', 'eyebrow', T('World trade in motion', 'চলমান বিশ্ব বাণিজ্য')), el('h2', '', T('Major world ports', 'প্রধান বিশ্ব বন্দর')), el('p', 'sub', T('Approximate locations on an illustrative map, not for navigation. Each port is marked with its name and country.', 'চিত্রমূলক মানচিত্রে আনুমানিক অবস্থান, নৌচলাচলের জন্য নয়। প্রতিটি বন্দর নাম ও দেশসহ চিহ্নিত।')));
-  const pbtn = el('button', 'mpause pstill', t('Pause motion', 'মোশন বন্ধ')); pbtn.type = 'button'; pbtn.setAttribute('aria-pressed', 'false'); pbtn.onclick = () => { const o = pb.classList.toggle('still'); pbtn.setAttribute('aria-pressed', o); pbtn.textContent = o ? t('Play motion', 'মোশন চালু') : t('Pause motion', 'মোশন বন্ধ'); };
-  pb.append(pbtn);
-  const pmap = el('div', 'portmap'); pb.append(pmap); w.append(pb);
-  const PORTS = [
-    ['Shanghai', 'China', 121.5, 31.2, 'start', 10, 16], ['Busan', 'South Korea', 129.0, 35.1, 'start', 9, -12],
-    ['Singapore', 'Singapore', 103.8, 1.3, 'start', 9, 16], ['Port Klang', 'Malaysia', 101.4, 3.0, 'start', 9, -16],
-    ['Chattogram', 'Bangladesh', 91.8, 22.3, 'start', 9, -10], ['Colombo', 'Sri Lanka', 79.85, 6.95, 'start', 7, 18],
-    ['Nhava Sheva', 'India', 72.95, 18.95, 'start', 9, 14], ['Jebel Ali', 'UAE', 55.0, 25.0, 'end', -9, -11],
-    ['Port Said', 'Egypt', 32.3, 31.3, 'end', -9, 14], ['Genoa', 'Italy', 8.9, 44.4, 'end', -10, -15],
-    ['Rotterdam', 'Netherlands', 4.1, 51.9, 'start', 7, -9], ['New York / New Jersey', 'USA', -74.0, 40.7, 'start', 9, -9],
-    ['Los Angeles / Long Beach', 'USA', -118.2, 33.7, 'end', -9, -9], ['Santos', 'Brazil', -46.3, -23.95, 'start', 9, 5],
-    ['Durban', 'South Africa', 31.0, -29.9, 'start', 9, 5]];
-  const drawPorts = () => {
-    const S = 1000 / 360, px = lon => (lon + 180) * S, py = lat => (80 - lat) * S;
-    let s = '<svg class="wmap ports" viewBox="0 0 1000 383" role="img" aria-label="' + t('World map marking 15 major ports with name and country. Illustrative, approximate locations.', 'নাম ও দেশসহ ১৫টি প্রধান বন্দর চিহ্নিত বিশ্ব মানচিত্র। চিত্রমূলক, আনুমানিক অবস্থান।') + '">';
-    s += '<rect width="1000" height="383" fill="rgba(29,111,138,.18)"/>';
-    for (let lon = -150; lon <= 180; lon += 30) s += '<path class="grat" d="M' + px(lon) + ' 0V383"/>';
-    for (let lat = 60; lat >= -40; lat -= 20) s += '<path class="grat" d="M0 ' + py(lat) + 'H1000"/>';
-    s += '<path class="land" d="' + (window.SCM_LAND || '') + '"/>';
-    PORTS.forEach((p, i) => { const x = px(p[2]).toFixed(1), y = py(p[3]).toFixed(1);
-      s += '<g class="port"><circle class="pping" cx="' + x + '" cy="' + y + '" r="4" style="animation-delay:' + (i * 0.45).toFixed(2) + 's"/><circle class="pdot" cx="' + x + '" cy="' + y + '" r="4"/><text class="plabel" x="' + x + '" y="' + y + '" text-anchor="' + p[4] + '" dx="' + p[5] + '" dy="' + p[6] + '"><tspan class="pn">' + p[0] + '</tspan><tspan class="pc" x="' + x + '" dx="' + p[5] + '" dy="' + (p[6] > 0 ? 11 : -11) + '">' + p[1] + '</tspan></text></g>'; });
-    s += '</svg>';
-    pmap.innerHTML = s;
-  };
-  if (window.SCM_LAND) drawPorts(); else { const scr = document.createElement('script'); scr.src = 'js/data/map.js?v=20261202e'; scr.onload = drawPorts; document.head.append(scr); pmap.append(el('div', 'm', t('Loading map...', 'মানচিত্র লোড হচ্ছে...'))); }
   // 4 featured tools
   const s4 = sec(T('Featured tools', 'প্রধান টুল'), T('Start with the numbers that decide a shipment', 'যে সংখ্যা শিপমেন্ট ঠিক করে, সেখান থেকে শুরু'), '');
 const ART = [
