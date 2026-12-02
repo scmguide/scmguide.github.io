@@ -212,10 +212,38 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 .pinfo .px{position:absolute;right:8px;top:8px;background:none;border:1px solid #5a7690;color:#fff;border-radius:6px;width:30px;height:30px;font-size:17px;cursor:pointer;line-height:1}
 @media (prefers-reduced-motion:reduce){.ports .proute{animation:none}}
 
-/* home: at-a-glance two-column listing, mini scene inside the map */
-.glance{padding:46px 0 6px}
-.glance h2{margin:6px 0}.glance .sub{color:var(--mute);margin:0}
-.glgrid{display:grid;grid-template-columns:1fr;gap:0 48px;margin-top:14px}
-@media (min-width:900px){.glgrid{grid-template-columns:1fr 1fr}}
-.glh{margin:26px 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);border-bottom:1px solid var(--line);padding-bottom:8px}
+/* home: three-part shell - sidebar menus on the left and right, hero and ports map in the middle; mini scene inside the map */
+.homeshell{display:flex;flex-direction:column}
+.homeshell .hero4{order:1;margin:14px 0 0;min-height:430px;border-radius:12px;overflow:hidden}
+.homeshell .hero4 h1{font-size:30px}
+.homeshell .hero4 .in{max-width:none;padding:40px 24px 36px}
+.homeshell .hl{order:2}.homeshell .hr{order:3}
+.homeshell .portband{order:4;margin:26px 0 0;padding:36px 22px 26px;border-radius:12px;overflow:hidden}
+.hside{margin:20px 0 0}
+.sgroup{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sghead{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:11px 14px;background:none;border:0;border-bottom:1px solid var(--line);font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--teal2);cursor:pointer;text-align:left}
+[data-theme="dark"] .sghead{color:#7fd6cf}
+.sghead::after{content:"+";font-size:19px;font-weight:400;color:var(--mute)}
+.sgroup.open .sghead::after{content:"\2212"}
+.sghead:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.sbody{display:none;padding:4px 8px 8px}
+.sgroup.open .sbody{display:block}
+.srow{display:block;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.35;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:var(--chip);color:var(--navy)}
+[data-theme="dark"] .srow:hover{color:#fff}
+.srow:focus-visible{outline:3px solid var(--teal);outline-offset:-2px}
+@media (min-width:1000px){
+ .homeshell{display:grid;grid-template-columns:232px minmax(0,1fr) 232px;gap:0 22px;align-items:start}
+ .homeshell .hl{grid-column:1;grid-row:1/3}
+ .homeshell .hr{grid-column:3;grid-row:1/3}
+ .homeshell .hero4{grid-column:2;grid-row:1;margin-top:22px;min-height:460px}
+ .homeshell .hero4 h1{font-size:34px}
+ .homeshell .hero4 .in{padding:48px 34px 44px}
+ .homeshell .portband{grid-column:2;grid-row:2;margin-top:26px;padding:40px 28px 30px}
+ .hside{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto;margin-top:22px}
+ .sbody{display:block}
+ .sghead{pointer-events:none;cursor:default}
+ .sghead::after{display:none}
+}
 .scmini{pointer-events:none}

@@ -39,33 +39,24 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   hin.append(f, el('div', 'who', T('For students, supply chain and procurement professionals, importers, exporters and freight teams. Free, no ads, no sign-up. Figures are estimates for planning.', 'শিক্ষার্থী, সাপ্লাই চেইন ও প্রকিউরমেন্ট পেশাজীবী, আমদানিকারক, রপ্তানিকারক ও ফ্রেইট টিমের জন্য। বিনামূল্যে, বিজ্ঞাপন নেই, সাইন-আপ নেই। সংখ্যাগুলো পরিকল্পনার অনুমান।')));
   hero.append(hin);
 
-  w.append(hero);
-  // the whole site at a glance: two columns, costing tools on the left, the other groups on the right
-  const gl = el('section', 'glance');
-  gl.append(el('div', 'eyebrow', T('Everything on the site', 'পুরো সাইট একসাথে')), el('h2', '', T('The whole website at a glance', 'এক নজরে পুরো ওয়েবসাইট')), el('p', 'sub', T('Every tool and page, grouped by its job. Tap a row to open it. Free, no sign-up.', 'প্রতিটি টুল ও পেজ, কাজ অনুযায়ী সাজানো। খুলতে সারিতে ট্যাপ করুন। ফ্রি, সাইন-আপ নেই।')));
-  const gg = el('div', 'glgrid'); const gL = el('div', 'glcol'), gR = el('div', 'glcol');
-  const gsec = (host, title, ids) => { host.append(el('h3', 'glh', title)); ids.map(getTool).filter(Boolean).forEach(x => host.append(row('#/' + x.id, t(x.title[0], x.title[1]), t(x.blurb[0], x.blurb[1])))); };
-  gsec(gL, T('Costing and pricing', 'খরচ হিসাব ও মূল্য'), ['landed', 'route', 'fx', 'freight', 'modes', 'lccost', 'compare', 'rfqpo', 'demurrage', 'tripcost']);
-  gsec(gL, T('Planning and reference', 'পরিকল্পনা ও রেফারেন্স'), ['inventory', 'reorder', 'formulas', 'units', 'glossary']);
-  gsec(gR, T('Loading and transport', 'লোডিং ও পরিবহন'), ['cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'roadrules', 'visual']);
-  gsec(gR, T('Trade and customs', 'বাণিজ্য ও কাস্টমস'), ['hs', 'valuation', 'incoterms', 'checklist', 'cutoff']);
-  gR.append(el('h3', 'glh', T('Pages and learning', 'পেজ ও শেখা')));
-  [['#/knowledge', 'SCM Knowledge', T('Seventeen supply chain topics with honest status; chapters published one at a time.', 'সতেরোটি বিষয় সৎ অবস্থাসহ; অধ্যায় একে একে প্রকাশিত।')],
-   ['#/trade', 'Global Trade', T('Import and export, step by step, with the tool for each step.', 'আমদানি-রপ্তানি ধাপে ধাপে, প্রতিটি ধাপের টুলসহ।')],
-   ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট'), T('Excel trackers and planners with working formulas. No sign-up.', 'কাজ করা ফর্মুলাসহ এক্সেল ট্র্যাকার ও প্ল্যানার। সাইন-আপ নেই।')],
-   ['#/country', 'Country Resources', T('Import facts per country with official sources and read dates.', 'অফিসিয়াল উৎস ও পড়ার তারিখসহ দেশভিত্তিক আমদানি তথ্য।')],
-   ['#/learn', T('Learning Hub', 'লার্নিং হাব'), T('Free study path, honest course labels, lessons and quiz.', 'ফ্রি পড়ার পথ, সৎ কোর্স তালিকা, পাঠ ও কুইজ।')],
-   ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ'), T('Articles, chapter guides and common questions.', 'নিবন্ধ, অধ্যায় গাইড ও সাধারণ প্রশ্ন।')],
-   ['#/news', T('Industry news feed', 'ইন্ডাস্ট্রি খবর'), T('Headlines from public feeds, linked to the original publishers.', 'পাবলিক ফিডের শিরোনাম, মূল প্রকাশকের লিংকসহ।')],
-   ['#/assistant', T('SCM Assistant', 'SCM অ্যাসিস্ট্যান্ট'), T('Rule-based helper, not an AI model; the page says so.', 'নিয়মভিত্তিক সহকারী, AI মডেল নয়; পেজে তাই বলা আছে।')]].forEach(x => gR.append(row(...x)));
-  gg.append(gL, gR); gl.append(gg); w.append(gl);
+  // three-part shell: menu groups on the left and right; hero, ports map and method in the middle. Same 35 links as the tool registry, no link lost.
+  const sgroup = (title, rows, open) => { const d = el('section', 'sgroup' + (open ? ' open' : '')); const hd = el('button', 'sghead', title); hd.type = 'button'; hd.setAttribute('aria-expanded', open ? 'true' : 'false'); hd.onclick = () => { const o = d.classList.toggle('open'); hd.setAttribute('aria-expanded', o ? 'true' : 'false'); }; const bd = el('div', 'sbody'); rows.forEach(r => bd.append(r)); d.append(hd, bd); return d; };
+  const trows = ids => ids.map(getTool).filter(Boolean).map(x => A('#/' + x.id, 'srow', t(x.title[0], x.title[1])));
+  const sideL = el('aside', 'hside hl');
+  sideL.append(sgroup(T('Costing and pricing', 'খরচ হিসাব ও মূল্য'), trows(['landed', 'route', 'fx', 'freight', 'modes', 'lccost', 'compare', 'rfqpo', 'demurrage', 'tripcost']), true));
+  sideL.append(sgroup(T('Loading and transport', 'লোডিং ও পরিবহন'), trows(['cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'roadrules', 'visual'])));
+  sideL.append(sgroup(T('Planning and reference', 'পরিকল্পনা ও রেফারেন্স'), trows(['inventory', 'reorder', 'formulas', 'units', 'glossary'])));
+  const sideR = el('aside', 'hside hr');
+  sideR.append(sgroup(T('Trade and customs', 'বাণিজ্য ও কাস্টমস'), trows(['hs', 'valuation', 'incoterms', 'checklist', 'cutoff'])));
+  sideR.append(sgroup(T('Pages and learning', 'পেজ ও শেখা'),
+   [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['#/country', 'Country Resources'], ['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')], ['#/news', T('Industry news feed', 'ইন্ডাস্ট্রি খবর')], ['#/assistant', T('SCM Assistant', 'SCM অ্যাসিস্ট্যান্ট')]].map(x => A(x[0], 'srow', x[1]))));
 
   // world ports map high on the page: blinking ports with names, tap a port for a short fact, stylised trade routes with moving lights
   const pb = el('section', 'portband');
   pb.append(el('div', 'eyebrow', T('World trade in motion', 'চলমান বিশ্ব বাণিজ্য')), el('h2', '', T('Major world ports', 'প্রধান বিশ্ব বন্দর')), el('p', 'sub', T('Tap a port for a short fact. Approximate locations on an illustrative map, not for navigation; routes are stylised, not actual shipping lanes.', 'বন্দরে ট্যাপ করলে সংক্ষিপ্ত তথ্য দেখুন। চিত্রমূলক মানচিত্রে আনুমানিক অবস্থান, নৌচলাচলের জন্য নয়; রুটগুলো রূপক, প্রকৃত নৌপথ নয়।')));
   const pbtn = el('button', 'mpause pstill', t('Pause motion', 'মোশন বন্ধ')); pbtn.type = 'button'; pbtn.setAttribute('aria-pressed', 'false'); pbtn.onclick = () => { const o = pb.classList.toggle('still'); pbtn.setAttribute('aria-pressed', o); pbtn.textContent = o ? t('Play motion', 'মোশন চালু') : t('Pause motion', 'মোশন বন্ধ'); };
   pb.append(pbtn);
-  const pmap = el('div', 'portmap'); const pinfo = el('div', 'pinfo'); pinfo.hidden = true; pb.append(pmap, pinfo); w.append(pb);
+  const pmap = el('div', 'portmap'); const pinfo = el('div', 'pinfo'); pinfo.hidden = true; pb.append(pmap, pinfo);
   const SCENE_ART = ''
     + '<path d="M380 185q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="rgba(127,214,207,.25)" stroke-width="2" fill="none"/>'
     + '<path d="M395 215q10 -6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="rgba(127,214,207,.16)" stroke-width="2" fill="none"/>'
@@ -103,13 +94,14 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   const m = el('section', 'method'); m.append(el('div', 'eyebrow', T('Methodology and credibility', 'পদ্ধতি ও বিশ্বাসযোগ্যতা')), el('h2', '', T('How we keep this useful and honest', 'কীভাবে এটি কার্যকর ও সৎ রাখি')));
   const mc = el('div', 'cols3');
   [[T('Original content', 'মৌলিক কনটেন্ট'), T('Guides and lessons are written for this site. Standards and laws are cited, not copied.', 'গাইড ও পাঠ এই সাইটের জন্য লেখা। মান ও আইন উদ্ধৃত, কপি নয়।')], [T('Sourced facts only', 'শুধু সোর্সসহ তথ্য'), T('Duty, VAT and regulatory facts come from official pages, with the link and the date read. If we cannot source it, we leave it out.', 'শুল্ক, ভ্যাট ও নিয়মের তথ্য অফিসিয়াল পেজ থেকে, লিংক ও পড়ার তারিখসহ। সোর্স না পেলে বাদ।')], [T('Calculations you can check', 'যাচাইযোগ্য হিসাব'), T('Each calculator shows its formula and assumptions. Rates are yours to enter. Results are estimates, not customs or legal advice.', 'প্রতিটি ক্যালকুলেটর সূত্র ও অনুমান দেখায়। হার আপনি দেন। ফলাফল অনুমান, কাস্টমস বা আইনি পরামর্শ নয়।')]].forEach(([a, b]) => { const d = el('div'); d.append(el('b', '', a), el('p', '', b)); mc.append(d); });
-  m.append(mc, el('p', 'sub', T('Bangla text is machine-translated and may contain errors.', 'বাংলা লেখা মেশিন-অনুবাদ, ভুল থাকতে পারে।'))); w.append(m);
+  m.append(mc, el('p', 'sub', T('Bangla text is machine-translated and may contain errors.', 'বাংলা লেখা মেশিন-অনুবাদ, ভুল থাকতে পারে।')));
   // footer
   const ft2 = el('footer', 'foot4'); const g = el('div', 'cols4');
   const c1 = el('div'); c1.append(el('h3', '', 'Global Supply Chain Management Guide'), el('p', '', T('Free supply chain, logistics and trade tools and guides.', 'বিনামূল্যে সাপ্লাই চেইন, লজিস্টিকস ও ট্রেড টুল ও গাইড।')));
   const cb = (h, items) => { const c = el('div'); c.append(el('h3', '', h)); items.forEach(([l, tx]) => c.append(A(l, '', tx))); return c; };
   g.append(c1, cb(T('Explore', 'দেখুন'), [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/alltools', T('Tools and calculators', 'টুল ও ক্যালকুলেটর')], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['#/country', 'Country Resources']]), cb(T('Learn', 'শিখুন'), [['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/glossary', T('Glossary', 'শব্দকোষ')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')]]), cb(T('About', 'সম্পর্কে'), [['#/about', T('About the creator', 'নির্মাতা সম্পর্কে')], ['#/legal', T('Terms, disclaimer, privacy', 'শর্ত, দাবিত্যাগ, গোপনীয়তা')]]));
-  ft2.append(g, el('div', 'legal', T('Estimates for planning only, not legal, tax or customs advice. All rights reserved. No ads, no tracking cookies.', 'শুধু পরিকল্পনার অনুমান, আইনি, কর বা কাস্টমস পরামর্শ নয়। সর্বস্বত্ব সংরক্ষিত। বিজ্ঞাপন নেই, ট্র্যাকিং কুকি নেই।'))); w.append(ft2);
+  ft2.append(g, el('div', 'legal', T('Estimates for planning only, not legal, tax or customs advice. All rights reserved. No ads, no tracking cookies.', 'শুধু পরিকল্পনার অনুমান, আইনি, কর বা কাস্টমস পরামর্শ নয়। সর্বস্বত্ব সংরক্ষিত। বিজ্ঞাপন নেই, ট্র্যাকিং কুকি নেই।')));
+  const shell = el('div', 'homeshell'); shell.append(hero, sideL, sideR, pb); w.append(shell, m, ft2);
   root.append(w); } });
 
 registerTool({ id: 'knowledge', icon: 'book', title: ['SCM Knowledge', 'SCM জ্ঞান'], blurb: ['', ''], async render(root) {
