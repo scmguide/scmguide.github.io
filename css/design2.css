@@ -171,7 +171,7 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 @keyframes schook{0%,18%{transform:translateY(0)}32%,42%{transform:translateY(24px)}58%,100%{transform:translateY(0)}}
 .sc-truck{animation:sctruck 12s linear infinite}
 .sc-truck.t2{animation-delay:-6s}
-@keyframes sctruck{0%{transform:translate(-90px,242px);opacity:0}4%{opacity:1}94%{opacity:1}100%{transform:translate(700px,242px);opacity:0}}
+@keyframes sctruck{0%{transform:translate(-90px,242px);opacity:0}6%{opacity:1}80%{opacity:1}93%{transform:translate(600px,242px);opacity:0}100%{transform:translate(600px,242px);opacity:0}}
 .catband{margin:0 calc(50% - 50vw);padding:46px 40px;background:var(--bg2)}
 .catband h2{margin:6px 0 6px}.catband .sub{color:var(--mute);margin:0}
 .catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
@@ -211,3 +211,11 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 .pinfo .pf{display:block;margin-top:5px;font-size:14px;color:#cfdae5}
 .pinfo .px{position:absolute;right:8px;top:8px;background:none;border:1px solid #5a7690;color:#fff;border-radius:6px;width:30px;height:30px;font-size:17px;cursor:pointer;line-height:1}
 @media (prefers-reduced-motion:reduce){.ports .proute{animation:none}}
+
+/* home: at-a-glance two-column listing, mini scene inside the map */
+.glance{padding:46px 0 6px}
+.glance h2{margin:6px 0}.glance .sub{color:var(--mute);margin:0}
+.glgrid{display:grid;grid-template-columns:1fr;gap:0 48px;margin-top:14px}
+@media (min-width:900px){.glgrid{grid-template-columns:1fr 1fr}}
+.glh{margin:26px 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);border-bottom:1px solid var(--line);padding-bottom:8px}
+.scmini{pointer-events:none}
