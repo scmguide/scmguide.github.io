@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transportation management: modes, rates, documents and carrier choice | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="The transport modes and their strengths, FTL vs LTL, how freight rates are built (line-haul, fuel surcharge, accessorials), key transport documents, and carrier choice, with a worked break-even example. Chapter 10 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/transportation-management.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Transportation management: modes, rates, documents and carrier choice"><meta property="og:description" content="The transport modes and their strengths, FTL vs LTL, how freight rates are built, key transport documents, and carrier choice, with a worked break-even example. Chapter 10 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/transportation-management.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transportation management: modes, rates, documents and carrier choice">
+<meta name="twitter:description" content="The transport modes and their strengths, FTL vs LTL, how freight rates are built, key documents, and carrier choice, with a worked example.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Transportation management: modes, rates, documents and carrier choice", "description": "The transport modes and their strengths, FTL vs LTL, how freight rates are built, key transport documents, and carrier choice.", "dateModified": "2026-12-03", "datePublished": "2026-12-03", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/transportation-management.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Transportation management", "item": "https://scmguide.github.io/guide/transportation-management.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Transportation management: modes, rates, documents and carrier choice</h1>
+<p class="meta">Chapter 10 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-03">3 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Transportation management is the moving half of logistics (chapter 9): choosing the mode, buying the capacity, preparing the documents, and tracking the shipment to the door. The recurring theme is total cost again: the cheapest rate per kilogram is not always the cheapest shipment once volume, time, handling and risk are counted, and the cheapest carrier is not cheap if the freight arrives late or damaged.</div>
+
+<h2>The modes and what each is good at</h2>
+<table>
+<tr><th>Mode</th><th>Strength</th><th>Watch out for</th></tr>
+<tr><td><b>Road</b></td><td>Door to door, fast over short and medium distances, flexible</td><td>Cost per kg rises fast with distance; driver and capacity crunches</td></tr>
+<tr><td><b>Rail</b></td><td>Cheap and steady for heavy bulk over land</td><td>Needs trucks at both ends; fixed schedules and sidings</td></tr>
+<tr><td><b>Sea</b></td><td>By far the cheapest per kg for international volume</td><td>Weeks in transit; port congestion; documents rule everything</td></tr>
+<tr><td><b>Air</b></td><td>Days instead of weeks; reliable schedules</td><td>Roughly several times sea cost; charged on volumetric weight</td></tr>
+<tr><td><b>Pipeline / intermodal</b></td><td>Continuous flow for liquids and gas; containers swap modes without rehandling the goods</td><td>Only suits certain products or lanes with matching infrastructure</td></tr>
+</table>
+<p>Most real shipments are intermodal: a container goes truck to ship to truck, and the skill is in the handoffs, where delays and damage concentrate.</p>
+
+<h2>Full load or shared: FTL and LTL</h2>
+<p>On the road, a full truckload (FTL) is your freight alone, direct from door to door; less-than-truckload (LTL) shares the truck with other shippers' freight, routed through terminals that consolidate and deconsolidate. Sea freight has the same pair: full container load (FCL) and less-than-container load (LCL). The shared option charges only for the space you use but adds handling, days and damage risk at every terminal; the full option costs more for small loads and less for big ones. Where the two cross is arithmetic, not opinion, as the example below shows.</p>
+
+<h2>How a freight rate is really built</h2>
+<p>The headline rate is only the first line. A complete quote adds the <b>fuel surcharge</b> (a moving percentage tied to fuel prices) and the <b>accessorials</b>: liftgate, waiting time, residential delivery, re-delivery, appointment fees, storage. Two quotes that read "RM 1.80 per kg" can land 30% apart after the extras, so comparisons are only honest all-in, on the same lane, with the same terms. The Incoterm on the sale decides which legs are even yours to book and pay, so rate shopping starts with the sales contract, not the rate card.</p>
+
+<h2>The documents that move with the goods</h2>
+<p>Three to know at concept level. The <b>bill of lading (B/L)</b> for sea is three things at once: the carrier's receipt, the contract of carriage, and a document of title, which is why banks and buyers treat the original like cash. The <b>air waybill (AWB)</b> is receipt and contract for air, but not a title document, so air cargo releases differently. The <b>CMR note</b> is the standard road consignment document in much of Europe and beyond. Small errors on these (a misspelled consignee, a wrong port) can hold cargo for days, so document checking is part of transport management, not admin trivia.</p>
+
+<h2>Choosing carriers and running tenders</h2>
+<p>Carrier choice works lane by lane: a carrier brilliant on KL to Penang may be hopeless on KL to Bangkok. Define the lanes and volumes, invite quotes against them, and score carriers on measured on-time rate, damage rate and cost, not on the pitch deck. A sensible tender awards most volume to the best one or two carriers per lane, keeps a backup warm, and reviews scorecards quarterly. Loyalty earned by performance beats both "always cheapest" and "always the same one".</p>
+
+<h2>A worked example: where FTL beats LTL</h2>
+<p>A shipper sends parts weekly on a 300 km lane. LTL quote: <b>RM 0.95 per kg</b>. FTL quote: <b>RM 2,900 for the truck</b>, up to 9,000 kg.</p>
+<ul>
+<li>Break-even weight: 2,900 / 0.95 = <b>3,053 kg</b> (rounded up). Above it, the whole truck costs less than sharing.</li>
+<li>Check at 4,000 kg: LTL = 4,000 x 0.95 = <b>RM 3,800</b>; FTL = <b>RM 2,900</b>. The full truck saves RM 900 and skips the terminals.</li>
+<li>Check at 2,000 kg: LTL = 2,000 x 0.95 = <b>RM 1,900</b>, comfortably under RM 2,900, so sharing wins.</li>
+<li>Two honest caveats. Break-even on price ignores that LTL adds terminal handling (more damage risk, often a day or two slower), which pushes the real crossover lower than 3,053 kg; and a 9,500 kg week needs two trucks or one truck plus LTL for the balance, so the comparison must be re-run at the actual weekly volume, not the average one.</li>
+</ul>
+
+<h2>Common transportation mistakes</h2>
+<ul>
+<li><b>Comparing headline rates</b> and being surprised by fuel surcharge and accessorials.</li>
+<li><b>The cheapest carrier on the most critical lane</b>, where one late truck stops the line.</li>
+<li><b>Paying for air by actual weight</b> when volumetric weight rules the invoice: light bulky cartons are charged by size, so packaging is a freight decision too.</li>
+<li><b>Sloppy documents</b>: the B/L typo that strands a container costs more than a year of careful checking.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/logistics-management.html">Chapter 9: Logistics management</a>: the wider discipline transport sits inside.</li>
+<li><a href="/#/truckload">Truck load planner</a>, <a href="/#/modes">compare modes</a> and <a href="/#/cbm">CBM calculator</a> on the main site: the practical side of these choices (need JavaScript).</li>
+<li>Chapter 11 will cover procurement management: buying the goods and services the chain runs on. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/1-201j-introduction-to-transportation-systems-fall-2006/" rel="noopener">MIT OpenCourseWare: Introduction to Transportation Systems (free course materials)</a></li>
+<li><a href="https://www.iata.org/en/programs/cargo/" rel="noopener">IATA: air cargo (industry body)</a></li>
+<li><a href="https://www.investopedia.com/terms/c/common-carrier.asp" rel="noopener">Investopedia: common carriers overview</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
