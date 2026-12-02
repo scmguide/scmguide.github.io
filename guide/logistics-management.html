@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logistics management: moving and storing goods across the chain | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="What logistics management covers, how it fits inside supply chain management, inbound vs outbound, 3PL and 4PL at concept level, cost and service measures, with a worked mode-choice example. Chapter 9 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/logistics-management.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Logistics management: moving and storing goods across the chain"><meta property="og:description" content="What logistics management covers, inbound vs outbound, 3PL and 4PL at concept level, cost and service measures, with a worked mode-choice example. Chapter 9 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/logistics-management.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Logistics management: moving and storing goods across the chain">
+<meta name="twitter:description" content="What logistics management covers, inbound vs outbound, 3PL and 4PL at concept level, cost and service measures, with a worked mode-choice example.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Logistics management: moving and storing goods across the chain", "description": "What logistics management covers, how it fits inside supply chain management, inbound vs outbound, 3PL and 4PL at concept level, cost and service measures.", "dateModified": "2026-12-03", "datePublished": "2026-12-03", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/logistics-management.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Logistics management", "item": "https://scmguide.github.io/guide/logistics-management.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Logistics management: moving and storing goods across the chain</h1>
+<p class="meta">Chapter 9 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-03">3 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Logistics management is the part of supply chain management that physically moves and stores goods: transport, warehousing, handling and the information that tracks them, inbound from suppliers and outbound to customers. Supply chain management is the wider job of coordinating the whole chain (chapter 1); logistics is where its plans turn into trucks, ships, pallets and deliveries. Good logistics is invisible: right goods, right place, right time, right cost, measured so the misses show up in numbers before they show up in complaints.</div>
+
+<h2>Logistics inside the bigger chain</h2>
+<p>Industry definitions (CSCMP's glossary is the standard reference) put logistics management inside supply chain management, not beside it. The chain decides what should happen: strategy (chapter 2), plans and forecasts (chapters 3 and 4). Logistics makes it happen physically, and feeds back the actuals: real transit times, real costs, real damage rates. The chapters so far each covered a piece of it: operations execution (chapter 5), inventory positioning (chapter 6), storage (chapter 7) and the outbound network (chapter 8). This chapter is about the discipline that ties those pieces together day to day.</p>
+
+<h2>Inbound, internal, outbound</h2>
+<p><b>Inbound logistics</b> brings materials and products from suppliers to your sites: supplier pickup routines, freight booking, customs for imports, receiving schedules. <b>Internal logistics</b> moves goods between your own sites: plant to DC, DC to DC. <b>Outbound logistics</b> delivers to customers (chapter 8's daily reality). The three share carriers, systems and people, so a jam in one quickly becomes a miss in another; inbound freight arriving unbooked can idle a production line just as surely as a late outbound truck loses a customer.</p>
+
+<h2>Doing it yourself or hiring it: 3PL and 4PL</h2>
+<table>
+<tr><th>Model</th><th>Who runs the work</th><th>Fits when</th></tr>
+<tr><td><b>In-house</b></td><td>Your own fleet, warehouses and team</td><td>Steady volumes, tight control needed, logistics is a strength you sell</td></tr>
+<tr><td><b>3PL</b> (third-party logistics)</td><td>A provider runs transport, warehousing or both under your direction</td><td>You want scale and coverage without owning assets</td></tr>
+<tr><td><b>4PL</b> (fourth-party logistics)</td><td>A coordinator manages several 3PLs and the network design for you</td><td>Complex networks where managing providers has become a full-time job</td></tr>
+</table>
+<p>Outsourcing moves the work, not the accountability. Customers blame you for a 3PL's late truck, so the contract needs measured service levels, named escalation routes and regular reviews, not just a rate card.</p>
+
+<h2>What to measure</h2>
+<p>A short honest set covers most of it: <b>cost per unit shipped</b> and <b>logistics cost as a share of sales</b> (are we efficient?), <b>on-time delivery</b> and <b>transit time reliability</b> (are we keeping promises, and how widely do they vary?), <b>damage and loss rate</b> (what arrives unusable?), and <b>order cycle time</b> from chapter 5. Averages again hide the story: a lane that averages 3 days but swings between 2 and 8 forces more safety stock (chapter 6) than a steady 4-day lane, so reliability deserves its own number, not a footnote.</p>
+
+<h2>A worked example: choosing the mode on total cost</h2>
+<p>A factory must move <b>2,000 kg</b> of parts over <b>1,200 km</b>. Three quotes:</p>
+<ul>
+<li><b>Truck:</b> RM 3,600, 2 days in transit. Rail plus truck: RM 2,400, 5 days. Air: RM 14,000, same day.</li>
+<li>Per kilogram, the tariffs read: truck RM 3,600 / 2,000 = <b>RM 1.80</b>, rail RM 2,400 / 2,000 = <b>RM 1.20</b>, air RM 14,000 / 2,000 = <b>RM 7.00</b>. Rail looks like the winner.</li>
+<li>Now count the inventory riding along. The parts are worth RM 200,000 and the company's holding cost is 18% a year: RM 200,000 x 0.18 / 360 = <b>RM 100 per day</b> in transit.</li>
+<li>Total cost: truck = 3,600 + 2 x 100 = <b>RM 3,800</b>. Rail = 2,400 + 5 x 100 = <b>RM 2,900</b>. Air = 14,000 + ~0 = <b>RM 14,000</b>.</li>
+<li>Rail still wins on cost, but by RM 900, not RM 1,200, and it ties up 5 days of stock against truck's 2. If those parts feed a line where a stockout costs thousands an hour, the truck's extra RM 900 buys three days less risk. The lesson is not "rail is cheapest" or "truck is safer": it is that mode choice is a total-cost-and-risk decision, and the tariff is only its loudest line.</li>
+</ul>
+
+<h2>Common logistics mistakes</h2>
+<ul>
+<li><b>Choosing modes on tariff alone</b>, ignoring transit time, reliability and the inventory in motion.</li>
+<li><b>Fire-and-forget outsourcing</b>: signing a 3PL and reviewing it only when customers complain.</li>
+<li><b>Measuring cost but not reliability</b>, so variability quietly inflates the safety stock bill.</li>
+<li><b>Thinking logistics means trucking</b>: storage, handling, information and returns are half the discipline.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/distribution-management.html">Chapter 8: Distribution management</a>: the outbound network this chapter operates.</li>
+<li><a href="/#/modes">Compare transport modes</a> and <a href="/#/freight">freight helper</a> on the main site: the practical cost side (need JavaScript).</li>
+<li>Chapter 10 will cover transportation management: the modes, rates, documents and carrier choices in detail. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://cscmp.org/CSCMP/Educate/SCM_Definitions_and_Glossary_of_Terms.aspx" rel="noopener">CSCMP: supply chain management definitions and glossary (industry-standard definitions)</a></li>
+<li><a href="https://ocw.mit.edu/courses/esd-260j-logistics-systems-fall-2006/" rel="noopener">MIT OpenCourseWare: Logistics Systems (free course materials)</a></li>
+<li><a href="https://www.investopedia.com/terms/l/logistics.asp" rel="noopener">Investopedia: logistics overview</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>

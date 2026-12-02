@@ -26,7 +26,7 @@ const KNOW = [
  ['Supply Chain Analytics', 'Using data to explain cost, service and inventory, and to decide.'],
  ['Sustainability', 'Emissions, packaging and responsible sourcing in supply chain decisions.']
 ];
-const LINKS = { 'Distribution Management': '/guide/distribution-management.html', 'Supply Chain Operations': '/guide/supply-chain-operations.html', 'Inventory Management': '/guide/inventory-management.html', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '#/freight', 'Supply Chain Fundamentals': '/guide/supply-chain-fundamentals.html', 'Supply Chain Strategy': '/guide/supply-chain-strategy.html', 'Supply Chain Planning': '/guide/supply-chain-planning.html', 'Warehouse Management': '/guide/warehouse-management.html', 'Demand Planning': '/guide/demand-planning.html' };
+const LINKS = { 'Distribution Management': '/guide/distribution-management.html', 'Supply Chain Operations': '/guide/supply-chain-operations.html', 'Inventory Management': '/guide/inventory-management.html', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '/guide/logistics-management.html', 'Supply Chain Fundamentals': '/guide/supply-chain-fundamentals.html', 'Supply Chain Strategy': '/guide/supply-chain-strategy.html', 'Supply Chain Planning': '/guide/supply-chain-planning.html', 'Warehouse Management': '/guide/warehouse-management.html', 'Demand Planning': '/guide/demand-planning.html' };
 
 registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blurb: ['', ''], async render(root) {
   const w = el('div');
