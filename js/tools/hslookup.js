@@ -7,6 +7,7 @@ registerTool({
   title:['HS Code Lookup','এইচএস কোড খোঁজ'],
   blurb:['Search 5,600+ HS 2022 codes, see the chapter, and open official US / UK / EU / BD / MY tariffs.','৫,৬০০+ HS 2022 কোড খুঁজুন, চ্যাপ্টার দেখুন, অফিসিয়াল US / UK / EU / BD / MY ট্যারিফ খুলুন।'],
   async render(root){
+    await SCMLoad('js/data/hs.js');
     const wrap=el('div');
     const sb=el('div','searchbig'); sb.append(iconEl('search',18));
     const inp=el('input'); inp.placeholder=t('Search a product or code: "cotton shirt", "led", "8517"...','পণ্য বা কোড খুঁজুন: "cotton shirt", "led", "8517"...');

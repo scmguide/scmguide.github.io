@@ -117,7 +117,7 @@ function skillDocs(q) {
   return { title: (imp ? 'Typical import' : 'Typical export') + ' documents', lines: L.concat(['This is a general list. Exact requirements depend on the country and the goods: confirm on the official customs site. For Bangladesh, sourced notes are in Country Resources.']), links: [['Open Country Resources', '#/country'], ['Open the Import/Export checklist', '#/checklist']] };
 }
 let hsLoading = null;
-function loadHs() { if (typeof HS_CODES !== 'undefined') return Promise.resolve(); if (!hsLoading) hsLoading = new Promise(r => { const s = document.createElement('script'); s.src = 'js/data/hs.js'; s.onload = r; s.onerror = r; document.head.append(s); }); return hsLoading; }
+function loadHs() { if (typeof HS_CODES !== 'undefined') return Promise.resolve(); return SCMLoad('js/data/hs.js'); }
 async function skillHs(q) {
   if (!/\bhs\b|hs code|harmoni[sz]ed|tariff (?:code|heading)/i.test(q)) return null;
   await loadHs(); if (typeof HS_CODES === 'undefined') return { title: 'HS code', lines: ['The HS data did not load. Try the HS lookup tool.'], links: [['Open HS lookup', '#/hslookup']] };

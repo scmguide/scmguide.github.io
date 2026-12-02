@@ -49,6 +49,7 @@ registerTool({
   title: ['AI-Driven Supply Chain (free course)', 'AI-চালিত সাপ্লাই চেইন (ফ্রি কোর্স)'],
   blurb: ['A free original course in chapters: full explanations, worked examples, case studies, audio, slides, a mixed quiz after every chapter, progress %, a final exam and a Certificate of Completion.', 'অধ্যায়ভিত্তিক ফ্রি নিজস্ব কোর্স: পূর্ণ ব্যাখ্যা, কাজের উদাহরণ, কেস স্টাডি, অডিও, স্লাইড, প্রতি অধ্যায়ের পর মিশ্র কুইজ, অগ্রগতি %, চূড়ান্ত পরীক্ষা ও Certificate of Completion।'],
   async render(root) {
+    await SCMLoadAll(['js/data/ai1.js', 'js/data/ai1d.js', 'js/data/ai1e.js', 'js/data/ai1f.js', 'js/data/ai2.js', 'js/data/ai2d.js', 'js/data/ai2e.js', 'js/data/ai3d.js', 'js/data/ai3e.js']);
     const mods = (window.AIMODS || []).map(m => (window.AIDEEP || {})[m.id] || m);
     const rel = mods.length;
     const h = window.COURSEKIT.run(root, {

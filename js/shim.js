@@ -8,6 +8,11 @@ const money = (n, d = 2) => Number.isFinite(n) ? n.toLocaleString('en-US', { min
 const money0 = (n) => money(n, 0);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* lazy script loader: parallel download, in-order execution, deduped */
+const _scml = {};
+window.SCMLoad = (src) => { if (!_scml[src]) _scml[src] = new Promise(r => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = r; s.onerror = r; document.head.append(s); }); return _scml[src]; };
+window.SCMLoadAll = (srcs) => Promise.all(srcs.map(window.SCMLoad));
+
 /* storage: chrome.storage.local when available, else localStorage */
 const store = {
   async get(k, dflt) {

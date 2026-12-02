@@ -32,6 +32,7 @@ registerTool({
   title: ['Foundations of AI-Driven Supply Chain (about 1 hour)', 'AI-চালিত সাপ্লাই চেইনের ভিত্তি (প্রায় ১ ঘণ্টা)'],
   blurb: ['A short free course in 6 chapters, each ending with a mixed quiz, with progress %, a final exam and a Certificate of Completion at 70%.', 'ছোট ফ্রি কোর্স, ৬টি অধ্যায়, প্রতিটির শেষে মিশ্র কুইজ, অগ্রগতি %, চূড়ান্ত পরীক্ষা এবং ৭০% পেলে Certificate of Completion।'],
   async render(root) {
+    await SCMLoad('js/data/ai0.js');
     const D = window.AISHORT; D.extra = EXTRA;
     const chapters = D.lessons.map((l, i) => ({ t: l.t, blocks: (l.svg ? [['pic', l.svg]] : []).concat([['ul', l.pts], ['ex', L('Worked example', 'কাজের উদাহরণ'), EXTRA[i].ex]]), qs: QMAP[i].map(k => D.qs[k]).concat([EXTRA[i].tf, EXTRA[i].fl]) }));
     const mod = { id: 's1', n: L('Foundations of AI-Driven Supply Chain', 'AI-চালিত সাপ্লাই চেইনের ভিত্তি'), intro: L('Six short chapters, about one hour in total.', 'ছয়টি ছোট অধ্যায়, মোট প্রায় এক ঘণ্টা।'), chapters, src: D.src, reality: L('Reality check: AI helps with repeated, data-rich decisions. Check its output, keep a person accountable, and start small.', 'বাস্তব যাচাই: AI পুনরাবৃত্ত, ডেটাসমৃদ্ধ সিদ্ধান্তে সাহায্য করে। ফল যাচাই করুন, মানুষকে দায়ী রাখুন, ছোট থেকে শুরু করুন।') };
