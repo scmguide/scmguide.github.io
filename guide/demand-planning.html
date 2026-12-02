@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand planning: forecasting demand and agreeing one number | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="What demand planning is, the main forecasting methods from moving average to causal models, how to measure forecast error with MAD, MAPE and bias, and why the whole business must agree one number. Chapter 4 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/demand-planning.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Demand planning: forecasting demand and agreeing one number"><meta property="og:description" content="What demand planning is, the main forecasting methods, measuring error with MAD, MAPE and bias, and agreeing one number. Chapter 4 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/demand-planning.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Demand planning: forecasting demand and agreeing one number">
+<meta name="twitter:description" content="What demand planning is, the main forecasting methods, measuring error with MAD, MAPE and bias, and agreeing one number.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Demand planning: forecasting demand and agreeing one number", "description": "What demand planning is, the main forecasting methods from moving average to causal models, how to measure forecast error with MAD, MAPE and bias, and why the whole business must agree one number.", "dateModified": "2026-12-02", "datePublished": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/demand-planning.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Demand planning", "item": "https://scmguide.github.io/guide/demand-planning.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Demand planning: forecasting demand and agreeing one number</h1>
+<p class="meta">Chapter 4 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-02">2 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Demand planning is the work of estimating what customers will buy, in what quantities and when, then getting the whole business to plan against that one estimate. It combines statistics on past sales with judgement about what is changing (promotions, seasons, new customers, lost ones), and it measures its own error honestly so the estimate keeps improving. The forecast is always wrong; the discipline is being wrong by a known, shrinking amount.</div>
+
+<h2>Forecast, plan and target are three different things</h2>
+<p>Confusion here ruins more planning than any formula. A <b>forecast</b> is your honest best guess of what will happen. A <b>plan</b> is what you will do about it. A <b>target</b> is what someone hopes will happen. When the sales target quietly becomes the demand forecast, the factory builds to a wish and inventory becomes the apology. Demand planning defends the forecast's honesty: the target can be higher, and the gap between the two is a business decision to discuss openly, not a number to smuggle into the forecast.</p>
+
+<h2>Where the numbers come from</h2>
+<p>Good forecasts start from clean inputs. The usual ones: shipment and order history (what customers actually ordered, not what you wished they had), point-of-sale data when you can get it, open orders and backlog, the promotion and price-change calendar, known one-off events (a tender won, a customer lost, a competitor's stockout), and market intelligence from the sales team. Two hygiene rules matter more than any model: record demand against the date the customer wanted it, not the date you shipped it, and keep a note of every unusual event so history can be cleaned before it is projected forward.</p>
+
+<h2>The methods, from judgement to statistics</h2>
+<table>
+<tr><th>Method</th><th>What it does</th><th>Best when</th><th>Watch out for</th></tr>
+<tr><td><b>Judgement and market knowledge</b></td><td>People estimate from experience: sales force estimates, customer panels, expert consensus</td><td>New products, big one-off events, no history</td><td>Optimism, anchoring on targets, the loudest voice winning</td></tr>
+<tr><td><b>Naive</b></td><td>Next period equals this period</td><td>A free baseline every other method must beat</td><td>Ignores trend and season completely</td></tr>
+<tr><td><b>Moving average</b></td><td>Average of the last N periods</td><td>Stable demand with random noise</td><td>Always lags a trend; N is a guess</td></tr>
+<tr><td><b>Exponential smoothing</b></td><td>Weighted average where recent periods count more</td><td>Short-term forecasts for many items at once</td><td>Still lags trend unless a trend term is added</td></tr>
+<tr><td><b>Trend and seasonal models</b></td><td>Add a growth line and repeating seasonal indices</td><td>Products with clear growth or seasons</td><td>Seasons move (festivals shift dates); history is short</td></tr>
+<tr><td><b>Causal models</b></td><td>Explain demand by its drivers: price, promotions, weather, economic indicators</td><td>Enough data and known drivers</td><td>Correlation is not causation; drivers must themselves be forecast</td></tr>
+<tr><td><b>Machine learning</b></td><td>Finds patterns across many series and signals</td><td>Large assortments, rich data, mature teams</td><td>Needs clean data and skills; a black box can be confidently wrong</td></tr>
+</table>
+<p>The working answer for most companies is layered: a statistical baseline from history, then a judgement overlay for what the model cannot know (a promotion, a new listing, a tender), with the overlay written down so it can be reviewed later. The <a href="/#/inventory">Inventory and Forecast Lab</a> on this site lets you try moving average and error measurement on your own numbers.</p>
+
+<h2>Measuring error: MAD, MAPE and bias</h2>
+<p>A forecast you do not measure is an opinion. Three measures cover most needs. <b>MAD</b> (mean absolute deviation) is the average size of the miss in units. <b>MAPE</b> (mean absolute percentage error) is the average miss as a percentage, which lets you compare items of different sizes. <b>Bias</b> tracks whether you keep missing in the same direction: the sum of signed errors divided by MAD gives a tracking signal, and a rule of thumb is to investigate when it passes about plus or minus 4.</p>
+
+<h2>A worked example: six months of a skincare product</h2>
+<p>An importer forecasts a sunscreen line month by month. Here are the forecasts made at the start of each month and what actually sold:</p>
+<table>
+<tr><th>Month</th><th>Forecast</th><th>Actual</th><th>Error (A &minus; F)</th><th>Absolute error</th><th>Absolute % error</th></tr>
+<tr><td>January</td><td>118</td><td>120</td><td>+2</td><td>2</td><td>1.7%</td></tr>
+<tr><td>February</td><td>125</td><td>132</td><td>+7</td><td>7</td><td>5.3%</td></tr>
+<tr><td>March</td><td>130</td><td>128</td><td>&minus;2</td><td>2</td><td>1.6%</td></tr>
+<tr><td>April</td><td>133</td><td>141</td><td>+8</td><td>8</td><td>5.7%</td></tr>
+<tr><td>May</td><td>140</td><td>138</td><td>&minus;2</td><td>2</td><td>1.4%</td></tr>
+<tr><td>June</td><td>142</td><td>152</td><td>+10</td><td>10</td><td>6.6%</td></tr>
+</table>
+<p>The arithmetic: <b>MAD</b> = (2+7+2+8+2+10) / 6 = 31 / 6 &asymp; <b>5.2 units</b>. <b>MAPE</b> = the average of the percentage column &asymp; <b>3.7%</b>, which is genuinely good for a consumer product. But look at the signed errors: 23 positive units over six months, and five of six months are under-forecasts. The <b>tracking signal</b> = 23 / 5.2 &asymp; <b>4.4</b>, past the usual alarm level. The forecast is accurate on average but biased low: demand is growing faster than the model believes, probably because a new retail chain started stocking the line in February. The fix is not a better formula but a better assumption: raise the baseline for the new distribution, then watch whether the bias disappears.</p>
+<p>This is the loop that makes demand planning a discipline: forecast, measure, explain the error, adjust, and write down why. Note also what the numbers could not tell you by themselves: MAPE said "fine" while bias said "systematically wrong". You need both.</p>
+
+<h2>One number: consensus and the link to S&amp;OP</h2>
+<p>Statistics give a baseline; people then argue, productively, about what to add. The demand review meeting is where sales, marketing, finance and supply chain turn the baseline plus overlays into one consensus forecast. Chapter 3 described what happens next: that consensus number feeds S&amp;OP, where supply checks whether it can be met and the business commits to a single plan. The demand planner's job in that meeting is to defend honesty: show the error history, separate the forecast from the target, and make every manual override visible so next month's review can judge it.</p>
+
+<h2>Sensing short-term demand</h2>
+<p>Long-range forecasts steer capacity; the next few weeks need faster signals. Demand sensing means reading very recent data (daily orders, point-of-sale, even weather) to adjust the short horizon: a heatwave pulls beverage demand forward, a viral post empties a warehouse bin in a day. Sensing does not replace the monthly cycle; it tunes the last few weeks of it, and it only helps if the supply chain can actually respond in time.</p>
+
+<h2>The bullwhip effect: why overreacting is expensive</h2>
+<p>Small wobbles in real demand become large wobbles upstream because each tier adds its own reaction: the retailer orders a little extra for safety, the distributor sees the bigger order and adds more, the factory sees a surge and builds a mountain. The cure is boring and effective: share real demand data with suppliers, smooth order patterns, keep promotions visible to everyone, and resist re-forecasting on one noisy week. Every amplification you remove is inventory you do not have to fund.</p>
+
+<h2>Common demand planning mistakes</h2>
+<ul>
+<li><b>Forecasting the target</b> instead of the honest expectation.</li>
+<li><b>Chasing noise</b>: changing the forecast every week because last week was unusual.</li>
+<li><b>No event calendar</b>: projecting last year's one-off tender into every future year.</li>
+<li><b>One error measure</b>: MAPE alone hides bias; bias alone hides the size of misses.</li>
+<li><b>Silent overrides</b>: adjusting numbers without recording who, what and why, so nothing can be learned.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/supply-chain-planning.html">Chapter 3: Supply chain planning</a>: how the consensus forecast becomes a plan through S&amp;OP, MPS and MRP.</li>
+<li><a href="/#/inventory">Inventory and Forecast Lab</a> on the main site: try moving average, forecast error and safety stock on your own numbers (needs JavaScript).</li>
+<li>Chapter 5 will cover supply chain operations: day-to-day execution, orders and performance measures. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://otexts.com/fpp3/" rel="noopener">Hyndman and Athanasopoulos, Forecasting: Principles and Practice (free online textbook, methods and error measures)</a></li>
+<li><a href="https://ocw.mit.edu/courses/15-762j-supply-chain-planning-spring-2011/" rel="noopener">MIT OpenCourseWare: Supply Chain Planning (free course materials including demand forecasting)</a></li>
+<li><a href="https://www.ascm.org/ascm-insights/scor-ds/" rel="noopener">ASCM: the SCOR model, where planning processes connect to source, make and deliver (overview)</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>

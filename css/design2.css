@@ -256,3 +256,4 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 .rtmap .cnode:hover .clbl{opacity:1}
 .rtmap .cnode.seltap .clbl{opacity:1}
 .rtmap.zoomed .clbl{opacity:.92;font-size:14px}
+[data-theme="dark"] .ecomap .ctmid{fill:#147D78}

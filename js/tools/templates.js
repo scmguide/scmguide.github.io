@@ -26,7 +26,7 @@ function diagram(onPick) {
   s.setAttribute('class', 'ecomap');
   [190, 130].forEach((r, i) => sv('circle', { cx, cy, r, fill: 'none', stroke: 'currentColor', 'stroke-opacity': i ? .12 : .2, 'stroke-dasharray': i ? '' : '5 6' }, s));
   const mid = sv('g', {}, s);
-  sv('circle', { cx, cy, r: 62, fill: '#12263A' }, mid);
+  sv('circle', { cx, cy, r: 62, fill: '#12263A', class: 'ctmid' }, mid);
   [['Your', -8], ['supply', 8], ['chain', 24]].forEach(([tx, dy]) => { const t = sv('text', { x: cx, y: cy + dy, 'text-anchor': 'middle', fill: '#fff', 'font-size': 15, 'font-weight': 600 }, mid); t.textContent = tx; });
   CATS.forEach((k, i) => {
     const a = -Math.PI / 2 + i * 2 * Math.PI / CATS.length, x = cx + 190 * Math.cos(a), y = cy + 190 * Math.sin(a);
