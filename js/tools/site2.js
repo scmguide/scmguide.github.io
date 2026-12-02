@@ -26,7 +26,7 @@ const KNOW = [
  ['Supply Chain Analytics', 'Using data to explain cost, service and inventory, and to decide.'],
  ['Sustainability', 'Emissions, packaging and responsible sourcing in supply chain decisions.']
 ];
-const LINKS = { 'Inventory Management': '#/inventory', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '#/freight', 'Supply Chain Fundamentals': '/guide/supply-chain-fundamentals.html', 'Warehouse Management': '#/topics', 'Demand Planning': '#/topics' };
+const LINKS = { 'Inventory Management': '#/inventory', 'Procurement Management': '#/compare', 'Forecasting': '#/inventory', 'Transportation Management': '#/truckload', 'Logistics Management': '#/freight', 'Supply Chain Fundamentals': '/guide/supply-chain-fundamentals.html', 'Supply Chain Strategy': '/guide/supply-chain-strategy.html', 'Warehouse Management': '#/topics', 'Demand Planning': '#/topics' };
 
 registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blurb: ['', ''], async render(root) {
   const w = el('div');
