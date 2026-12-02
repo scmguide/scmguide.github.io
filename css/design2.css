@@ -247,3 +247,12 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
  .sghead::after{display:none}
 }
 .scmini{pointer-events:none}
+
+/* route tool map: country name labels + From/To badges */
+.rtmapwrap{overflow-x:auto}
+.rtmap{min-width:720px}
+.rtmap .clbl{font-family:Inter,system-ui,sans-serif;font-size:23px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;opacity:0;pointer-events:none;text-anchor:middle}
+.rtmap .clbl.big{opacity:.92}
+.rtmap .cnode:hover .clbl{opacity:1}
+.rtmap .cnode.seltap .clbl{opacity:1}
+.rtmap.zoomed .clbl{opacity:.92;font-size:14px}

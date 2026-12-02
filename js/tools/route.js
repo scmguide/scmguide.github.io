@@ -33,14 +33,28 @@ registerTool({
     mkNum('kg', t('Cargo weight (kg)', 'পণ্যের ওজন (কেজি)')); mkNum('cbm', t('Cargo volume (CBM)', 'পণ্যের আয়তন (CBM)'));
     const dc = el('div'); dc.append(el('label', '', t('Show prices in', 'দাম দেখান'))); const cs = el('select'); Object.keys(FX.data.rates).sort().forEach(c => { const o = el('option', '', c); o.value = c; if (c === S.usd) o.selected = true; cs.append(o); }); cs.onchange = () => { S.usd = cs.value; save(); calc(); }; dc.append(cs); g.append(dc);
     wrap.append(g);
-    const mapBox = el('div', 'card'); mapBox.style.cssText = 'margin:12px 0;padding:8px'; wrap.append(mapBox);
-    const hint = el('div', 'm', t('Click the map: first click sets From, second sets To. Or use the lists.', 'ম্যাপে ক্লিক করুন: প্রথম ক্লিকে From, দ্বিতীয় ক্লিকে To। বা তালিকা ব্যবহার করুন।')); wrap.insertBefore(hint, mapBox);
+    const mapBox = el('div', 'card rtmapwrap'); mapBox.style.cssText = 'margin:12px 0;padding:8px'; wrap.append(mapBox);
+    const hint = el('div', 'm', t('Click the map: first click sets From, second sets To. Or use the lists. Hover or tap a country to see its name; large countries are named on the map.', 'ম্যাপে ক্লিক করুন: প্রথম ক্লিকে From, দ্বিতীয় ক্লিকে To। বা তালিকা ব্যবহার করুন। দেশের নাম দেখতে হোভার বা ট্যাপ করুন; বড় দেশগুলোর নাম ম্যাপেই আছে।')); wrap.insertBefore(hint, mapBox);
     let clickN = 0; const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 1800 800'); svg.style.cssText = 'width:100%;height:auto;display:block'; mapBox.append(svg);
-    const paths = {};
-    C.forEach(c => { const d = WORLD_P[c.id]; if (!d) return; const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('transform', 'translate(0,-50)'); p.style.cssText = 'fill:var(--line);stroke:var(--panel);stroke-width:.6;cursor:pointer'; const ti = document.createElementNS(NS, 'title'); ti.textContent = c.name; p.append(ti); p.onclick = () => { if (clickN++ % 2 === 0) { S.from = c.id; sf.value = c.id; } else { S.to = c.id; st.value = c.id; } save(); calc(); drawMap(); }; svg.append(p); paths[c.id] = p; });
+    const X = c => (c.lon + 180) * 5, Y = c => (90 - c.lat) * 5 - 50;
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 1800 800'); svg.setAttribute('class', 'rtmap'); svg.style.cssText = 'width:100%;height:auto;display:block'; mapBox.append(svg);
+    const paths = {}, nodes = {};
+    C.forEach(c => { const d = WORLD_P[c.id]; if (!d) return; const gn = document.createElementNS(NS, 'g'); gn.setAttribute('class', 'cnode'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('transform', 'translate(0,-50)'); p.style.cssText = 'fill:var(--line);stroke:var(--panel);stroke-width:.6;cursor:pointer'; const ti = document.createElementNS(NS, 'title'); ti.textContent = c.name; p.append(ti); p.onclick = () => { if (clickN++ % 2 === 0) { S.from = c.id; sf.value = c.id; } else { S.to = c.id; st.value = c.id; } Object.values(nodes).forEach(n => n.classList.remove('seltap')); gn.classList.add('seltap'); save(); calc(); drawMap(); };
+      const lb = document.createElementNS(NS, 'text'); lb.setAttribute('class', 'clbl'); lb.setAttribute('x', X(c)); lb.setAttribute('y', Y(c)); lb.textContent = c.name;
+      gn.append(p, lb); svg.append(gn); paths[c.id] = p; nodes[c.id] = gn; });
+    const CONT = { 'Asia': '#F3DFB9', 'Europe': '#CCE3D2', 'Africa': '#F2C9B4', 'North America': '#C9DCEC', 'South America': '#DAD4EC', 'Oceania': '#F2CDDA', 'Antarctica': '#E4E9EF', 'Seven seas (open ocean)': '#E4E9EF' };
     const line = document.createElementNS(NS, 'line'); line.style.cssText = 'stroke:var(--accent,#14b8a6);stroke-width:3;stroke-dasharray:8 6;pointer-events:none'; svg.append(line);
-    function drawMap() { Object.keys(paths).forEach(k => { paths[k].style.fill = k === S.from ? '#14b8a6' : k === S.to ? '#f59e0b' : 'var(--line)'; }); const a = BY[S.from], b = BY[S.to]; const X = c => (c.lon + 180) * 5, Y = c => (90 - c.lat) * 5 - 50; line.setAttribute('x1', X(a)); line.setAttribute('y1', Y(a)); line.setAttribute('x2', X(b)); line.setAttribute('y2', Y(b)); line.style.display = a === b ? 'none' : ''; }
+    const zbar = el('div'); zbar.style.cssText = 'display:flex;gap:8px;align-items:center;margin:0 0 6px';
+    const zout = el('span', 'm', ''); let zoom = 0; const ZW = [100, 150, 210];
+    const applyZoom = () => { svg.style.width = ZW[zoom] + '%'; svg.classList.toggle('zoomed', zoom > 0); zout.textContent = ZW[zoom] + '%'; };
+    const zb = (label, fn, aria) => { const bt = el('button', '', label); bt.type = 'button'; bt.setAttribute('aria-label', aria); bt.style.cssText = 'min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer'; bt.onclick = fn; zbar.append(bt); return bt; };
+    zb('-', () => { zoom = Math.max(0, zoom - 1); applyZoom(); }, t('Zoom out', 'জুম আউট')); zbar.append(zout);
+    zb('+', () => { zoom = Math.min(2, zoom + 1); applyZoom(); }, t('Zoom in - all country names show', 'জুম ইন - সব দেশের নাম দেখা যাবে'));
+    mapBox.append(zbar);
+    const mkBadge = fill => { const g = document.createElementNS(NS, 'g'); g.style.pointerEvents = 'none'; const r = document.createElementNS(NS, 'rect'); r.setAttribute('rx', 8); r.setAttribute('height', 36); r.style.fill = fill; const tx = document.createElementNS(NS, 'text'); tx.style.cssText = 'font:600 23px Inter,system-ui,sans-serif;fill:#fff'; tx.setAttribute('x', 12); tx.setAttribute('y', 25); g.append(r, tx); svg.append(g); return { g, r, tx }; };
+    const bF = mkBadge('#0f766e'), bT = mkBadge('#b45309');
+    const setBadge = (bd, label, c, dy) => { const txt = label + ': ' + c.name; bd.tx.textContent = txt; const w = txt.length * 12.5 + 24; bd.r.setAttribute('width', w); let x = X(c) - w / 2, y = Y(c) + dy; x = Math.max(4, Math.min(1800 - w - 4, x)); y = Math.max(4, Math.min(800 - 42, y)); bd.g.setAttribute('transform', 'translate(' + x + ',' + y + ')'); };
+    function drawMap() { Object.keys(paths).forEach(k => { paths[k].style.fill = k === S.from ? '#14b8a6' : k === S.to ? '#f59e0b' : (CONT[BY[k].cont] || '#E4E9EF'); }); const a = BY[S.from], b = BY[S.to]; line.setAttribute('x1', X(a)); line.setAttribute('y1', Y(a)); line.setAttribute('x2', X(b)); line.setAttribute('y2', Y(b)); line.style.display = a === b ? 'none' : ''; setBadge(bF, t('From', 'থেকে'), a, -54); setBadge(bT, t('To', 'গন্তব্য'), b, 18); }
     const out = el('div'); wrap.append(out);
     const adv = el('details', 'card'); adv.style.marginTop = '12px'; adv.append(el('summary', '', t('Rate assumptions (ours, editable)', 'রেটের ধারণা (আমাদের, সম্পাদনযোগ্য)')));
     const ag = el('div', 'frow c3'); ag.style.marginTop = '8px';
@@ -82,7 +96,8 @@ registerTool({
       const lk = el('div', 'm'); lk.append(document.createTextNode(t('Official lists: ', 'সরকারি তালিকা: '))); LINKS.forEach(x => { lk.append(link(x[0], x[1]), document.createTextNode('  ')); }); fc.append(lk); out.append(fc);
       const src = el('div', 'm', t('Country outlines and centre points: Natural Earth (public domain). Land borders are read from shared outline points, so a few river or small-state borders may be missing or extra. Disputed areas follow Natural Earth and imply no position by us.', 'দেশের রূপরেখা ও কেন্দ্রবিন্দু: Natural Earth (পাবলিক ডোমেইন)। স্থল সীমান্ত রূপরেখার সাধারণ বিন্দু থেকে নেওয়া, তাই কিছু নদী বা ছোট দেশের সীমান্ত বাদ বা বাড়তি থাকতে পারে। বিতর্কিত এলাকা Natural Earth অনুসরণ করে, আমাদের কোনো অবস্থান বোঝায় না।')); src.style.marginTop = '8px'; out.append(src);
     }
-    drawMap(); calc(); onLangChange(() => { calc(); }); root.append(wrap);
+    drawMap(); calc(); onLangChange(() => { calc(); drawMap(); }); root.append(wrap);
+    requestAnimationFrame(() => { C.forEach(c => { const p = paths[c.id]; if (!p) return; try { const bb = p.getBBox(); if (bb.width * bb.height >= 4200) nodes[c.id].querySelector('.clbl').classList.add('big'); } catch (e) {} }); });
   }
 });
 })();
