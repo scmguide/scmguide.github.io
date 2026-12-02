@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply chain planning: turning demand and capacity into one plan | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How companies turn a demand forecast into a concrete plan for buying, making and moving: the planning ladder, S&amp;OP, master scheduling and MRP, with a worked example. Chapter 3 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/supply-chain-planning.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Supply chain planning: turning demand and capacity into one plan"><meta property="og:description" content="How companies turn a demand forecast into a concrete plan for buying, making and moving: the planning ladder, S&amp;OP, master scheduling and MRP. Chapter 3 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/supply-chain-planning.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supply chain planning: turning demand and capacity into one plan">
+<meta name="twitter:description" content="How companies turn a demand forecast into a concrete plan for buying, making and moving: the planning ladder, S&amp;OP, master scheduling and MRP.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Supply chain planning: turning demand and capacity into one plan", "description": "How companies turn a demand forecast into a concrete plan for buying, making and moving: the planning ladder, S&OP, master scheduling and MRP.", "dateModified": "2026-12-02", "datePublished": "2026-12-02", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/supply-chain-planning.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Supply chain planning", "item": "https://scmguide.github.io/guide/supply-chain-planning.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Supply chain planning: turning demand and capacity into one plan</h1>
+<p class="meta">Chapter 3 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-02">2 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Supply chain planning is the monthly-to-daily work of turning a demand forecast into decisions: how much to make, what to buy, what to keep in stock, and how to move it, within the real limits of machines, people, suppliers and money. Good planning agrees one set of numbers across the whole business, so sales, production, procurement and finance are not each working from their own private forecast.</div>
+
+<h2>Why planning exists at all</h2>
+<p>Chapter 2 set the strategy. Planning is where strategy meets the calendar. Capacity cannot change overnight: a bottling line fills so many bottles per hour, a supplier needs eight weeks of lead time, a warehouse holds so many pallets. Demand, meanwhile, refuses to sit still. Planning is the discipline of seeing those two lines early enough to do something calm about the gap, instead of paying for panic freight and overtime later.</p>
+
+<h2>The planning ladder</h2>
+<p>Plans sit on top of each other, each level answering a different question with a different horizon:</p>
+<table>
+<tr><th>Level</th><th>Question it answers</th><th>Horizon</th><th>Decided by</th></tr>
+<tr><td><b>Strategic plan</b></td><td>Where should capacity be? (Chapter 2)</td><td>Years</td><td>Leadership, rarely</td></tr>
+<tr><td><b>S&amp;OP (sales and operations planning)</b></td><td>Do demand and supply roughly balance, product family by family?</td><td>3 to 18 months</td><td>Monthly cross-functional meeting</td></tr>
+<tr><td><b>Master production schedule (MPS)</b></td><td>Exactly which products do we make, how many, in which weeks?</td><td>Weeks to months</td><td>The master scheduler</td></tr>
+<tr><td><b>MRP (material requirements planning)</b></td><td>What materials and parts do we need, and when must orders go out?</td><td>Days to weeks</td><td>System calculation, planner reviews</td></tr>
+<tr><td><b>Execution</b></td><td>Today's work orders, picks, loads and shipments</td><td>Hours to days</td><td>Supervisors and planners</td></tr>
+</table>
+<p>Each level constrains the one below it. A common failure is skipping the middle: jumping from a yearly budget straight to daily firefighting, so nobody ever checks whether the middle months actually add up.</p>
+
+<h2>S&amp;OP: one number for the whole business</h2>
+<p>S&amp;OP is a monthly cycle, not a software package. In its usual form:</p>
+<ul>
+<li><b>Step 1, demand review:</b> sales and marketing produce their best unconstrained forecast: what customers would buy if supply were unlimited.</li>
+<li><b>Step 2, supply review:</b> operations checks whether plants, suppliers and logistics can meet it, and what the constraints cost to relax.</li>
+<li><b>Step 3, the reconciliation meeting:</b> the gaps go on one page. If demand exceeds capacity, the options are plain: build stock ahead, add shifts, subcontract, allocate scarce product to the most valuable customers, or trim the sales plan. The meeting picks one.</li>
+<li><b>Step 4, executive sign-off:</b> leadership approves one plan, in volume and in money, and everyone executes against it.</li>
+</ul>
+<p>The phrase you will hear is "one number": not because the forecast is right (it never is), but because the whole company plans against the same wrong number and can therefore see the error, measure it and correct together. Five private forecasts cannot be corrected; they can only collide.</p>
+
+<h2>From plan to parts: MPS and MRP</h2>
+<p>The master production schedule states which finished products are built in which weeks. MRP then explodes each product through its bill of materials: one bicycle needs two wheels, one frame, two brake pads, so 500 bicycles in week 12 need 1,000 wheels delivered by week 11 if wheels take a week to arrive. MRP is arithmetic, but it is only as good as its inputs: accurate bills of materials, honest lead times and clean stock records. "Our MRP doesn't work" almost always means "our data doesn't work".</p>
+
+<h2>The levers a planner actually pulls</h2>
+<ul>
+<li><b>Inventory:</b> build stock ahead of a known peak, or hold safety stock against an uncertain one. Costs cash and space.</li>
+<li><b>Capacity:</b> overtime, extra shifts, weekends, subcontracting. Costs margin, and workers tire.</li>
+<li><b>Lead time:</b> faster transport or a nearer supplier. Costs freight or unit price.</li>
+<li><b>Demand itself:</b> pricing, promotions and allocation shape what customers ask for. The honest last lever, and the one planners cannot pull alone.</li>
+</ul>
+<p>Every S&amp;OP decision is a choice among these four, priced out in advance rather than discovered in a crisis.</p>
+
+<h2>Time fences: where plans are allowed to change</h2>
+<p>Plans need protection from constant editing. Most companies mark time fences on the horizon: inside the near fence (say the next two weeks) the schedule is frozen except for emergencies, because changeovers and supplier orders are already committed. Beyond it, changes are welcome and cheap. Without fences, every urgent phone call re-plans the factory, and the cost of churn quietly exceeds the cost of the problems being fixed.</p>
+
+<h2>A worked example: planning juice for a festive peak</h2>
+<p>A drinks company sells mango juice, and every year demand triples for the month of a major festival, then falls back. The fruit harvest is fixed by season, the line fills 400,000 bottles a week, and chilled warehouse space is limited.</p>
+<ul>
+<li><b>January S&amp;OP:</b> the demand review forecasts 4.8 million festival-month bottles; normal capacity covers about 60%. The gap is real, known and ten weeks away.</li>
+<li><b>The options priced out:</b> build stock early (needs leased chilled space and ties up cash), add a weekend shift for eight weeks (overtime cost per bottle), subcontract to a co-packer (higher unit cost, quality audit needed), or cap promotions so demand matches supply (margin given up deliberately).</li>
+<li><b>The choice:</b> a mix. Stock build starts nine weeks out at a steady rate, one weekend shift covers the sharpest two weeks, and the promotion calendar is moved, not cancelled.</li>
+<li><b>MPS and MRP:</b> weekly bottle quantities go into the schedule; MRP pulls forward fruit concentrate, bottles, caps and cartons with their own lead times, so the label printer's three-week lead time is booked before the artwork panic, not during it.</li>
+<li><b>Execution:</b> during the festival month the plan is frozen inside the two-week fence. The team manages exceptions, not re-planning.</li>
+</ul>
+<p>Nothing here is exotic. The value came from seeing the gap in January instead of discovering it in the peak month, when the only remaining lever would have been air-freighting concentrate at a loss.</p>
+
+<h2>Common planning mistakes</h2>
+<ul>
+<li><b>Planning on the sales target</b> instead of the honest forecast: the factory builds to a wish, and inventory becomes the apology.</li>
+<li><b>Unconstrained plans</b>: a demand plan nobody checked against capacity is a letter to Santa.</li>
+<li><b>Dirty data</b>: wrong stock records and padded lead times make MRP output fiction.</li>
+<li><b>Daily re-planning</b>: changing the schedule faster than the chain can physically respond creates churn, not agility.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/supply-chain-strategy.html">Chapter 2: Supply chain strategy</a>: the trade-offs a plan must respect.</li>
+<li><a href="/#/inventory">Inventory and Forecast Lab</a> and <a href="/#/reorder">reorder point</a> on the main site: the stock side of the plan, from your own numbers (needs JavaScript).</li>
+<li>Chapter 4 will cover demand planning and forecasting in depth. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/15-762j-supply-chain-planning-spring-2011/" rel="noopener">MIT OpenCourseWare: Supply Chain Planning (free course materials)</a></li>
+<li><a href="https://www.ascm.org/ascm-insights/scor-ds/" rel="noopener">ASCM: the SCOR model, where "plan" is the first process (overview)</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
