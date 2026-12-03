@@ -45,7 +45,7 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   const sideL = el('aside', 'hside hl');
   sideL.append(sgroup(T('Costing and pricing', 'খরচ হিসাব ও মূল্য'), trows(['landed', 'route', 'fx', 'freight', 'modes', 'lccost', 'compare', 'rfqpo', 'demurrage', 'tripcost']), true));
   sideL.append(sgroup(T('Loading and transport', 'লোডিং ও পরিবহন'), trows(['cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'roadrules', 'visual'])));
-  sideL.append(sgroup(T('Planning and reference', 'পরিকল্পনা ও রেফারেন্স'), trows(['inventory', 'reorder', 'formulas', 'units', 'glossary'])));
+  sideL.append(sgroup(T('Planning and reference', 'পরিকল্পনা ও রেফারেন্স'), trows(['inventory', 'reorder', 'formulas', 'units', 'glossary', 'practice'])));
   const sideR = el('aside', 'hside hr');
   sideR.append(sgroup(T('Trade and customs', 'বাণিজ্য ও কাস্টমস'), trows(['hs', 'valuation', 'incoterms', 'checklist', 'cutoff'])));
   sideR.append(sgroup(T('Pages and learning', 'পেজ ও শেখা'),
@@ -101,7 +101,13 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   const cb = (h, items) => { const c = el('div'); c.append(el('h3', '', h)); items.forEach(([l, tx]) => c.append(A(l, '', tx))); return c; };
   g.append(c1, cb(T('Explore', 'দেখুন'), [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/alltools', T('Tools and calculators', 'টুল ও ক্যালকুলেটর')], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['#/country', 'Country Resources']]), cb(T('Learn', 'শিখুন'), [['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/glossary', T('Glossary', 'শব্দকোষ')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')]]), cb(T('About', 'সম্পর্কে'), [['#/about', T('About the creator', 'নির্মাতা সম্পর্কে')], ['#/legal', T('Terms, disclaimer, privacy', 'শর্ত, দাবিত্যাগ, গোপনীয়তা')]]));
   ft2.append(g, el('div', 'legal', T('Estimates for planning only, not legal, tax or customs advice. All rights reserved. No ads, no tracking cookies.', 'শুধু পরিকল্পনার অনুমান, আইনি, কর বা কাস্টমস পরামর্শ নয়। সর্বস্বত্ব সংরক্ষিত। বিজ্ঞাপন নেই, ট্র্যাকিং কুকি নেই।')));
-  const shell = el('div', 'homeshell'); shell.append(hero, sideL, sideR, pb); w.append(shell, m, ft2);
+  // practice lab: free ERP & TMS software to run live or download for learning
+  const pl = el('section', 'sec4');
+  pl.append(el('div', 'eyebrow', T('Practice software', 'প্র্যাকটিস সফটওয়্যার')), el('h2', '', T('Run a full ERP and a transport fleet', 'পুরো ERP ও ট্রান্সপোর্ট ফ্লিট চালান')), el('p', 'sub', T('Two complete business systems built for learning. Practise them live in your browser, or download a free offline copy. No sign-up.', 'শেখার জন্য তৈরি দুটি সম্পূর্ণ বিজনেস সিস্টেম। ব্রাউজারে লাইভ প্র্যাকটিস করুন বা ফ্রি অফলাইন কপি ডাউনলোড করুন। সাইন-আপ নেই।')));
+  const pc = el('div', 'cols2');
+  [['Ordinexa ERP', T('Group ERP for 4 companies across 5 product lines: finance, sales, purchasing, inventory, manufacturing, HR & payroll and consolidated group reports. Fictional sample data, clearly labelled.', '৫টি প্রোডাক্ট লাইনে ৪টি কোম্পানির গ্রুপ ERP: ফাইন্যান্স, বিক্রয়, ক্রয়, ইনভেন্টরি, উৎপাদন, HR ও পেরোল এবং সমন্বিত গ্রুপ রিপোর্ট। কাল্পনিক স্যাম্পল ডেটা, স্পষ্ট চিহ্নিত।')], ['Kargolane TMS', T('Transport management for a 1,000-vehicle fleet: orders, dispatch, live tracking map with an optional real GPS test vehicle (your phone), proof of delivery, costing and KPI reports.', '১,০০০ গাড়ির ফ্লিটের ট্রান্সপোর্ট ম্যানেজমেন্ট: অর্ডার, ডিসপ্যাচ, ঐচ্ছিক আসল GPS টেস্ট গাড়িসহ (আপনার ফোন) লাইভ ট্র্যাকিং ম্যাপ, ডেলিভারি প্রমাণ, খরচ ও KPI রিপোর্ট।')]].forEach(([n, d]) => { const c = el('div'); c.append(el('b', '', n), el('p', '', d)); const a = el('a', 'hbtn p', T('Open the practice lab', 'প্র্যাকটিস ল্যাব খুলুন')); a.href = '#/practice'; c.append(a); pc.append(c); });
+  pl.append(pc);
+  const shell = el('div', 'homeshell'); shell.append(hero, sideL, sideR, pb); w.append(shell, pl, m, ft2);
   root.append(w); } });
 
 registerTool({ id: 'knowledge', icon: 'book', title: ['SCM Knowledge', 'SCM জ্ঞান'], blurb: ['', ''], async render(root) {
@@ -119,7 +125,7 @@ registerTool({ id: 'trade', icon: 'globe', title: ['Global Trade', 'গ্লো
 registerTool({ id: 'alltools', icon: 'calculator', title: ['Tools & Calculators', 'টুল ও ক্যালকুলেটর'], blurb: ['', ''], async render(root) {
   const w = el('div'); const tfig = el('div','imgfig'); const tband = el('div','imgband'); tband.style.backgroundImage='url(img/lib/tools-banner.webp)'; tfig.append(tband); w.append(pghead(T('Tools and Calculators', 'টুল ও ক্যালকুলেটর'), T('Tools and Calculators', 'টুল ও ক্যালকুলেটর'), T('Every calculator on the site, grouped by the job it does. You enter the rates; the tool shows the formula.', 'সাইটের প্রতিটি ক্যালকুলেটর, কাজ অনুযায়ী সাজানো। হার আপনি দেন; টুল সূত্র দেখায়।'))); w.append(tfig);
   const b = el('div', 'pgbody');
-  [['Costs and routes', ['assistant', 'landed', 'route', 'fx', 'freight', 'modes', 'lccost', 'compare', 'rfqpo', 'demurrage', 'tripcost']], ['Loading and transport', ['cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'roadrules', 'visual']], ['Trade and customs', ['hs', 'valuation', 'incoterms', 'checklist', 'cutoff']], ['Planning and reference', ['inventory', 'reorder', 'formulas', 'units', 'glossary']]].forEach(([g, ids]) => { const s = el('section', 'sec4'); s.append(el('h2', '', g)); const c = el('div', 'cols2'); const a = el('div'), bb = el('div'); ids.map(getTool).filter(Boolean).forEach((x, i) => (i % 2 ? bb : a).append(row('#/' + x.id, t(x.title[0], x.title[1]), t(x.blurb[0], x.blurb[1])))); c.append(a, bb); s.append(c); b.append(s); });
+  [['Costs and routes', ['assistant', 'landed', 'route', 'fx', 'freight', 'modes', 'lccost', 'compare', 'rfqpo', 'demurrage', 'tripcost']], ['Loading and transport', ['cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'roadrules', 'visual']], ['Trade and customs', ['hs', 'valuation', 'incoterms', 'checklist', 'cutoff']], ['Planning and reference', ['inventory', 'reorder', 'formulas', 'units', 'glossary', 'practice']]].forEach(([g, ids]) => { const s = el('section', 'sec4'); s.append(el('h2', '', g)); const c = el('div', 'cols2'); const a = el('div'), bb = el('div'); ids.map(getTool).filter(Boolean).forEach((x, i) => (i % 2 ? bb : a).append(row('#/' + x.id, t(x.title[0], x.title[1]), t(x.blurb[0], x.blurb[1])))); c.append(a, bb); s.append(c); b.append(s); });
   w.append(b); root.append(w); } });
 
 
