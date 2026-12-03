@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production planning: scheduling materials, capacity and labour | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How production planning turns the demand plan into an executable schedule: the planning hierarchy, the master production schedule, level vs chase strategies, and a worked rough-cut capacity check. Chapter 13 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/production-planning.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Production planning: scheduling materials, capacity and labour"><meta property="og:description" content="How production planning turns the demand plan into an executable schedule: the planning hierarchy, the master production schedule, level vs chase strategies, and a worked rough-cut capacity check. Chapter 13 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/production-planning.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Production planning: scheduling materials, capacity and labour">
+<meta name="twitter:description" content="The planning hierarchy, master production scheduling, level vs chase, and a worked rough-cut capacity check.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Production planning: scheduling materials, capacity and labour", "description": "How production planning turns the demand plan into an executable schedule: the planning hierarchy, the master production schedule, level vs chase strategies, and a worked rough-cut capacity check.", "dateModified": "2026-12-03", "datePublished": "2026-12-03", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/production-planning.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Production planning", "item": "https://scmguide.github.io/guide/production-planning.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Production planning: scheduling materials, capacity and labour</h1>
+<p class="meta">Chapter 13 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-03">3 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> Production planning turns the demand plan (chapter 4) into something the factory can actually execute: what to make, when, in what quantity, with which materials, machines and people. It works in layers, from a medium-term aggregate plan down to a master production schedule stated in real end items, then down to materials and daily sequences. A plan nobody has the capacity to run is a wish, so every layer gets checked against real hours of machines and labour before anyone commits to it.</div>
+
+<h2>Where production planning sits</h2>
+<p>Planning runs in a hierarchy, and each layer answers a coarser or finer question. The <b>aggregate plan</b> (usually through S&amp;OP, monthly, families of products) balances expected demand against overall capacity and inventory. The <b>master production schedule (MPS)</b> (weekly, named end items) says exactly which products get built in which weeks. <b>Material requirements planning (MRP)</b> explodes the MPS through the bill of materials to say what components and raw materials are needed, and when. Finally, <b>shop-floor scheduling</b> sequences the actual orders on the actual machines. Skipping a layer does not save time; it hides the conflict until it is expensive.</p>
+
+<h2>Planning horizons</h2>
+<p>Long-range decisions (years) are about capacity itself: plants, lines, major equipment. Medium-range (months) is the aggregate plan: workforce levels, inventory targets, subcontracting. Short-range (weeks and days) is the MPS and the shop schedule, where the plan meets real orders and real machines. The further out, the more you plan in rough families and averages; the closer in, the more specific and the harder to change. Good planning respects that: it keeps long commitments coarse and near-term commitments precise.</p>
+
+<h2>The master production schedule</h2>
+<p>The MPS is the contract between planning and the factory: a week-by-week list of end items and quantities the plant commits to build. It is not the forecast; it is a decision that weighs the forecast, firm orders, current inventory and available capacity. Most plants divide it into zones: a frozen near term (changes cause chaos and scrap), a slushy middle (changes allowed with cost), and an open far term (free to plan). Time fences mark those zones, and breaking the frozen zone needs a manager's signature, not a planner's edit.</p>
+
+<h2>Level vs chase</h2>
+<table>
+<tr><th>Strategy</th><th>What it does</th><th>What it costs</th></tr>
+<tr><td><b>Level</b></td><td>Build at a steady rate; inventory absorbs demand swings</td><td>Inventory carrying cost, and stale stock if the forecast misses</td></tr>
+<tr><td><b>Chase</b></td><td>Match output to demand each period; hire, fire, overtime, subcontract</td><td>Hiring and layoff churn, overtime premiums, quality wobble</td></tr>
+<tr><td><b>Hybrid</b></td><td>Level the base, flex the peaks with overtime or temporary capacity</td><td>More planning effort; needs honest capacity data to work</td></tr>
+</table>
+<p>Perishable or high-margin goods lean chase; steady commodities with expensive changeovers lean level. Most real plants run a hybrid, whether or not they call it that.</p>
+
+<h2>Aligning materials and people</h2>
+<p>A schedule only runs if the inputs arrive. MRP takes the MPS, multiplies it through the bill of materials, and nets it against stock and open orders to produce purchase and work orders with dates. Labour gets the same treatment: the schedule's hours are compared against shifts, skills and holidays. The two classic failure modes are a perfect schedule with no materials, and full materials with no trained operator. Both are planning failures, not execution failures.</p>
+
+<h2>A worked example: rough-cut capacity check</h2>
+<p>A plant's aggregate plan calls for <b>5,000 units next month</b>. Each unit needs <b>0.5 machine-hours</b> and <b>0.25 labour-hours</b>. Next month the plant has <b>2,400 machine-hours</b> and <b>1,200 labour-hours</b> available (shifts minus planned maintenance and holidays).</p>
+<ul>
+<li><b>Machine load:</b> 5,000 x 0.5 = 2,500 hours required vs 2,400 available. Shortfall: <b>100 machine-hours</b>, about 200 units' worth.</li>
+<li><b>Labour load:</b> 5,000 x 0.25 = 1,250 hours required vs 1,200 available. Shortfall: <b>50 labour-hours</b>, also about 200 units' worth.</li>
+<li><b>Feasible maximum:</b> machines cap at 2,400 / 0.5 = 4,800 units; labour caps at 1,200 / 0.25 = 4,800 units. So <b>4,800 units</b> is the honest ceiling, and even that leaves zero slack for breakdowns or absenteeism.</li>
+<li><b>Options, in the order a planner would try them:</b> add overtime or a partial shift (fixes hours, costs a premium); pull 200 units forward into this month if there is spare capacity now (builds inventory); subcontract the overflow (protects the date, raises unit cost); or formally revise the plan to 4,800 and tell sales now, not in week four.</li>
+</ul>
+<p>Five minutes of arithmetic beats a month of missed deliveries. This check belongs before the plan is agreed, not after it fails.</p>
+
+<h2>Common production planning mistakes</h2>
+<ul>
+<li><b>Scheduling to the forecast, ignoring firm orders</b>: the MPS serves real customers first.</li>
+<li><b>Assuming 100% availability</b>: machines break and people get sick; planning at full theoretical capacity is planning to be late.</li>
+<li><b>Changing the frozen zone casually</b>: every last-minute swap costs setup time, scrap and trust in the schedule.</li>
+<li><b>Planning materials after the schedule</b>: a line stoppage over a 2-dollar component idles the same machines as a missing engine.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/sourcing-and-supplier-management.html">Chapter 12: Sourcing and supplier management</a>: where the materials in your plan actually come from.</li>
+<li><a href="/guide/demand-planning.html">Chapter 4: Demand planning</a>: the forecast the MPS is built to serve.</li>
+<li>Chapter 14 will cover forecasting methods: how the demand numbers themselves are produced and judged. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/15-762j-supply-chain-planning-spring-2011/" rel="noopener">MIT OpenCourseWare: Supply Chain Planning (free course materials, incl. master planning)</a></li>
+<li><a href="https://openstax.org/books/introduction-business/pages/10-introduction" rel="noopener">OpenStax: Introduction to Business, ch. 10 (production and operations management)</a></li>
+<li><a href="https://www.cips.org/intelligence-hub/operations-management" rel="noopener">CIPS: operations management (professional body guidance)</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
