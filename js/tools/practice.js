@@ -4,7 +4,7 @@
 const P = [
  {
   id:'erp', name:'Ordinexa ERP', tag:['Group business suite for multiple companies','একাধিক কোম্পানির গ্রুপ বিজনেস স্যুট'],
-  live:'https://ordinexa.github.io/', zip:'/downloads/ordinexa-erp.zip', size:'57 KB', repo:'https://github.com/ordinexa/ordinexa.github.io',
+  live:'https://ordinexa.github.io/', zip:'/downloads/ordinexa-erp.zip', size:'57 KB',
   feats:[
    ['Group ERP: 4 companies (EUR, MYR, BDT, USD) across 5 product lines','গ্রুপ ERP: ৫টি প্রোডাক্ট লাইনে ৪টি কোম্পানি (EUR, MYR, BDT, USD)'],
    ['Finance (double-entry), sales, purchasing, inventory, manufacturing, HR & payroll','ফাইন্যান্স (ডাবল-এন্ট্রি), বিক্রয়, ক্রয়, ইনভেন্টরি, উৎপাদন, HR ও পেরোল'],
@@ -14,7 +14,7 @@ const P = [
  },
  {
   id:'tms', name:'Kargolane TMS', tag:['Transport management for a 1,000-vehicle fleet','১,০০০ গাড়ির ফ্লিটের ট্রান্সপোর্ট ম্যানেজমেন্ট'],
-  live:'https://kargolane.github.io/', zip:'/downloads/kargolane-tms.zip', size:'105 KB', repo:'https://github.com/kargolane/kargolane.github.io',
+  live:'https://kargolane.github.io/', zip:'/downloads/kargolane-tms.zip', size:'105 KB',
   feats:[
    ['1,000 vehicles, 940 drivers, 8 depots: orders, dispatch, trips','১,০০০ গাড়ি, ৯৪০ ড্রাইভার, ৮ ডিপো: অর্ডার, ডিসপ্যাচ, ট্রিপ'],
    ['Live tracking map: simulated fleet + optional real GPS test vehicle (your phone)','লাইভ ট্র্যাকিং ম্যাপ: সিমুলেটেড ফ্লিট + ঐচ্ছিক আসল GPS টেস্ট গাড়ি (আপনার ফোন)'],
@@ -40,8 +40,7 @@ registerTool({
       const row=el('div'); row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px';
       const open=el('a','hbtn p',t('Open live app','লাইভ অ্যাপ খুলুন')); open.href=p.live; open.target='_blank'; open.rel='noopener noreferrer'; open.style.textDecoration='none';
       const dl=el('a','hbtn p',t('Download ZIP','ZIP ডাউনলোড')+' ('+p.size+')'); dl.href=p.zip; dl.setAttribute('download',''); dl.style.cssText='background:#12263a;border-color:#12263a;color:#fff;text-decoration:none';
-      const src=el('a','hbtn p',t('View source','সোর্স দেখুন')); src.href=p.repo; src.target='_blank'; src.rel='noopener noreferrer'; src.style.cssText='background:#fff;border:1.5px solid #12263a;color:#12263a;text-decoration:none';
-      row.append(open,dl,src); card.append(row);
+      row.append(open,dl); card.append(row);
       grid.append(card);
     });
     wrap.append(grid);
@@ -50,7 +49,7 @@ registerTool({
     lic.append(el('h3','',t('Download terms (summary)','ডাউনলোডের শর্ত (সারসংক্ষেপ)')));
     const lul=el('ul'); lul.style.margin='8px 0 0 18px';
     [['Free for personal learning, practice and evaluation on your own devices.','নিজের ডিভাইসে ব্যক্তিগত শেখা, প্র্যাকটিস ও মূল্যায়নের জন্য ফ্রি।'],
-     ['No resale, no republication, no commercial redistribution. Source code: All Rights Reserved (viewable on GitHub).','পুনবিক্রয়, পুনঃপ্রকাশ বা বাণিজ্যিক বিতরণ নেই। সোর্স কোড: All Rights Reserved (GitHub-এ দেখা যায়)।'],
+     ['No resale, no republication, no commercial redistribution. Source code: All Rights Reserved.','পুনবিক্রয়, পুনঃপ্রকাশ বা বাণিজ্যিক বিতরণ নেই। সোর্স কোড: All Rights Reserved।'],
      ['Independent products - not affiliated with SAP or any other software vendor.','স্বাধীন প্রোডাক্ট - SAP বা অন্য কোনো সফটওয়্যার কোম্পানির সঙ্গে সম্পর্কিত নয়।'],
      ['The full notice (LICENSE-USE.txt) is inside every ZIP file.','পুরো নোটিস (LICENSE-USE.txt) প্রতিটি ZIP ফাইলের ভেতরে আছে।']
     ].forEach(x=>lul.append(el('li','',t(x[0],x[1]))));
