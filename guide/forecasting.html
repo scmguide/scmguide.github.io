@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecasting: moving average, smoothing and measuring accuracy | Global Supply Chain Management Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How demand forecasting works: naive methods, moving averages, exponential smoothing, and how to measure forecast accuracy with MAE and MAPE, with a worked example. Chapter 14 of the free SCM Knowledge series.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/guide/forecasting.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Forecasting: moving average, smoothing and measuring accuracy"><meta property="og:description" content="How demand forecasting works: naive methods, moving averages, exponential smoothing, and how to measure forecast accuracy with MAE and MAPE, with a worked example. Chapter 14 of the free SCM Knowledge series."><meta property="og:url" content="https://scmguide.github.io/guide/forecasting.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Supply Chain Management Guide: free toolkit and guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forecasting: moving average, smoothing and measuring accuracy">
+<meta name="twitter:description" content="Naive methods, moving averages, exponential smoothing, and measuring accuracy with MAE and MAPE, with a worked example.">
+<meta name="twitter:image" content="https://scmguide.github.io/img/og-cover.jpg"><meta property="og:site_name" content="Global Supply Chain Management Guide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Forecasting: moving average, smoothing and measuring accuracy", "description": "How demand forecasting works: naive methods, moving averages, exponential smoothing, and how to measure forecast accuracy with MAE and MAPE, with a worked example.", "dateModified": "2026-12-03", "datePublished": "2026-12-03", "inLanguage": "en", "mainEntityOfPage": "https://scmguide.github.io/guide/forecasting.html", "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://scmguide.github.io/guide/"}, {"@type": "ListItem", "position": 3, "name": "Forecasting", "item": "https://scmguide.github.io/guide/forecasting.html"}]}]}</script>
+<style>:root{--bg:#fff;--fg:#14202b;--mut:#51606e;--card:#f1f6fa;--ac:#0b5cab;--bd:#d5dfe8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--mut:#9fb0bf;--card:#16222e;--ac:#6cb6ff;--bd:#2a3a4a}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 18px}header{padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+a{color:var(--ac)}h1{font-size:30px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:30px 0 6px}
+.short{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);padding:12px 16px;border-radius:8px;margin:14px 0}
+.meta{color:var(--mut);font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}
+.note{color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:34px;padding-top:12px}footer{padding-bottom:40px}code{background:var(--card);padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<header><a href="/">Global Supply Chain Management Guide</a><a href="/guide/">Guides</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<main>
+<h1>Forecasting: moving average, smoothing and measuring accuracy</h1>
+<p class="meta">Chapter 14 of the SCM Knowledge series &middot; Last updated: <time datetime="2026-12-03">3 December 2026</time> &middot; Published by Global Supply Chain Management Guide</p>
+<div class="short"><b>Short answer.</b> A forecast is an estimate of future demand built from history plus judgment. Every forecast is wrong by some amount; the professional habit is to know by how much, because the error size drives safety stock, capacity buffers and how much trust a plan deserves. Simple methods (moving average, exponential smoothing) beat complicated ones surprisingly often, and any method is only as good as the error tracking behind it.</div>
+
+<h2>What a usable forecast needs</h2>
+<p>A number on its own is not a forecast anyone can plan with. A usable one states four things: the <b>item and level</b> (a SKU, a family, the whole business; errors shrink as you aggregate), the <b>horizon</b> (next week is far easier than next year), the <b>interval or confidence</b> around the number, and the <b>measured error</b> of the method that produced it. Chapter 4 covered how the business agrees one demand number; this chapter is about how the number itself gets made and judged.</p>
+
+<h2>The basic methods</h2>
+<table>
+<tr><th>Method</th><th>The idea</th><th>When it works</th></tr>
+<tr><td><b>Naive</b></td><td>Next period equals this period</td><td>The free benchmark every smarter method must beat</td></tr>
+<tr><td><b>Moving average</b></td><td>Average of the last N periods</td><td>Stable demand with noise; slow to see real change</td></tr>
+<tr><td><b>Exponential smoothing</b></td><td>Weighted average; recent periods count more</td><td>Stable or gently drifting demand; one parameter to tune</td></tr>
+<tr><td><b>Judgment</b></td><td>People adjust for events data has never seen</td><td>Promotions, launches, disruptions; adds bias if untracked</td></tr>
+</table>
+<p>Seasonality and trends have their own methods (seasonal indices, trend-adjusted smoothing), but the three statistical basics above carry most of the load in most businesses, and they teach the core discipline: fit the method to the pattern, then measure honestly.</p>
+
+<h2>Exponential smoothing in one line</h2>
+<p>Each new forecast is the old forecast plus a fraction of its latest error: <code>new = old + alpha x (actual - old)</code>, with alpha between 0 and 1. A low alpha (say 0.1) is calm and slow; a high alpha (0.4+) chases every wiggle. Example: last forecast 100, actual 110, alpha 0.3. New forecast = 100 + 0.3 x (110 - 100) = <b>103</b>. The method nudges toward reality without ever fully believing one period.</p>
+
+<h2>Measuring accuracy</h2>
+<p>Two measures cover most needs. <b>MAE</b> (mean absolute error, also called MAD) is the average size of the miss in units: easy to explain, directly usable for safety stock. <b>MAPE</b> (mean absolute percentage error) is the average miss as a percentage of actuals: comparable across products, but it distorts when actuals are small and hides nothing when they are zero. Track <b>bias</b> alongside both: a forecast that over-predicts every month has the same MAE as one that misses both ways, but it quietly builds inventory. Measure error per item and horizon, review it on a schedule, and change methods when the numbers say so, not when someone gets frustrated.</p>
+
+<h2>A worked example: moving average and MAPE</h2>
+<p>Actual weekly demand for one SKU over six weeks: <b>100, 110, 120, 130, 120, 140</b>. The planner uses a 3-week moving average, so forecasts exist from week 4 onward.</p>
+<ul>
+<li><b>Week 4 forecast:</b> (100 + 110 + 120) / 3 = <b>110</b>. Actual was 130, so error = 20, which is 20 / 130 = 15.4%.</li>
+<li><b>Week 5 forecast:</b> (110 + 120 + 130) / 3 = <b>120</b>. Actual was 120, so error = 0, which is 0%.</li>
+<li><b>Week 6 forecast:</b> (120 + 130 + 120) / 3 = <b>123.3</b>. Actual was 140, so error = 16.7, which is 16.7 / 140 = 11.9%.</li>
+<li><b>MAPE</b> = (15.4 + 0 + 11.9) / 3 = <b>9.1%</b>. <b>MAE</b> = (20 + 0 + 16.7) / 3 = <b>12.2 units</b>.</li>
+<li><b>Bias check:</b> both non-zero misses were under-forecasts (demand is trending up and a lagging average trails a trend). That pattern, not the 9.1% itself, is the actionable finding: this series wants a trend-aware method or a shorter average.</li>
+</ul>
+
+<h2>Common forecasting mistakes</h2>
+<ul>
+<li><b>Judging the forecast, not the method</b>: one bad month proves nothing; a tracked error history proves plenty.</li>
+<li><b>Chasing noise</b>: refitting the model after every surprise teaches it to predict last week's weather.</li>
+<li><b>Untracked overrides</b>: judgment adjustments that nobody measures quietly become the forecast, with none of the accountability.</li>
+<li><b>One number, no range</b>: a point forecast without an error estimate invites the plan to trust it exactly as much as it should not.</li>
+</ul>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="/guide/demand-planning.html">Chapter 4: Demand planning</a>: how the agreed number gets used across the business.</li>
+<li><a href="/guide/production-planning.html">Chapter 13: Production planning</a>: where the forecast becomes a schedule.</li>
+<li>Chapter 15 will cover risk management: spotting disruptions in supply, transport and trade, and planning responses. It is being written and will be linked here when it has real detail.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://otexts.com/fpp3/" rel="noopener">Hyndman &amp; Athanasopoulos: Forecasting: Principles and Practice (free online textbook)</a></li>
+<li><a href="https://ocw.mit.edu/courses/15-762j-supply-chain-planning-spring-2011/" rel="noopener">MIT OpenCourseWare: Supply Chain Planning (free course materials, incl. forecasting)</a></li>
+</ul>
+<p class="meta">This chapter is written in our own words for learning. It teaches concepts, not any credential or certification.</p>
+</main>
+<footer><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
