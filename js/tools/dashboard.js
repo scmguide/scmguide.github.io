@@ -67,7 +67,7 @@ registerTool({
     /* hero */
     const hero=el('section','hero2'); const LK=(new URLSearchParams(location.search).get('look')||'b').toLowerCase(); if(LK==='a'||LK==='b'){ hero.classList.add('look-'+LK); wrap.classList.add('look-'+LK); }
     const txt=el('div','h2txt');
-    txt.append(el('div','eyebrow',t('Free · No ads · No personal data collected','ফ্রি · বিজ্ঞাপন নেই · ব্যক্তিগত তথ্য সংগ্রহ নেই')));
+    txt.append(el('div','eyebrow',t('Free · No ads · No tracking','ফ্রি · বিজ্ঞাপন নেই · ট্র্যাকিং নেই')));
     txt.append(el('h2','',t('Supply chain tools and lessons for anyone, anywhere','যে কেউ, যেকোনো জায়গা থেকে: সাপ্লাই চেইনের টুল ও পাঠ')));
     txt.append(el('p','',t('Work out the full cost to your door, plan loads for containers, pallets and trucks, check road rules and learn the basics step by step. Estimates for planning, not quotes.','দরজা পর্যন্ত পুরো খরচ হিসাব করুন, কন্টেইনার, প্যালেট ও ট্রাকের লোড সাজান, সড়কের নিয়ম দেখুন এবং ধাপে ধাপে মূল বিষয় শিখুন। পরিকল্পনার অনুমান, কোটেশন নয়।')));
     const cta=el('div','ctas');

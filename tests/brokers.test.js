@@ -11,7 +11,7 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
   ok('page title', /Find a customs clearance agent/.test(s));
   ok('terminology note', /customs agent \(United Kingdom, Malaysia\)/.test(s) && /C&F agent \(Bangladesh\)/.test(s));
   ok('not-vetted wording', /not vetted by us, not recommended or endorsed/.test(s));
-  ok('no inquiry/commission wording', /We do not take inquiries, payments or commission/.test(s));
+  ok('no payments/commission wording', /We take no payments and no commission/.test(s));
   ok('Canada source + read date', /read 2026-12-04/.test(s) && /Canada Border Services Agency/.test(s));
   const data = await p.evaluate(() => window.BROKERS.CA.list);
   ok('Canada list has 400+ entries', data.length >= 400, data.length);
@@ -25,6 +25,24 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
   ok('search no results = 0 shown', /0 shown/.test(s));
   await p.fill('#brkQ', ''); await p.waitForTimeout(300);
   ok('show more works', await p.evaluate(() => { const n = document.querySelectorAll('#content li').length; return n >= 60; }));
+  // inquiry form (network intercepted: no real submission in tests)
+  const posts = []; await p.route('https://docs.google.com/forms/**', r => { posts.push({ url: r.request().url(), body: r.request().postData() }); r.fulfill({ status: 200, body: 'ok' }); });
+  ok('inquiry form present', await p.locator('#inqSend').count() === 1);
+  ok('form says not a broker, no promise', /not a customs broker and we promise no price/.test(await t()));
+  await p.click('#inqSend'); await p.waitForTimeout(200); ok('empty form blocked', /fill your name and message/.test(await t()) && posts.length === 0);
+  await p.fill('#inqName', 'Test Person'); await p.fill('#inqEmail', 'bad'); await p.fill('#inqMsg', 'hello'); await p.click('#inqSend'); await p.waitForTimeout(200); ok('bad email blocked', /valid email/.test(await t()) && posts.length === 0);
+  await p.fill('#inqEmail', 'test@example.com'); await p.click('#inqSend'); await p.waitForTimeout(200); ok('missing consent blocked', /tick the consent box/.test(await t()) && posts.length === 0);
+  await p.fill('#inqWeb', 'spam'); await p.check('#inqConsent'); await p.click('#inqSend'); await p.waitForTimeout(200); ok('honeypot blocks silently', posts.length === 0);
+  await p.fill('#inqWeb', ''); await p.fill('#inqPhone', '+1 555 0100'); await p.click('#inqSend'); await p.waitForTimeout(600);
+  ok('valid form posts once to the Google Form', posts.length === 1 && /formResponse$/.test(posts[0].url), JSON.stringify(posts.map(x => x.url)));
+  const pb = new URLSearchParams(posts[0] ? posts[0].body : '');
+  ok('payload fields correct', pb.get('entry.1414790968') === 'Test Person' && pb.get('entry.614926794') === 'test@example.com' && pb.get('entry.1697598529') === 'hello' && pb.get('entry.2033844298') === '+1 555 0100' && pb.get('entry.1893164230') === 'Canada' && /^Yes, consent ticked/.test(pb.get('entry.1554030979')), pb.toString());
+  ok('sent message shown', /Sent\. The site owner will read it/.test(await t()));
+  await p.fill('#inqName', 'Again'); await p.fill('#inqEmail', 'a@b.co'); await p.fill('#inqMsg', 'x'); await p.check('#inqConsent'); await p.click('#inqSend'); await p.waitForTimeout(300);
+  ok('rate limit: second send within a minute blocked', /wait a minute/.test(await t()) && posts.length === 1);
+  await p.goto(BASE + '#/privacy'); await p.waitForTimeout(800); const pv = await t();
+  ok('privacy notice covers retention, Google, no promises', /12 months/.test(pv) && /Google Form/.test(pv) && /not a customs broker/.test(pv) && /We do not promise a price/.test(pv));
+  await p.goto(BASE + '#/brokers'); await p.waitForTimeout(800);
   await p.screenshot({ path: '/downloads/brokers-390.png' });
   await p.addScriptTag({ path: '/tmp/pwtest/node_modules/axe-core/axe.min.js' });
   const v = await p.evaluate(async () => (await axe.run('#content')).violations.map(x => x.id));
