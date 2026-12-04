@@ -237,5 +237,183 @@ window.COUNTRYTAX={
    "rate": 7,
    "src": "https://www.rd.go.th/english/6043.html"
   }
+ },
+ "DE": {
+  "name": "Germany",
+  "vatLabel": "VAT (USt)",
+  "read": "2026-12-02",
+  "facts": [],
+  "vat": {
+   "rate": 19,
+   "src": "https://www.gesetze-im-internet.de/ustg_1980/__12.html"
+  }
+ },
+ "FR": {
+  "name": "France",
+  "vatLabel": "VAT (TVA)",
+  "read": "2026-12-02",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Two reduced VAT rates exist (10% and 5.5%) for specific goods and services",
+    "src": "https://www.impots.gouv.fr/international-professionnel/questions/quels-sont-les-principaux-impots-existant-en-france"
+   }
+  ],
+  "vat": {
+   "rate": 20,
+   "src": "https://www.impots.gouv.fr/international-professionnel/questions/quels-sont-les-principaux-impots-existant-en-france"
+  }
+ },
+ "ES": {
+  "name": "Spain",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-02",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced VAT rates of 10% and 4% apply to certain goods; some operations are at 0%",
+    "src": "https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html"
+  }
+ },
+ "NL": {
+  "name": "Netherlands",
+  "vatLabel": "VAT (BTW)",
+  "read": "2026-12-02",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A low tariff of 9% applies to many common products such as food, medicines and books; a 0% tariff exists for specific cases",
+    "src": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/vat/vat_in_the_netherlands/calculating_vat/vat_tariffs"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/vat/vat_in_the_netherlands/calculating_vat/vat_tariffs"
+  }
+ },
+ "IT": {
+  "name": "Italy",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-02",
+  "facts": [],
+  "vat": {
+   "rate": 22,
+   "src": "https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
+  }
+ },
+ "IE": {
+  "name": "Ireland",
+  "vatLabel": "VAT",
+  "read": "2026-12-03",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 13.5% and 9% apply to certain goods and services",
+    "src": "https://www.revenue.ie/en/vat/vat-rates/historical-vat-rates/index.aspx"
+   }
+  ],
+  "vat": {
+   "rate": 23,
+   "src": "https://www.revenue.ie/en/vat/vat-rates/historical-vat-rates/index.aspx"
+  }
+ },
+ "FI": {
+  "name": "Finland",
+  "vatLabel": "VAT (ALV)",
+  "read": "2026-12-03",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The general rate rose from 24% to 25.5% in September 2024; reduced rates of 14% and 10% exist",
+    "src": "https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/"
+   }
+  ],
+  "vat": {
+   "rate": 25.5,
+   "src": "https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/"
+  }
+ },
+ "CN": {
+  "name": "China",
+  "vatLabel": "VAT",
+  "read": "2026-12-03",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A 9% rate applies to specified categories (reduced from 10% by the same 2019 announcement); a 6% rate also exists",
+    "src": "https://www.chinatax.gov.cn/n810219/n810744/n4016641/n4016661/c4162236/content.html"
+   }
+  ],
+  "vat": {
+   "rate": 13,
+   "src": "https://www.chinatax.gov.cn/n810219/n810744/n4016641/n4016661/c4162236/content.html"
+  }
+ },
+ "KR": {
+  "name": "South Korea",
+  "vatLabel": "VAT",
+  "read": "2026-12-03",
+  "facts": [],
+  "vat": {
+   "rate": 10,
+   "src": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696"
+  }
+ },
+ "BE": {
+  "name": "Belgium",
+  "vatLabel": "VAT (BTW/TVA)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Intermediate rate 12% and reduced rate 6% apply to certain goods and services",
+    "src": "https://finance.belgium.be/en/enterprises/vat/vat-obligation/rates-and-calculation/vat-rates"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://finance.belgium.be/en/enterprises/vat/vat-obligation/rates-and-calculation/vat-rates"
+  }
+ },
+ "SE": {
+  "name": "Sweden",
+  "vatLabel": "VAT (moms)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 12% and 6% apply to certain goods and services",
+    "src": "https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatserochundantagfranmoms.4.58d555751259e4d66168000409.html"
+   }
+  ],
+  "vat": {
+   "rate": 25,
+   "src": "https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatserochundantagfranmoms.4.58d555751259e4d66168000409.html"
+  }
+ },
+ "DK": {
+  "name": "Denmark",
+  "vatLabel": "VAT (moms)",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 25,
+   "src": "https://info.skat.dk/data.aspx?oid=1921136"
+  }
+ },
+ "PL": {
+  "name": "Poland",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 23,
+   "src": "https://podatki.gov.pl/en/value-added-tax/general-vat-rules-and-rates"
+  }
  }
 };
