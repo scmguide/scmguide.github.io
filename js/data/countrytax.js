@@ -9,6 +9,11 @@ window.COUNTRYTAX={
     "k": "dutynote",
     "text": "Duty applies only to intoxicating liquors, tobacco, motor vehicles and petroleum products; other goods pay GST only",
     "src": "https://www.customs.gov.sg/doing-business/import-operations/import-procedures/import-procedures-overview/"
+   },
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: GST relief for goods (not liquor or tobacco) imported by post or air with CIF value up to SGD 400; not for sea or land (page read 2026-12-04)",
+    "src": "https://www.customs.gov.sg/doing-business/import-operations/import-procedures/importing-by-postal-or-courier-service/"
    }
   ],
   "vat": {
@@ -24,7 +29,18 @@ window.COUNTRYTAX={
   "name": "United Kingdom",
   "vatLabel": "Import VAT",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: Customs Duty applies to non-excise goods only when worth more than GBP 135 (Great Britain) (page read 2026-12-04)",
+    "src": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty"
+   },
+   {
+    "k": "deminimis",
+    "text": "Gifts worth GBP 39 or less are not charged VAT on import (page read 2026-12-04)",
+    "src": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty"
+   }
+  ],
   "vat": {
    "rate": 20,
    "src": "https://www.gov.uk/vat-rates"
@@ -44,7 +60,13 @@ window.COUNTRYTAX={
   "name": "Canada",
   "vatLabel": "GST (federal)",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: mailed items worth CAD 20 or less have no duty or tax payable (some goods excluded, e.g. tobacco, alcohol) (page read 2026-12-04)",
+    "src": "https://www.cbsa-asfc.gc.ca/import/courier/menu-eng.html"
+   }
+  ],
   "vat": {
    "rate": 5,
    "src": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html"
@@ -126,7 +148,13 @@ window.COUNTRYTAX={
   "name": "Japan",
   "vatLabel": "Consumption tax",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: goods with total customs value of JPY 10,000 or less are exempt from customs duty and consumption tax (excises and some designated articles excluded) (page read 2026-12-04)",
+    "src": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm"
+   }
+  ],
   "vat": {
    "rate": 10,
    "src": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1111_e.htm"
@@ -136,7 +164,13 @@ window.COUNTRYTAX={
   "name": "Australia",
   "vatLabel": "GST",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: for most goods worth AUD 1,000 or less there are no duties or taxes (tobacco and alcohol excluded) (page read 2026-12-04)",
+    "src": "https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import/import-declaration"
+   }
+  ],
   "vat": {
    "rate": 10,
    "src": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/rules-for-specific-transactions/international-transactions/gst-and-imported-goods"
@@ -150,7 +184,13 @@ window.COUNTRYTAX={
   "name": "New Zealand",
   "vatLabel": "GST",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: no duty or GST collected unless the item or shipment is worth over NZD 1,000 (not for alcohol or tobacco) (page read 2026-12-04)",
+    "src": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst/duty-and-allowances"
+   }
+  ],
   "vat": {
    "rate": 15,
    "src": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst"
@@ -169,6 +209,11 @@ window.COUNTRYTAX={
     "k": "vatnote",
     "text": "Food items carry a lower rate of 15%",
     "src": "https://www.toll.no/en/online-shopping/calculation-norwegian-vat"
+   },
+   {
+    "k": "deminimis",
+    "text": "Low-value goods: under the VOEC scheme the seller can charge Norwegian VAT on items worth under NOK 3,000 per item (page read 2026-12-04)",
+    "src": "https://www.skatteetaten.no/en/business-and-organisation/vat-and-duties/vat/foreign/e-commerce-voec/sending-goods-under-the-voec-scheme/"
    }
   ],
   "vat": {
@@ -189,6 +234,11 @@ window.COUNTRYTAX={
     "k": "vatnote",
     "text": "A reduced rate of 2.6% applies to goods listed in Article 25(2)(a) and (abis) of the VAT Act (the standard rate is used for other goods)",
     "src": "https://www.bazg.admin.ch/dam/en/sd-web/E6uJ8zU45LH4/vat-rates-2025-en.pdf"
+   },
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: import tax amounts of up to CHF 5 are not levied, and customs duties under CHF 5 are not levied (page read 2026-12-04)",
+    "src": "https://www.bazg.admin.ch/en/receipt-of-letters-and-parcels"
    }
   ],
   "vat": {

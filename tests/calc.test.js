@@ -77,6 +77,11 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
     ok(nm + ' shows official data notice', new RegExp('Official data for ' + nm).test(t));
     ok(nm + ' VAT field = ' + rate, (await p.locator('[data-k=vat]').inputValue()) === rate);
   }
+  // batch 8: low-value relief facts shown with source link
+  for (const [k, nm, rx] of [['GB', 'UK', /GBP 135/], ['AUS', 'Australia', /AUD 1,000/], ['NZL', 'New Zealand', /NZD 1,000/], ['SG', 'Singapore', /SGD 400/], ['CA', 'Canada', /CAD 20/], ['JPN', 'Japan', /JPY 10,000/], ['CHE', 'Switzerland', /CHF 5/], ['NOR', 'Norway', /NOK 3,000/]]) {
+    await sel('dest', k); t = await text();
+    ok(nm + ' shows low-value relief fact', rx.test(t) && /page read 2026-12-04/.test(t));
+  }
   await sel('dest', 'BRA'); t = await text(); ok('Brazil: no official data held', /No official data held for Brazil/.test(t));
   await sel('dest', 'IN'); t = await text();
   ok('India: no official data notice', /No official data held for India/.test(t));
