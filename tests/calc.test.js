@@ -65,6 +65,12 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
     ok(nm + ' shows official data notice', new RegExp('Official data for ' + nm).test(t));
     ok(nm + ' VAT field = ' + rate, (await p.locator('[data-k=vat]').inputValue()) === rate);
   }
+  // batch 6 countries (AT PT CZ GR HU)
+  for (const [k, nm, rate] of [['AUT', 'Austria', '20'], ['PRT', 'Portugal', '23'], ['CZE', 'Czechia', '21'], ['GRC', 'Greece', '24'], ['HUN', 'Hungary', '27']]) {
+    await sel('dest', k); t = await text();
+    ok(nm + ' shows official data notice', new RegExp('Official data for ' + nm).test(t));
+    ok(nm + ' VAT field = ' + rate, (await p.locator('[data-k=vat]').inputValue()) === rate);
+  }
   await sel('dest', 'BRA'); t = await text(); ok('Brazil: no official data held', /No official data held for Brazil/.test(t));
   await sel('dest', 'IN'); t = await text();
   ok('India: no official data notice', /No official data held for India/.test(t));

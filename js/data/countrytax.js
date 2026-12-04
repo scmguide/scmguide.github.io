@@ -415,5 +415,73 @@ window.COUNTRYTAX={
    "rate": 23,
    "src": "https://podatki.gov.pl/en/value-added-tax/general-vat-rules-and-rates"
   }
+ },
+ "AT": {
+  "name": "Austria",
+  "vatLabel": "VAT (Umsatzsteuer)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 4.9%, 10% and 13% apply to certain supplies",
+    "src": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html"
+   }
+  ],
+  "vat": {
+   "rate": 20,
+   "src": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html"
+  }
+ },
+ "PT": {
+  "name": "Portugal",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Mainland rate. The autonomous regions use 16% (Azores) and 22% (Madeira)",
+    "src": "https://www.gov.pt/guias/imposto-sobre-valor-acrescentado-iva-em-portugal"
+   }
+  ],
+  "vat": {
+   "rate": 23,
+   "src": "https://www.gov.pt/guias/imposto-sobre-valor-acrescentado-iva-em-portugal"
+  }
+ },
+ "CZ": {
+  "name": "Czechia",
+  "vatLabel": "VAT (DPH)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A reduced rate of 12% applies to certain goods and services",
+    "src": "https://portal.gov.cz/en/informace/general-vat-rules-and-rates-INF-205"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://portal.gov.cz/en/informace/general-vat-rules-and-rates-INF-205"
+  }
+ },
+ "GR": {
+  "name": "Greece",
+  "vatLabel": "VAT (FPA)",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 24,
+   "src": "https://aade.gr/en/services-information/useful-guides/commencement-business-activity/basic-vat-rates"
+  }
+ },
+ "HU": {
+  "name": "Hungary",
+  "vatLabel": "VAT (AFA)",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 27,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_hu.htm"
+  }
  }
 };
