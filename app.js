@@ -3,7 +3,7 @@
 (async function () {
   await initLang(); await initTheme();
   const nav = $('#nav'), content = $('#content'), pageTitle = $('#pageTitle');
-  const order = ['dashboard','ask','visual','landed','route','fx','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','modes','compare','lccost','valuation','rfqpo','reorder','country','demurrage','inventory','formulas','units','incoterms','checklist','guide','prompts','learn','aishort','aicourse','logisticscourse','concepts','topics','cookbook','cutoff','glossary','legal','news','practice','brokers'];
+  const order = ['dashboard','ask','visual','landed','route','fx','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','modes','compare','lccost','valuation','rfqpo','reorder','country','demurrage','inventory','formulas','units','incoterms','checklist','guide','prompts','learn','aishort','aicourse','logisticscourse','concepts','topics','cookbook','cutoff','glossary','legal','news','practice','brokers','ukduty'];
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
@@ -20,7 +20,7 @@
   const NAVG = [
     ['L','Costs and routes','খরচ ও রুট',['landed','route','fx','freight','modes','lccost','compare','rfqpo','demurrage','tripcost']],
     ['L','Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
-    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','country','valuation','incoterms','checklist','cutoff','brokers']],
+    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','country','valuation','incoterms','checklist','cutoff','ukduty','brokers']],
     ['L','Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','reorder','formulas','units','glossary','news','practice']],
     ['R','Learn','শিখুন',['learn','aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
     ['R','Help and legal','সহায়তা ও আইনি',['ask','legal']]
