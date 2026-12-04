@@ -483,5 +483,181 @@ window.COUNTRYTAX={
    "rate": 27,
    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_hu.htm"
   }
+ },
+ "BG": {
+  "name": "Bulgaria",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 20,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 9% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "CY": {
+  "name": "Cyprus",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 19,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,9% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "EE": {
+  "name": "Estonia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 24,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 9% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "HR": {
+  "name": "Croatia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 25,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,13% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "LT": {
+  "name": "Lithuania",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 21,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,12% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "LU": {
+  "name": "Luxembourg",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 17,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 8% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "LV": {
+  "name": "Latvia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 21,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,12% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "MT": {
+  "name": "Malta",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 18,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,7% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "RO": {
+  "name": "Romania",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 21,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 11% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "SI": {
+  "name": "Slovenia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 22,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,9.5% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "SK": {
+  "name": "Slovakia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 23,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,19% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
  }
 };
