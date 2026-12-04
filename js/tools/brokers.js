@@ -4,12 +4,13 @@
 const PLANNED = ['United States (CBP)', 'Australia (ABF)', 'Malaysia (JKDM)', 'Singapore', 'United Kingdom (HMRC)', 'India (CBLMS)', 'Bangladesh (C&F associations)'];
 registerTool({
   id: 'brokers', icon: 'search',
-  title: ['Find a customs broker', 'কাস্টমস ব্রোকার খুঁজুন'],
-  blurb: ['Customs brokers listed from official public registers, country by country, with source and read date.', 'সরকারি নিবন্ধন তালিকা থেকে দেশ ধরে কাস্টমস ব্রোকার, সূত্র ও পড়ার তারিখসহ।'],
+  title: ['Find a customs clearance agent', 'কাস্টমস ক্লিয়ারেন্স এজেন্ট খুঁজুন'],
+  blurb: ['Customs clearance agents (customs brokers) listed from official public registers, country by country, with source and read date.', 'সরকারি নিবন্ধন তালিকা থেকে দেশ ধরে কাস্টমস ক্লিয়ারেন্স এজেন্ট (কাস্টমস ব্রোকার), সূত্র ও পড়ার তারিখসহ।'],
   async render(root) {
     await SCMLoad('js/data/brokers.js?v=20261204a');
     const B = window.BROKERS || {}, wrap = el('div');
     wrap.append(el('div', 'notebox', t('After you know your landed cost, someone licensed usually has to clear the goods. These lists are copied from official registers. Listed from the official register, not vetted by us, not recommended or endorsed. Check the licence on the official register before you hire anyone. We do not take inquiries, payments or commission, and we collect no data.', 'ল্যান্ডেড কস্ট জানার পর সাধারণত লাইসেন্সপ্রাপ্ত কাউকে দিয়ে মাল ছাড়াতে হয়। এই তালিকাগুলো সরকারি নিবন্ধন থেকে নেওয়া। সরকারি নিবন্ধন থেকে তালিকাভুক্ত, আমরা যাচাই করিনি, সুপারিশ বা অনুমোদন নয়। কাউকে নিয়োগের আগে সরকারি নিবন্ধনে লাইসেন্স দেখে নিন। আমরা কোনো অনুসন্ধান, পেমেন্ট বা কমিশন নিই না, কোনো তথ্য সংগ্রহ করি না।')));
+    wrap.append(el('div', 'm', t('The same job has different names: customs broker (United States, Canada, Australia, India), customs agent (United Kingdom, Malaysia), C&F agent (Bangladesh). We use "customs clearance agent" as the neutral term. Each list below keeps the official register\'s own wording. A clearance agent is not the same as a freight forwarder, who arranges the transport.', 'একই কাজের নাম দেশভেদে আলাদা: customs broker (যুক্তরাষ্ট্র, কানাডা, অস্ট্রেলিয়া, ভারত), customs agent (যুক্তরাজ্য, মালয়েশিয়া), C&F এজেন্ট (বাংলাদেশ)। আমরা নিরপেক্ষ শব্দ "customs clearance agent" ব্যবহার করি। নিচের প্রতিটি তালিকায় সরকারি নিবন্ধনের নিজস্ব শব্দই রাখা। ক্লিয়ারেন্স এজেন্ট আর ফ্রেইট ফরওয়ার্ডার এক নয়; ফরওয়ার্ডার পরিবহনের ব্যবস্থা করে।')));
     const card = el('div', 'card'), sel = el('select'); sel.setAttribute('aria-label', t('Country', 'দেশ')); sel.id = 'brkCountry';
     Object.keys(B).forEach(k => { const o = el('option', '', B[k].country + ' (' + B[k].list.length + ')'); o.value = k; sel.append(o); });
     const q = el('input'); q.type = 'text'; q.id = 'brkQ'; q.placeholder = t('Search by name', 'নাম দিয়ে খুঁজুন'); q.setAttribute('aria-label', t('Search by name', 'নাম দিয়ে খুঁজুন')); q.style.marginLeft = '8px';

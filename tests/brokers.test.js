@@ -8,7 +8,8 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
   await p.goto(BASE + '#/brokers'); await p.reload(); await p.waitForTimeout(1500);
   const t = () => p.evaluate(() => document.getElementById('content').innerText);
   let s = await t();
-  ok('page title', /Find a customs broker/.test(s));
+  ok('page title', /Find a customs clearance agent/.test(s));
+  ok('terminology note', /customs agent \(United Kingdom, Malaysia\)/.test(s) && /C&F agent \(Bangladesh\)/.test(s));
   ok('not-vetted wording', /not vetted by us, not recommended or endorsed/.test(s));
   ok('no inquiry/commission wording', /We do not take inquiries, payments or commission/.test(s));
   ok('Canada source + read date', /read 2026-12-04/.test(s) && /Canada Border Services Agency/.test(s));
