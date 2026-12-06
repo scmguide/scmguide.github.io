@@ -49,7 +49,7 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   const sideR = el('aside', 'hside hr');
   sideR.append(sgroup(T('Trade and customs', 'বাণিজ্য ও কাস্টমস'), trows(['hs', 'valuation', 'incoterms', 'checklist', 'cutoff'])));
   sideR.append(sgroup(T('Pages and learning', 'পেজ ও শেখা'),
-   [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['#/country', 'Country Resources'], ['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')], ['#/news', T('Industry news feed', 'ইন্ডাস্ট্রি খবর')], ['#/assistant', T('SCM Assistant', 'SCM অ্যাসিস্ট্যান্ট')]].map(x => A(x[0], 'srow', x[1]))));
+   [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['/trade-docs/', T('Trade Document Library', 'ট্রেড ডকুমেন্ট লাইব্রেরি')], ['#/country', 'Country Resources'], ['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')], ['#/news', T('Industry news feed', 'ইন্ডাস্ট্রি খবর')], ['#/assistant', T('SCM Assistant', 'SCM অ্যাসিস্ট্যান্ট')]].map(x => A(x[0], 'srow', x[1]))));
 
   // world ports map high on the page: blinking ports with names, tap a port for a short fact, stylised trade routes with moving lights
   const pb = el('section', 'portband');
@@ -99,7 +99,7 @@ registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blur
   const ft2 = el('footer', 'foot4'); const g = el('div', 'cols4');
   const c1 = el('div'); c1.append(el('h3', '', 'Global Supply Chain Management Guide'), el('p', '', T('Free supply chain, logistics and trade tools and guides.', 'বিনামূল্যে সাপ্লাই চেইন, লজিস্টিকস ও ট্রেড টুল ও গাইড।')));
   const cb = (h, items) => { const c = el('div'); c.append(el('h3', '', h)); items.forEach(([l, tx]) => c.append(A(l, '', tx))); return c; };
-  g.append(c1, cb(T('Explore', 'দেখুন'), [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/alltools', T('Tools and calculators', 'টুল ও ক্যালকুলেটর')], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['#/country', 'Country Resources']]), cb(T('Learn', 'শিখুন'), [['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/glossary', T('Glossary', 'শব্দকোষ')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')]]), cb(T('About', 'সম্পর্কে'), [['#/about', T('About the creator', 'নির্মাতা সম্পর্কে')], ['#/legal', T('Terms, disclaimer, privacy', 'শর্ত, দাবিত্যাগ, গোপনীয়তা')]]));
+  g.append(c1, cb(T('Explore', 'দেখুন'), [['#/knowledge', 'SCM Knowledge'], ['#/trade', 'Global Trade'], ['#/alltools', T('Tools and calculators', 'টুল ও ক্যালকুলেটর')], ['#/templates', T('Free templates', 'ফ্রি টেমপ্লেট')], ['/trade-docs/', T('Trade Document Library', 'ট্রেড ডকুমেন্ট লাইব্রেরি')], ['#/country', 'Country Resources']]), cb(T('Learn', 'শিখুন'), [['#/learn', T('Learning Hub', 'লার্নিং হাব')], ['#/glossary', T('Glossary', 'শব্দকোষ')], ['#/guide', T('Guides and FAQ', 'গাইড ও FAQ')]]), cb(T('About', 'সম্পর্কে'), [['#/about', T('About the creator', 'নির্মাতা সম্পর্কে')], ['#/legal', T('Terms, disclaimer, privacy', 'শর্ত, দাবিত্যাগ, গোপনীয়তা')]]));
   ft2.append(g, el('div', 'legal', T('Estimates for planning only, not legal, tax or customs advice. All rights reserved. No ads, no tracking cookies.', 'শুধু পরিকল্পনার অনুমান, আইনি, কর বা কাস্টমস পরামর্শ নয়। সর্বস্বত্ব সংরক্ষিত। বিজ্ঞাপন নেই, ট্র্যাকিং কুকি নেই।')));
   // practice lab: free ERP & TMS software to run live or download for learning
   const pl = el('section', 'sec4');
