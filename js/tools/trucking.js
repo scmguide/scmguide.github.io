@@ -9,7 +9,7 @@ const link = (txt, url) => { const a = el('a', '', txt); a.href = url; a.target 
 const field = (S, k, lab, cb, ty) => { const d = el('div'); d.append(el('label', '', lab)); const i = el('input'); if (!ty) i.inputMode = 'decimal'; i.value = S[k]; i.oninput = () => { S[k] = i.value; cb(); }; d.append(i); return d; };
 const sel = (opts, val, cb) => { const s = el('select'); opts.forEach(([v, l]) => { const o = el('option', '', l); o.value = v; if (String(v) === String(val)) o.selected = true; s.append(o); }); s.onchange = () => cb(s.value); return s; };
 const kvRow = (box, a, b) => { const k = el('div', 'kv'); k.append(el('span', '', a), el('b', '', b)); box.append(k); };
-const colors = () => { const d = document.documentElement.dataset.theme === 'dark'; return { box: d ? '#22b8d6' : '#b3241d', box2: '#e04a3f', line: d ? '#8ba0bd' : '#5b6b80', bg: d ? '#0d1526' : '#f6f8fc', empty: d ? '#3a1a1a' : '#dde5ef' }; };
+const colors = () => { const d = document.documentElement.dataset.theme === 'dark'; return { box: d ? '#22b8d6' : '#0e7490', box2: '#14b8a6', line: d ? '#8ba0bd' : '#5b6b80', bg: d ? '#0d1526' : '#f6f8fc', empty: d ? '#1f2f4a' : '#dde5ef' }; };
 
 const TRUCKS = [
   ['semi', 'Semi-trailer 13.6 m (standard)', 'সেমি-ট্রেলার ১৩.৬ মি (স্ট্যান্ডার্ড)', 1360, 245, 270, 24000],

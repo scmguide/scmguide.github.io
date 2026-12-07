@@ -102,13 +102,13 @@ const LISTS = {
 registerTool({
   id: 'checklist', icon: 'check',
   title: ['Shipment Checklists', 'শিপমেন্ট চেকলিস্ট'],
-  blurb: ['Step-by-step document lists for importing to Malaysia or Bangladesh, and for exporting. Tick as you go.', 'বাংলাদেশ ও মালয়েশিয়ায় আমদানি এবং রপ্তানির ধাপে ধাপে কাগজের তালিকা। করতে করতে টিক দিন।'],
+  blurb: ['Step-by-step document lists for importing to Bangladesh or Malaysia, and for exporting. Tick as you go.', 'বাংলাদেশ ও মালয়েশিয়ায় আমদানি এবং রপ্তানির ধাপে ধাপে কাগজের তালিকা। করতে করতে টিক দিন।'],
   async render(root) {
     const saved = await store.get('checklists', {});
     const wrap = el('div'); const tabs = el('div', 'tabs'); const body = el('div'); wrap.append(tabs, body);
-    let cur = 'myimp';
+    let cur = Object.keys(LISTS)[0];
     const paint = () => {
-      tabs.replaceChildren(); Object.entries(LISTS).sort((a, b) => (b[0] === 'myimp') - (a[0] === 'myimp') || (b[0] === 'bdimp') - (a[0] === 'bdimp')).forEach(([k, d]) => { const b = el('button', k === cur ? 'on' : '', t(d.n[0], d.n[1])); b.onclick = () => { cur = k; paint(); }; tabs.append(b); });
+      tabs.replaceChildren(); Object.entries(LISTS).forEach(([k, d]) => { const b = el('button', k === cur ? 'on' : '', t(d.n[0], d.n[1])); b.onclick = () => { cur = k; paint(); }; tabs.append(b); });
       body.replaceChildren(); const d = LISTS[cur]; const st = saved[cur] || (saved[cur] = {});
       const card = el('div', 'card'); const prog = el('div', 'm'); card.append(prog);
       const upd = () => { const n = d.items.filter((_, i) => st[i]).length; prog.textContent = n + ' / ' + d.items.length + t(' done', ' সম্পন্ন'); };

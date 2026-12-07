@@ -42,7 +42,7 @@ function select(opts, val, onchange) {
 
 function colors() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  return { box: dark ? '#22b8d6' : '#b3241d', box2: dark ? '#e04a3f' : '#e04a3f', empty: dark ? '#3a1a1a' : '#dde5ef', line: dark ? '#8ba0bd' : '#5b6b80', txt: dark ? '#e6edf7' : '#0f1c2e', bg: dark ? '#0d1526' : '#f6f8fc' };
+  return { box: dark ? '#22b8d6' : '#0e7490', box2: dark ? '#14b8a6' : '#14b8a6', empty: dark ? '#1f2f4a' : '#dde5ef', line: dark ? '#8ba0bd' : '#5b6b80', txt: dark ? '#e6edf7' : '#0f1c2e', bg: dark ? '#0d1526' : '#f6f8fc' };
 }
 
 /* Top view: container floor with first-layer cartons. */

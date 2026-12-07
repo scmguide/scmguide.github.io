@@ -1,7 +1,7 @@
 /* Find a customs broker: lists copied from official public registers, with source and read date. No inquiry form, no data collected. */
 'use strict';
 (function () {
-const PLANNED = ['Malaysia (JKDM)', 'Singapore', 'United States (CBP)', 'Australia (ABF)', 'United Kingdom (HMRC)', 'India (CBLMS)', 'Bangladesh (C&F associations)'];
+const PLANNED = ['United States (CBP)', 'Australia (ABF)', 'Malaysia (JKDM)', 'Singapore', 'United Kingdom (HMRC)', 'India (CBLMS)', 'Bangladesh (C&F associations)'];
 registerTool({
   id: 'brokers', icon: 'search',
   title: ['Find a customs clearance agent', 'কাস্টমস ক্লিয়ারেন্স এজেন্ট খুঁজুন'],

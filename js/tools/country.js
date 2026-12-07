@@ -22,43 +22,13 @@ const LINKS = [
  ['Bangladesh Bank: Foreign Exchange Transaction Guideline (import, LC)', 'https://www.bb.org.bd/aboutus/regulationguideline/foreignexchange/fegv1cont.php', 'বাংলাদেশ ব্যাংক: ফরেন এক্সচেঞ্জ গাইডলাইন (আমদানি, এলসি)'],
  ['trade.gov: Bangladesh import requirements', U.tg, 'trade.gov: বাংলাদেশের আমদানি শর্ত']
 ];
-
-const MYSRC = 'https://www.customs.gov.my/images/03-import/import/panduan_ringkas_prosedur_import_2023.pdf';
-const MYN = 'Royal Malaysian Customs (JKDM): Brief Guide for Importers (2023)';
-const MYSST = 'https://mysst.customs.gov.my/background/';
-const MY = [
- { h: ['How import clearance works in Malaysia', 'মালয়েশিয়ায় আমদানি ক্লিয়ারেন্স কীভাবে হয়'], items: [
-  { en: 'Every import into Malaysia must be declared to Customs. The declaration is made by an appointed Customs agent, by the importer under the AEO self-declaration programme, or by a direct user.', bn: 'মালয়েশিয়ায় প্রতিটি আমদানি কাস্টমসে ঘোষণা করতে হয়। ঘোষণা দেন নিযুক্ত কাস্টমস এজেন্ট, AEO স্ব-ঘোষণা প্রোগ্রামের আমদানিকারক, অথবা ডাইরেক্ট ইউজার।', src: MYSRC, name: MYN },
-  { en: 'Classify the goods first. The importer needs the correct tariff (HS) code to know which duty or tax applies. Check it in the Customs HS Explorer, ask the Customs classification branch, or check the relevant free trade agreement on the MITI FTA site.', bn: 'আগে পণ্যের শ্রেণিবিন্যাস করুন। কোন শুল্ক বা কর লাগবে জানতে সঠিক ট্যারিফ (HS) কোড লাগে। Customs HS Explorer-এ দেখুন, কাস্টমসের ক্লাসিফিকেশন শাখার পরামর্শ নিন, অথবা MITI FTA সাইটে সংশ্লিষ্ট মুক্ত বাণিজ্য চুক্তি দেখুন।', src: MYSRC, name: MYN },
-  { en: 'Check whether the goods are controlled or prohibited, and whether an import permit or approval from another government agency is needed. Get it before the goods are imported.', bn: 'পণ্য নিয়ন্ত্রিত বা নিষিদ্ধ কি না, এবং অন্য কোনো সরকারি সংস্থার ইমপোর্ট পারমিট বা অনুমোদন লাগবে কি না দেখুন। পণ্য আমদানির আগেই তা নিন।', src: MYSRC, name: MYN },
-  { en: 'The declaration is made electronically on Customs Form No. 1 (K1). The import permit is submitted with it. Supporting documents Customs may ask for: Bill of Lading or Airway Bill, invoice, packing list, and a Certificate of Origin where it applies.', bn: 'ঘোষণা ইলেকট্রনিকভাবে কাস্টমস ফরম নং ১ (K1)-এ দিতে হয়। ইমপোর্ট পারমিট সঙ্গে জমা দিতে হয়। কাস্টমস যেসব সহায়ক ডকুমেন্ট চাইতে পারে: বিল অফ লেডিং বা এয়ারওয়ে বিল, ইনভয়েস, প্যাকিং লিস্ট, এবং প্রযোজ্য হলে সার্টিফিকেট অফ অরিজিন।', src: MYSRC, name: MYN },
-  { en: 'Customs may inspect the goods physically. Import duty, excise duty and sales tax are paid on goods that are subject to them.', bn: 'কাস্টমস পণ্য সরাসরি পরীক্ষা করতে পারে। যেসব পণ্যে প্রযোজ্য, সেগুলোতে আমদানি শুল্ক, আবগারি শুল্ক ও বিক্রয় কর দিতে হয়।', src: MYSRC, name: MYN },
-  { en: 'Sales tax is charged on taxable goods imported into Malaysia.', bn: 'মালয়েশিয়ায় আমদানি করা করযোগ্য পণ্যে বিক্রয় কর (sales tax) ধার্য হয়।', src: MYSST, name: 'MySST: Background (Royal Malaysian Customs)' }
- ] }
-];
-const MYLINKS = [
- ['Royal Malaysian Customs (JKDM)', 'https://www.customs.gov.my/', 'Royal Malaysian Customs (JKDM)'],
- ['Customs HS Explorer (tariff finder)', 'http://mysstext.customs.gov.my/tariff/', 'Customs HS Explorer (ট্যারিফ ফাইন্ডার)'],
- ['MySST: sales and service tax', 'https://mysst.customs.gov.my/', 'MySST: বিক্রয় ও সার্ভিস কর'],
- ['Brief Guide for Importers (PDF, Malay)', MYSRC, 'আমদানিকারকদের সংক্ষিপ্ত গাইড (PDF, মালয়)'],
- ['MITI: free trade agreements', 'https://fta.miti.gov.my/', 'MITI: মুক্ত বাণিজ্য চুক্তি'],
- ['MATRADE', 'https://www.matrade.gov.my/', 'MATRADE'],
- ['Port Klang Authority', 'https://www.pka.gov.my/', 'Port Klang Authority']
-];
 const link = (u, txt) => { const a = el('a', '', txt); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
 registerTool({ id: 'country', icon: 'globe',
-  title: ['Country Resources: Malaysia and Bangladesh', 'কান্ট্রি রিসোর্স: মালয়েশিয়া ও বাংলাদেশ'],
-  blurb: ['Import steps, documents and official links for Malaysia first, then Bangladesh. Every fact shows its source and the date it was read. No rates.', 'বাংলাদেশের আমদানির ধাপ, ডকুমেন্ট ও অফিসিয়াল লিংক। প্রতিটি তথ্যের সোর্স ও পড়ার তারিখ দেখানো। কোনো হার নেই।'],
+  title: ['Country Resources: Bangladesh', 'কান্ট্রি রিসোর্স: বাংলাদেশ'],
+  blurb: ['Import steps, documents and official links for Bangladesh. Every fact shows its source and the date it was read. No rates.', 'বাংলাদেশের আমদানির ধাপ, ডকুমেন্ট ও অফিসিয়াল লিংক। প্রতিটি তথ্যের সোর্স ও পড়ার তারিখ দেখানো। কোনো হার নেই।'],
   async render(root) {
     const w = el('div');
-    w.append(el('div', 'notebox', t(`Facts below were read from the linked official or government pages on ${ASOF}. Rules change: always open the source and confirm with Bangladesh Customs, NBR and your C&F agent. Indonesia and Singapore will be added the same way, only with sourced facts. Duty, VAT and tax rates are not listed here on purpose: use the Landed Cost tool with rates you confirm for your HS code.`, `নিচের তথ্য ${ASOF} তারিখে লিংক করা সরকারি/অফিসিয়াল পেজ থেকে পড়া। নিয়ম বদলায়: সবসময় সোর্স খুলে দেখুন এবং বাংলাদেশ কাস্টমস, NBR ও আপনার C&F এজেন্টের সাথে নিশ্চিত করুন। মালয়েশিয়া, ইন্দোনেশিয়া ও সিঙ্গাপুর একই পদ্ধতিতে যোগ হবে, শুধু সোর্সসহ তথ্য। শুল্ক, ভ্যাট ও করের হার ইচ্ছা করেই এখানে নেই: আপনার HS কোডের নিশ্চিত হার দিয়ে Landed Cost টুল ব্যবহার করুন।`)));
-    const hm = el('h2', '', t('Malaysia', 'মালয়েশিয়া')); hm.style.margin = '18px 0 4px'; w.append(hm);
-    MY.forEach(sec => { const h = el('h3', '', t(sec.h[0], sec.h[1])); h.style.margin = '14px 0 8px'; w.append(h);
-      sec.items.forEach(it => { const c = el('div', 'card'); c.style.marginBottom = '10px'; c.append(el('div', '', t(it.en, it.bn)));
-        const s = el('div', 'm'); s.style.marginTop = '6px'; s.append(document.createTextNode(t('Source: ', 'সোর্স: ')), link(it.src, it.name), document.createTextNode(` · ${t('read', 'পড়া')} 2026-12-07`)); c.append(s); w.append(c); }); });
-    const hl = el('h3', '', t('Official links: Malaysia', 'অফিসিয়াল লিংক: মালয়েশিয়া')); hl.style.margin = '18px 0 8px'; w.append(hl);
-    const mc = el('div', 'card'); MYLINKS.forEach(([n, u, bn]) => { const d = el('div'); d.style.margin = '4px 0'; d.append(link(u, t(n, bn))); mc.append(d); }); w.append(mc);
-    const hb = el('h2', '', t('Bangladesh', 'বাংলাদেশ')); hb.style.margin = '28px 0 4px'; w.append(hb);
+    w.append(el('div', 'notebox', t(`Facts below were read from the linked official or government pages on ${ASOF}. Rules change: always open the source and confirm with Bangladesh Customs, NBR and your C&F agent. Malaysia, Indonesia and Singapore will be added the same way, only with sourced facts. Duty, VAT and tax rates are not listed here on purpose: use the Landed Cost tool with rates you confirm for your HS code.`, `নিচের তথ্য ${ASOF} তারিখে লিংক করা সরকারি/অফিসিয়াল পেজ থেকে পড়া। নিয়ম বদলায়: সবসময় সোর্স খুলে দেখুন এবং বাংলাদেশ কাস্টমস, NBR ও আপনার C&F এজেন্টের সাথে নিশ্চিত করুন। মালয়েশিয়া, ইন্দোনেশিয়া ও সিঙ্গাপুর একই পদ্ধতিতে যোগ হবে, শুধু সোর্সসহ তথ্য। শুল্ক, ভ্যাট ও করের হার ইচ্ছা করেই এখানে নেই: আপনার HS কোডের নিশ্চিত হার দিয়ে Landed Cost টুল ব্যবহার করুন।`)));
     BD.forEach(sec => { const h = el('h3', '', t(sec.h[0], sec.h[1])); h.style.margin = '18px 0 8px'; w.append(h);
       sec.items.forEach(it => { const c = el('div', 'card'); c.style.marginBottom = '10px'; c.append(el('div', '', t(it.en, it.bn)));
         const s = el('div', 'm'); s.style.marginTop = '6px'; s.append(document.createTextNode(t('Source: ', 'সোর্স: ')), link(it.src, it.name), document.createTextNode(` · ${t('read', 'পড়া')} ${ASOF}`)); c.append(s); w.append(c); }); });

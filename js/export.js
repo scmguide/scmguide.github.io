@@ -20,11 +20,11 @@ async function svgToPng(svg, title, details) {
   const headH = 90, footH = 40 + lines.length * 30 + 110; const H = headH + h + footH;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#d32f26'; ctx.fillRect(0, 0, W, headH); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif'; ctx.fillText(BRAND, pad, 40); ctx.font = '22px sans-serif'; ctx.fillText(title.slice(0, 90), pad, 72);
+  ctx.fillStyle = '#0f766e'; ctx.fillRect(0, 0, W, headH); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif'; ctx.fillText(BRAND, pad, 40); ctx.font = '22px sans-serif'; ctx.fillText(title.slice(0, 90), pad, 72);
   ctx.fillStyle = '#f1f5f9'; ctx.fillRect(pad, headH + 10, w, h); ctx.drawImage(img, pad, headH + 10, w, h);
   let y = headH + h + 50; ctx.fillStyle = '#0f172a'; ctx.font = '22px sans-serif'; lines.forEach(l => { ctx.fillText(l, pad, y); y += 30; });
   y += 14; ctx.fillStyle = '#475569'; ctx.font = '18px sans-serif'; wrapText(ctx, NOTE, W - pad * 2).forEach(l => { ctx.fillText(l, pad, y); y += 24; });
-  ctx.fillStyle = '#d32f26'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(BRAND + '  |  ' + URLTXT + '  |  ' + COPY + '  |  Made ' + stamp(), pad, H - 20);
+  ctx.fillStyle = '#0f766e'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(BRAND + '  |  ' + URLTXT + '  |  ' + COPY + '  |  Made ' + stamp(), pad, H - 20);
   return new Promise(ok => cv.toBlob(ok, 'image/png'));
 }
 function cardText(svg) { const root = document.getElementById('content'); const bits = []; const own = svg.closest('.card') || svg.parentElement;
@@ -32,7 +32,7 @@ function cardText(svg) { const root = document.getElementById('content'); const 
   own.querySelectorAll('h3,.m').forEach(add);
   root.querySelectorAll('*').forEach(n => { if (bits.length < 30 && /\d/.test(n.textContent) && !own.contains(n)) add(n); });
   const merged = []; let cur = ''; bits.forEach(b => { if ((cur + ' | ' + b).length > 110) { merged.push(cur); cur = b; } else cur = cur ? cur + ' | ' + b : b; }); if (cur) merged.push(cur); return merged.slice(0, 12); }
-const DL_OK = []; const DL_OK_OFF = ['landed', 'route', 'cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight', 'compare', 'demurrage', 'inventory', 'fx', 'cutoff', 'units'];
+const DL_OK = ['landed', 'route', 'cbm', 'loadplan', 'pallet', 'truckload', 'ldm', 'tripcost', 'freight', 'compare', 'demurrage', 'inventory', 'fx', 'cutoff', 'units'];
 function addButtons(content) {
   if (!DL_OK.includes(location.hash.replace('#/', ''))) return;
   content.querySelectorAll('svg').forEach(svg => {
@@ -46,7 +46,7 @@ let obs = null;
 window.initExport = function (content) {
   if (obs) obs.disconnect();
   [...content.querySelectorAll('.printonly')].forEach(n => n.remove());
-  const hd = document.createElement('div'); hd.className = 'printonly'; hd.style.cssText = 'border-bottom:3px solid #d32f26;margin-bottom:12px;padding-bottom:6px';
+  const hd = document.createElement('div'); hd.className = 'printonly'; hd.style.cssText = 'border-bottom:3px solid #0f766e;margin-bottom:12px;padding-bottom:6px';
   const b = document.createElement('b'); b.textContent = BRAND + ' | ' + URLTXT; const s = document.createElement('div'); s.textContent = document.getElementById('pageTitle').textContent + ' | Made ' + stamp(); hd.append(b, s); content.prepend(hd);
   const ft = document.createElement('div'); ft.className = 'printonly'; ft.style.cssText = 'border-top:1px solid #999;margin-top:14px;padding-top:6px;font-size:12px'; ft.textContent = COPY + ' ' + NOTE + ' Made ' + stamp(); content.append(ft);
   let pend = false; obs = new MutationObserver(() => { if (pend) return; pend = true; setTimeout(() => { pend = false; addButtons(content); }, 200); }); obs.observe(content, { childList: true, subtree: true }); addButtons(content);

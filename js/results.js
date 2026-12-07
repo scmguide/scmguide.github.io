@@ -195,24 +195,24 @@ function docx(m) {
 function pdf(m) {
   const land = m.wide, W = land ? 1754 : 1240, H = land ? 1240 : 1754, M = 70, TW = W - 2 * M, pages = []; let cv, c, y;
   const F = (px, b) => (b ? 'bold ' : '') + px + 'px sans-serif';
-  const newPage = () => { cv = document.createElement('canvas'); cv.width = W; cv.height = H; c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#d32f26'; c.fillRect(0, 0, W, 84); c.fillStyle = '#fff'; c.font = F(34, 1); c.textAlign = 'left'; c.fillText(BRAND, M, 54); c.font = F(22); c.textAlign = 'right'; c.fillText(URLTXT, W - M, 52); c.textAlign = 'left'; c.fillStyle = '#0f172a'; y = 134; pages.push(cv); };
-  const foot = (i, n) => { const x = pages[i].getContext('2d'); x.strokeStyle = '#d32f26'; x.lineWidth = 2; x.beginPath(); x.moveTo(M, H - 66); x.lineTo(W - M, H - 66); x.stroke(); x.fillStyle = '#d32f26'; x.font = F(17); x.textAlign = 'left'; x.fillText(FOOT + '  |  ' + m.docTitle + '  |  ' + m.when, M, H - 36); x.textAlign = 'right'; x.fillText(t('Page ', 'পৃষ্ঠা ') + (i + 1) + ' / ' + n, W - M, H - 36); };
+  const newPage = () => { cv = document.createElement('canvas'); cv.width = W; cv.height = H; c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#0f766e'; c.fillRect(0, 0, W, 84); c.fillStyle = '#fff'; c.font = F(34, 1); c.textAlign = 'left'; c.fillText(BRAND, M, 54); c.font = F(22); c.textAlign = 'right'; c.fillText(URLTXT, W - M, 52); c.textAlign = 'left'; c.fillStyle = '#0f172a'; y = 134; pages.push(cv); };
+  const foot = (i, n) => { const x = pages[i].getContext('2d'); x.strokeStyle = '#0f766e'; x.lineWidth = 2; x.beginPath(); x.moveTo(M, H - 66); x.lineTo(W - M, H - 66); x.stroke(); x.fillStyle = '#0f766e'; x.font = F(17); x.textAlign = 'left'; x.fillText(FOOT + '  |  ' + m.docTitle + '  |  ' + m.when, M, H - 36); x.textAlign = 'right'; x.fillText(t('Page ', 'পৃষ্ঠা ') + (i + 1) + ' / ' + n, W - M, H - 36); };
   const wrap = (txt, w, font) => { c.font = font; const out = []; let cur = ''; String(txt).split(/\s+/).forEach(wd => { const s = cur ? cur + ' ' + wd : wd; if (c.measureText(s).width > w && cur) { out.push(cur); cur = wd; } else cur = s; }); if (cur) out.push(cur); return out.length ? out : ['']; };
   const need = h => { if (y + h > H - 90) { newPage(); return true; } return false; };
   const para = (txt, font, color, lh, w) => { wrap(txt, w || TW, font).forEach(l => { need(lh); c.font = font; c.fillStyle = color; c.fillText(l, M, y); y += lh; }); };
-  newPage(); para(m.docTitle, F(46, 1), '#d32f26', 58); para(t('Made ', 'তৈরি ') + m.when, F(21), '#64748b', 32); y += 6;
+  newPage(); para(m.docTitle, F(46, 1), '#0f766e', 58); para(t('Made ', 'তৈরি ') + m.when, F(21), '#64748b', 32); y += 6;
   const row = (cells, widths, o) => {
     o = o || {}; const fs = o.z || 21; const ls = cells.map((x, i) => wrap(x, widths[i] - 20, F(fs, o.b || (o.lab && o.lab(i)))));
     const lh = fs + 8, h = Math.max(...ls.map(a => a.length)) * lh + 14; const brk = need(h);
     const fill = o.fill; if (fill) { c.fillStyle = fill; c.fillRect(M, y - 24, TW, h); }
-    c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; c.strokeRect(M, y - 24, TW, h); if (o.top) { c.strokeStyle = '#d32f26'; c.lineWidth = 3; c.beginPath(); c.moveTo(M, y - 24); c.lineTo(M + TW, y - 24); c.moveTo(M, y - 24 + h); c.lineTo(M + TW, y - 24 + h); c.stroke(); }
+    c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; c.strokeRect(M, y - 24, TW, h); if (o.top) { c.strokeStyle = '#0f766e'; c.lineWidth = 3; c.beginPath(); c.moveTo(M, y - 24); c.lineTo(M + TW, y - 24); c.moveTo(M, y - 24 + h); c.lineTo(M + TW, y - 24 + h); c.stroke(); }
     let x = M; ls.forEach((a, i) => { const bold = o.b || (o.lab && o.lab(i)); if (o.lab && o.lab(i) && !fill) { c.fillStyle = '#f1f5f9'; c.fillRect(x, y - 24, widths[i], h); c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; c.strokeRect(x, y - 24, widths[i], h); } c.fillStyle = o.color || '#0f172a'; c.font = F(fs, bold); a.forEach((l, k) => { if (o.right && o.right.includes(i)) { c.textAlign = 'right'; c.fillText(l, x + widths[i] - 10, y + k * lh); c.textAlign = 'left'; } else c.fillText(l, x + 10, y + k * lh); }); x += widths[i]; if (i < ls.length - 1) { c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 24); c.lineTo(x, y - 24 + h); c.stroke(); } });
     y += h; return brk;
   };
   const drawTab = b => {
     let rows = b.rows, cols = b.cols; const pair = b.kv && !cols && rows.every(r => r.c.length === 2); if (pair) rows = pairUp(b);
     const n = Math.max(cols ? cols.length : 0, ...rows.map(r => r.c.length)); const Wd = pair ? [TW * .22, TW * .28, TW * .22, TW * .28] : widthsOf({ cols, rows }, TW, 110); const sc = TW / Wd.reduce((a, q) => a + q, 0); const wd = Wd.map(q => q * sc); const num = pair ? [] : (b.num || []);
-    const hdr = () => { if (cols) row(cols, wd, { b: 1, fill: '#d32f26', color: '#fff', right: num }); };
+    const hdr = () => { if (cols) row(cols, wd, { b: 1, fill: '#0f766e', color: '#fff', right: num }); };
     need(80); hdr();
     rows.forEach(r => {
       if (r.s === 'S') { need(50); c.fillStyle = '#e6f2f0'; c.fillRect(M, y - 24, TW, 44); c.strokeStyle = '#cbd5e1'; c.strokeRect(M, y - 24, TW, 44); c.fillStyle = '#0f172a'; c.font = F(22, 1); c.fillText(r.c[0], M + 10, y + 4); y += 44; return; }
@@ -221,8 +221,8 @@ function pdf(m) {
       const saveY = y; const est = 60; if (y + est > H - 90) { newPage(); hdr(); } row(cells, wd, o);
     }); y += 18;
   };
-  m.blocks.forEach(b => { if (b.k === 'h') { if (b.brk) newPage(); y += 12; need(170); para(b.t, F(28, 1), '#d32f26', 38); c.strokeStyle = '#d32f26'; c.lineWidth = 2; c.beginPath(); c.moveTo(M, y - 24); c.lineTo(W - M, y - 24); c.stroke(); y += 8; } else if (b.k === 'p') { para(b.t, F(21), '#334155', 30); y += 8; } else drawTab(b); });
-  y += 14; need(220); para(t('Notes and disclaimer', 'নোট ও দাবিত্যাগ'), F(28, 1), '#d32f26', 38); c.strokeStyle = '#d32f26'; c.lineWidth = 2; c.beginPath(); c.moveTo(M, y - 24); c.lineTo(W - M, y - 24); c.stroke(); y += 8; para(NOTE, F(20), '#334155', 28); para(t('Values are the fields and results shown on screen when you pressed download. The details above were typed by the user on their own device.', 'ডাউনলোডের সময় স্ক্রিনে দেখানো ঘর ও ফলাফল এখানে আছে। উপরের তথ্য ব্যবহারকারী নিজের ডিভাইসে লিখেছেন।'), F(20), '#64748b', 28);
+  m.blocks.forEach(b => { if (b.k === 'h') { if (b.brk) newPage(); y += 12; need(170); para(b.t, F(28, 1), '#0f766e', 38); c.strokeStyle = '#0f766e'; c.lineWidth = 2; c.beginPath(); c.moveTo(M, y - 24); c.lineTo(W - M, y - 24); c.stroke(); y += 8; } else if (b.k === 'p') { para(b.t, F(21), '#334155', 30); y += 8; } else drawTab(b); });
+  y += 14; need(220); para(t('Notes and disclaimer', 'নোট ও দাবিত্যাগ'), F(28, 1), '#0f766e', 38); c.strokeStyle = '#0f766e'; c.lineWidth = 2; c.beginPath(); c.moveTo(M, y - 24); c.lineTo(W - M, y - 24); c.stroke(); y += 8; para(NOTE, F(20), '#334155', 28); para(t('Values are the fields and results shown on screen when you pressed download. The details above were typed by the user on their own device.', 'ডাউনলোডের সময় স্ক্রিনে দেখানো ঘর ও ফলাফল এখানে আছে। উপরের তথ্য ব্যবহারকারী নিজের ডিভাইসে লিখেছেন।'), F(20), '#64748b', 28);
   pages.forEach((_, i) => foot(i, pages.length));
   const imgs = pages.map(p => { const b = atob(p.toDataURL('image/jpeg', 0.9).split(',')[1]); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; });
   const enc = s => new TextEncoder().encode(s), parts = [], offs = []; let len = 0; const push = u => { parts.push(u); len += u.length; }; const obj = (n, b) => { offs[n] = len; push(enc(n + ' 0 obj\n')); b.forEach(x => push(typeof x === 'string' ? enc(x) : x)); push(enc('\nendobj\n')); };
@@ -237,9 +237,9 @@ function save(parts, mime, name) { const a = document.createElement('a'); a.href
 window.SCMResults = { collect, model, xlsx, docx, pdf };
 function addBar(content) {
   const id = location.hash.replace('#/', ''); const old = document.getElementById('resBar'); if (old) old.remove(); if (!IDS.includes(id)) return;
-  const wrap = document.createElement('div'); wrap.id = 'resBar'; wrap.className = 'card'; wrap.style.cssText = 'margin:18px 0 12px;padding:12px 14px;border-top:3px solid #d32f26';
+  const wrap = document.createElement('div'); wrap.id = 'resBar'; wrap.className = 'card'; wrap.style.cssText = 'margin:0 0 12px;padding:10px 14px';
   const bar = document.createElement('div'); bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center';
-  const lab = document.createElement('b'); lab.textContent = t('Download this result?', 'এই ফলাফল ডাউনলোড করবেন?'); bar.append(lab);
+  const lab = document.createElement('b'); lab.textContent = t('Download results:', 'ফলাফল ডাউনলোড:'); bar.append(lab);
   [['Excel (.xlsx)', 'xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'], ['PDF', 'pdf', 'application/pdf'], ['Word (.docx)', 'docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']].forEach(([l, ext, mime]) => {
     const b = document.createElement('button'); b.className = 'pill'; b.textContent = l; b.onclick = () => { try { const m = model(); const parts = ext === 'xlsx' ? xlsx(m) : ext === 'docx' ? docx(m) : pdf(m); save(parts, mime, 'scm-guide-' + m.id + '-' + dstr() + '.' + ext); } catch (e) { b.textContent = t('Failed on this browser', 'এই ব্রাউজারে হয়নি'); } }; bar.append(b); });
   const n = document.createElement('span'); n.className = 'm'; n.textContent = t('Made on your device, in a document layout. Inputs, results and the estimate-only notice are included.', 'আপনার ডিভাইসেই ডকুমেন্ট ফরম্যাটে তৈরি। ইনপুট, ফলাফল ও "শুধু অনুমান" নোটিশ থাকে।'); bar.append(n);
@@ -248,7 +248,7 @@ function addBar(content) {
   DFIELDS.forEach(([k, e, b]) => { const w = document.createElement('div'); const l = document.createElement('label'); l.textContent = t(e, b); const i = document.createElement('input'); i.value = DET[k] || ''; i.maxLength = 120; if (k === 'date') i.placeholder = dstr(); i.oninput = () => { DET[k] = i.value; saveDet(); }; w.append(l, i); g.append(w); });
   const nt = document.createElement('div'); nt.className = 'm'; nt.style.marginTop = '6px'; nt.textContent = t('You type these yourself. They stay on this device (saved in your browser only), are never sent anywhere, and appear in the file only where filled.', 'এগুলো আপনি নিজে লেখেন। শুধু এই ডিভাইসে (ব্রাউজারে) থাকে, কোথাও পাঠানো হয় না, এবং ফাইলে শুধু পূরণ করা ঘরগুলো আসে।');
   det.append(g, nt); wrap.append(bar, det);
-  (content.querySelector('.pgbody') || content).append(wrap);
+  const first = content.querySelector('.printonly'); if (first && first.nextSibling) first.after(wrap); else content.prepend(wrap);
 }
 const prev = window.initExport; window.initExport = function (content) { if (prev) prev(content); addBar(content); };
 })();

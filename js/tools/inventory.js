@@ -81,7 +81,7 @@ registerTool({
       const mx = Math.max(...x) * 1.1, mn = Math.min(...x) * 0.8; const X = (i) => p + i * (W - 2 * p) / (x.length - 1), Y = (v) => H - p - (v - mn) / (mx - mn || 1) * (H - 2 * p);
       const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.cssText = 'width:100%;max-width:720px;margin-top:10px';
       const line = (pts, color, dash) => { const pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.map(([i, v]) => X(i) + ',' + Y(v)).join(' ')); pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', color); pl.setAttribute('stroke-width', 2); if (dash) pl.setAttribute('stroke-dasharray', dash); svg.append(pl); };
-      line(x.map((v, i) => [i, v]), 'var(--ink)'); line(ma, '#f97316', '5 3'); line(es, '#e04a3f');
+      line(x.map((v, i) => [i, v]), 'var(--ink)'); line(ma, '#f97316', '5 3'); line(es, '#14b8a6');
       return svg;
     }
     function ss(r) {

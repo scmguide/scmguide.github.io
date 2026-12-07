@@ -20,9 +20,9 @@
   const NAVG = [
     ['L','Costs and routes','খরচ ও রুট',['landed','route','fx','freight','modes','lccost','compare','rfqpo','demurrage','tripcost']],
     ['L','Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
-    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','valuation','incoterms','checklist','cutoff','ukduty','brokers']],
+    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','country','valuation','incoterms','checklist','cutoff','ukduty','brokers']],
     ['L','Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','reorder','formulas','units','glossary','news','practice']],
-    ['R','Learn','শিখুন',['aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
+    ['R','Learn','শিখুন',['learn','aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
     ['R','Help and legal','সহায়তা ও আইনি',['ask','legal']]
   ];
   const TOP = [['home','Home','হোম'],['knowledge','SCM Knowledge','SCM জ্ঞান'],['trade','Global Trade','গ্লোবাল ট্রেড'],['alltools','Tools & Calculators','টুল ও ক্যালকুলেটর'],['templates','Templates','টেমপ্লেট'],['country','Country Resources','কান্ট্রি রিসোর্স'],['learn','Knowledge Centre','নলেজ সেন্টার'],['about','About','সম্পর্কে']];

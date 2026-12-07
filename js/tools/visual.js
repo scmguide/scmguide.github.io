@@ -114,13 +114,13 @@ function tabTrucks(box) {
 
 /* ---- countries ---- */
 const COUNTRIES = [
-  { c: 'MY', col: ['#2b4a9d', '#d63a3a', '#f2c230'], n: ['Malaysia', 'মালয়েশিয়া'], f: ['Landed cost preset in the calculator. Sales tax and duty set by JKDM.', 'ক্যালকুলেটরে ল্যান্ডেড কস্ট প্রিসেট আছে। সেলস ট্যাক্স ও শুল্ক JKDM ঠিক করে।'], l: ['Malaysia customs (MySST)', 'https://mysst.customs.gov.my/'] },
   { c: 'IT', col: ['#1f9d55', '#f3f4f6', '#d63a3a'], n: ['Italy', 'ইতালি'], f: ['Standard VAT (IVA) 22%. Road haulage firms are listed in the national register. EU driver-hours rules apply.', 'স্ট্যান্ডার্ড ভ্যাট (IVA) ২২%। সড়ক পরিবহন প্রতিষ্ঠান জাতীয় রেজিস্টারে তালিকাভুক্ত। ইইউ ড্রাইভার-ঘণ্টার নিয়ম প্রযোজ্য।'], l: ['Agenzia delle Entrate IVA', 'https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote'] },
   { c: 'EU', col: ['#2b5fd9', '#2b5fd9', '#f2c230'], n: ['European Union', 'ইউরোপীয় ইউনিয়ন'], f: ['One customs union and a common tariff. Look up duty and rules on Access2Markets.', 'একটি কাস্টমস ইউনিয়ন ও অভিন্ন শুল্ক। Access2Markets-এ শুল্ক ও নিয়ম দেখুন।'], l: ['EU Access2Markets', 'https://trade.ec.europa.eu/access-to-markets/en/home'] },
   { c: 'US', col: ['#2b4a9d', '#f3f4f6', '#d63a3a'], n: ['United States', 'যুক্তরাষ্ট্র'], f: ['Duty comes from the HTS tariff. No federal VAT.', 'শুল্ক HTS ট্যারিফ থেকে। ফেডারেল ভ্যাট নেই।'], l: ['USITC HTS', 'https://hts.usitc.gov/'] },
   { c: 'CA', col: ['#d63a3a', '#f3f4f6', '#d63a3a'], n: ['Canada', 'কানাডা'], f: ['GST 5% federal. Duty value normally leaves out international freight.', 'ফেডারেল GST ৫%। শুল্ক মূল্যে সাধারণত আন্তর্জাতিক ফ্রেইট ধরা হয় না।'], l: ['CBSA importing goods', 'https://cbsa-asfc.gc.ca/import/guide-3-eng.html'] },
   { c: 'CN', col: ['#d63a3a', '#d63a3a', '#f2c230'], n: ['China', 'চীন'], f: ['Import VAT usually 13% (9% or 3% for some goods), on CIF value plus duty.', 'আমদানি ভ্যাট সাধারণত ১৩% (কিছু পণ্যে ৯% বা ৩%), CIF মূল্য ও শুল্কসহ।'], l: ['China Customs tariff query', 'https://online.customs.gov.cn/ociswebserver/pages/jckspsl/detail.html'] },
-  { c: 'BD', col: ['#14804a', '#14804a', '#d63a3a'], n: ['Bangladesh', 'বাংলাদেশ'], f: ['Landed cost preset in the calculator. Business needs import registration and a C&F agent.', 'ক্যালকুলেটরে ল্যান্ডেড কস্ট প্রিসেট আছে। ব্যবসার আমদানি নিবন্ধন ও C&F এজেন্ট লাগে।'], l: ['Bangladesh Customs', 'http://bangladeshcustoms.gov.bd/'] }
+  { c: 'BD', col: ['#14804a', '#14804a', '#d63a3a'], n: ['Bangladesh', 'বাংলাদেশ'], f: ['Landed cost preset in the calculator. Business needs import registration and a C&F agent.', 'ক্যালকুলেটরে ল্যান্ডেড কস্ট প্রিসেট আছে। ব্যবসার আমদানি নিবন্ধন ও C&F এজেন্ট লাগে।'], l: ['Bangladesh Customs', 'http://bangladeshcustoms.gov.bd/'] },
+  { c: 'MY', col: ['#2b4a9d', '#d63a3a', '#f2c230'], n: ['Malaysia', 'মালয়েশিয়া'], f: ['Landed cost preset in the calculator. Sales tax and duty set by JKDM.', 'ক্যালকুলেটরে ল্যান্ডেড কস্ট প্রিসেট আছে। সেলস ট্যাক্স ও শুল্ক JKDM ঠিক করে।'], l: ['Malaysia customs (MySST)', 'https://mysst.customs.gov.my/'] }
 ];
 function tabCountries(box) {
   const g = el('div', 'grid c2');
