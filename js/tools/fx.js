@@ -5,14 +5,14 @@ const FX = { data: null,
   name(c) { try { return new Intl.DisplayNames([LANG === 'bn' ? 'bn' : 'en'], { type: 'currency' }).of(c); } catch (e) { return c; } },
   conv(v, from, to) { const r = FX.data.rates; return v / r[from] * r[to]; } };
 (function () {
-const MAIN = ['USD', 'EUR', 'GBP', 'BDT', 'MYR', 'CNY', 'INR', 'PKR', 'AED', 'SAR', 'JPY', 'CAD', 'AUD', 'SGD', 'TRY', 'RUB', 'BRL', 'ZAR'];
+const MAIN = ['MYR', 'USD', 'SGD', 'CNY', 'EUR', 'GBP', 'BDT', 'INR', 'PKR', 'AED', 'SAR', 'JPY', 'CAD', 'AUD', 'TRY', 'RUB', 'BRL', 'ZAR'];
 registerTool({
   id: 'fx', icon: 'calculator',
   title: ['Currency Rates and Converter', 'মুদ্রার রেট ও কনভার্টার'],
   blurb: ['Indicative rates for about 150 world currencies, updated daily from a free source. Prices in your own currency.', 'প্রায় ১৫০টি বিশ্ব মুদ্রার ইঙ্গিতমূলক রেট, বিনামূল্যের উৎস থেকে প্রতিদিন হালনাগাদ।'],
   async render(root) {
     const D = await FX.load(); const codes = Object.keys(D.rates).sort();
-    const S = Object.assign({ amt: 100, from: 'USD', to: 'BDT' }, await store.get('fx_inputs', {})); const save = () => store.set('fx_inputs', S);
+    const S = Object.assign({ amt: 100, from: 'USD', to: 'MYR' }, await store.get('fx_inputs', {})); const save = () => store.set('fx_inputs', S);
     const wrap = el('div'); const card = el('div', 'card'); card.style.marginBottom = '12px';
     card.append(el('div', '', t('Rates as of ' + D.date + '. Indicative market-style rates, NOT bank or card rates and not for payments. Banks and money transfer services add their own margin and fees. Use for rough pricing only.', 'রেট ' + D.date + ' তারিখের। ইঙ্গিতমূলক বাজার-ধরনের রেট, ব্যাংক বা কার্ড রেট নয়, পেমেন্টের জন্য নয়। ব্যাংক ও মানি ট্রান্সফার সেবা নিজস্ব মার্জিন ও ফি যোগ করে। শুধু মোটামুটি দামের জন্য।')));
     wrap.append(card);

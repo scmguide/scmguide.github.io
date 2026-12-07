@@ -43,7 +43,7 @@ registerTool({
       const lb = document.createElementNS(NS, 'text'); lb.setAttribute('class', 'clbl'); lb.setAttribute('x', X(c)); lb.setAttribute('y', Y(c)); lb.textContent = c.name;
       gn.append(p, lb); svg.append(gn); paths[c.id] = p; nodes[c.id] = gn; });
     const CONT = { 'Asia': '#F3DFB9', 'Europe': '#CCE3D2', 'Africa': '#F2C9B4', 'North America': '#C9DCEC', 'South America': '#DAD4EC', 'Oceania': '#F2CDDA', 'Antarctica': '#E4E9EF', 'Seven seas (open ocean)': '#E4E9EF' };
-    const line = document.createElementNS(NS, 'line'); line.style.cssText = 'stroke:var(--accent,#14b8a6);stroke-width:3;stroke-dasharray:8 6;pointer-events:none'; svg.append(line);
+    const line = document.createElementNS(NS, 'line'); line.style.cssText = 'stroke:var(--accent,#e04a3f);stroke-width:3;stroke-dasharray:8 6;pointer-events:none'; svg.append(line);
     const zbar = el('div'); zbar.style.cssText = 'display:flex;gap:8px;align-items:center;margin:0 0 6px';
     const zout = el('span', 'm', ''); let zoom = 0; const ZW = [100, 150, 210];
     const applyZoom = () => { svg.style.width = ZW[zoom] + '%'; svg.classList.toggle('zoomed', zoom > 0); zout.textContent = ZW[zoom] + '%'; };
@@ -52,9 +52,9 @@ registerTool({
     zb('+', () => { zoom = Math.min(2, zoom + 1); applyZoom(); }, t('Zoom in - all country names show', 'জুম ইন - সব দেশের নাম দেখা যাবে'));
     mapBox.append(zbar);
     const mkBadge = fill => { const g = document.createElementNS(NS, 'g'); g.style.pointerEvents = 'none'; const r = document.createElementNS(NS, 'rect'); r.setAttribute('rx', 8); r.setAttribute('height', 36); r.style.fill = fill; const tx = document.createElementNS(NS, 'text'); tx.style.cssText = 'font:600 23px Inter,system-ui,sans-serif;fill:#fff'; tx.setAttribute('x', 12); tx.setAttribute('y', 25); g.append(r, tx); svg.append(g); return { g, r, tx }; };
-    const bF = mkBadge('#0f766e'), bT = mkBadge('#b45309');
+    const bF = mkBadge('#d32f26'), bT = mkBadge('#b45309');
     const setBadge = (bd, label, c, dy) => { const txt = label + ': ' + c.name; bd.tx.textContent = txt; const w = txt.length * 12.5 + 24; bd.r.setAttribute('width', w); let x = X(c) - w / 2, y = Y(c) + dy; x = Math.max(4, Math.min(1800 - w - 4, x)); y = Math.max(4, Math.min(800 - 42, y)); bd.g.setAttribute('transform', 'translate(' + x + ',' + y + ')'); };
-    function drawMap() { Object.keys(paths).forEach(k => { paths[k].style.fill = k === S.from ? '#14b8a6' : k === S.to ? '#f59e0b' : (CONT[BY[k].cont] || '#E4E9EF'); }); const a = BY[S.from], b = BY[S.to]; line.setAttribute('x1', X(a)); line.setAttribute('y1', Y(a)); line.setAttribute('x2', X(b)); line.setAttribute('y2', Y(b)); line.style.display = a === b ? 'none' : ''; setBadge(bF, t('From', 'থেকে'), a, -54); setBadge(bT, t('To', 'গন্তব্য'), b, 18); }
+    function drawMap() { Object.keys(paths).forEach(k => { paths[k].style.fill = k === S.from ? '#e04a3f' : k === S.to ? '#f59e0b' : (CONT[BY[k].cont] || '#E4E9EF'); }); const a = BY[S.from], b = BY[S.to]; line.setAttribute('x1', X(a)); line.setAttribute('y1', Y(a)); line.setAttribute('x2', X(b)); line.setAttribute('y2', Y(b)); line.style.display = a === b ? 'none' : ''; setBadge(bF, t('From', 'থেকে'), a, -54); setBadge(bT, t('To', 'গন্তব্য'), b, 18); }
     const out = el('div'); wrap.append(out);
     const adv = el('details', 'card'); adv.style.marginTop = '12px'; adv.append(el('summary', '', t('Rate assumptions (ours, editable)', 'রেটের ধারণা (আমাদের, সম্পাদনযোগ্য)')));
     const ag = el('div', 'frow c3'); ag.style.marginTop = '8px';

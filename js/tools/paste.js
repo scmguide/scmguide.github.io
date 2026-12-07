@@ -33,7 +33,7 @@ function setField(root, r) {
 }
 function build(root, anchor) {
   const box = document.createElement('section'); box.id = 'pasteBox'; box.className = 'notebox'; box.style.margin = '0 0 14px';
-  box.innerHTML = '<label for="pasteIn" style="margin-top:0">Paste notes, an invoice or a packing list (optional)</label><textarea id="pasteIn" rows="3" style="width:100%" placeholder="Example: 100 cartons, 50x40x30 cm, 12 kg per carton, qty 1000 pcs, unit price $5, FOB, freight $2500, from China to Bangladesh"></textarea><div style="margin-top:8px"><button type="button" class="btn p" id="pasteGo">Read text</button> <span class="m">Read on your device only. Nothing is uploaded. You review before anything is filled. Works on typed or pasted text, not photos or scanned pages.</span></div><div id="pasteOut" aria-live="polite"></div>';
+  box.innerHTML = '<label for="pasteIn" style="margin-top:0">Paste notes, an invoice or a packing list (optional)</label><textarea id="pasteIn" rows="3" style="width:100%" placeholder="Example: 100 cartons, 50x40x30 cm, 12 kg per carton, qty 1000 pcs, unit price $5, FOB, freight $2500, from China to Port Klang, Malaysia"></textarea><div style="margin-top:8px"><button type="button" class="btn p" id="pasteGo">Read text</button> <span class="m">Read on your device only. Nothing is uploaded. You review before anything is filled. Works on typed or pasted text, not photos or scanned pages.</span></div><div id="pasteOut" aria-live="polite"></div>';
   anchor.before(box);
   const ta = box.querySelector('#pasteIn'), out = box.querySelector('#pasteOut');
   const go = () => {

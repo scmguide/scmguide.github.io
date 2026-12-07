@@ -13,10 +13,10 @@ const CATS = [
       ['quote-cost-comparison.xlsx', 'Quote Cost Comparison', 'Compare quotes on landed cost per unit and total.', 'Cheapest quote highlighted, gap to cheapest']] },
   { id: 'demand', n: 'Demand Planning', bn: 'চাহিদা পরিকল্পনা', c: '#7A4FA3', d: 'Forecast demand, check accuracy, plan for seasons.', bd: 'চাহিদার পূর্বাভাস, নির্ভুলতা যাচাই, মৌসুমি পরিকল্পনা।', files: [] },
   { id: 'inventory', n: 'Inventory Management', bn: 'ইনভেন্টরি ব্যবস্থাপনা', c: '#8A5300', d: 'Stock levels, safety stock, reorder points, ageing.', bd: 'স্টকের মাত্রা, সেফটি স্টক, রিঅর্ডার পয়েন্ট, বয়স।', files: [] },
-  { id: 'logistics', n: 'Logistics and Distribution', bn: 'লজিস্টিকস ও বিতরণ', c: '#147D78', d: 'Shipments, transport cost, delivery performance.', bd: 'চালান, পরিবহন খরচ, ডেলিভারি পারফরম্যান্স।', files: [] },
+  { id: 'logistics', n: 'Logistics and Distribution', bn: 'লজিস্টিকস ও বিতরণ', c: '#d32f26', d: 'Shipments, transport cost, delivery performance.', bd: 'চালান, পরিবহন খরচ, ডেলিভারি পারফরম্যান্স।', files: [] },
   { id: 'warehouse', n: 'Warehouse Operations', bn: 'গুদাম পরিচালনা', c: '#2E7D32', d: 'Layout, picking, space use, cycle counts.', bd: 'লেআউট, পিকিং, জায়গার ব্যবহার, সাইকেল কাউন্ট।', files: [] },
   { id: 'supplierperf', n: 'Supplier Performance', bn: 'সরবরাহকারীর পারফরম্যান্স', c: '#B3261E', d: 'Scorecards, service levels, risk, lead times.', bd: 'স্কোরকার্ড, সার্ভিস লেভেল, ঝুঁকি, লিড টাইম।', files: [] },
-  { id: 'control', n: 'Control Tower', bn: 'কন্ট্রোল টাওয়ার', c: '#12263A', d: 'End-to-end visibility, exceptions, disruption impact.', bd: 'শুরু থেকে শেষ দৃশ্যমানতা, ব্যতিক্রম, বিঘ্নের প্রভাব।', files: [] }
+  { id: 'control', n: 'Control Tower', bn: 'কন্ট্রোল টাওয়ার', c: '#8e1b16', d: 'End-to-end visibility, exceptions, disruption impact.', bd: 'শুরু থেকে শেষ দৃশ্যমানতা, ব্যতিক্রম, বিঘ্নের প্রভাব।', files: [] }
 ];
 window.TEMPLATE_LIB = CATS;
 
@@ -26,7 +26,7 @@ function diagram(onPick) {
   s.setAttribute('class', 'ecomap');
   [190, 130].forEach((r, i) => sv('circle', { cx, cy, r, fill: 'none', stroke: 'currentColor', 'stroke-opacity': i ? .12 : .2, 'stroke-dasharray': i ? '' : '5 6' }, s));
   const mid = sv('g', {}, s);
-  sv('circle', { cx, cy, r: 62, fill: '#12263A', class: 'ctmid' }, mid);
+  sv('circle', { cx, cy, r: 62, fill: '#8e1b16', class: 'ctmid' }, mid);
   [['Your', -8], ['supply', 8], ['chain', 24]].forEach(([tx, dy]) => { const t = sv('text', { x: cx, y: cy + dy, 'text-anchor': 'middle', fill: '#fff', 'font-size': 15, 'font-weight': 600 }, mid); t.textContent = tx; });
   CATS.forEach((k, i) => {
     const a = -Math.PI / 2 + i * 2 * Math.PI / CATS.length, x = cx + 190 * Math.cos(a), y = cy + 190 * Math.sin(a);

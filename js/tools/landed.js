@@ -1,4 +1,4 @@
-/* Landed cost calculator - editable lines, country presets (BD/MY first), CSV + print.
+/* Landed cost calculator - editable lines, country presets (MY first, then BD), CSV + print.
    Rates are typical public rates with sources in notes; every line is user-editable. */
 'use strict';
 (function () {
@@ -24,12 +24,14 @@ WORLD_DEST.forEach(([id, nm]) => { DEST[id] = { name: nm, vatLabel: 'VAT / GST',
 /* Sourced country layer (js/data/countrytax.js): only rates found on an official page on the read date. Everything else starts blank. */
 const CT = window.COUNTRYTAX || {}; const CT_KEY = {};
 WORLD_C.forEach(c => { if (c[7]) CT_KEY[c[7]] = DEST[c[7]] ? c[7] : c[0]; });
-Object.keys(DEST).forEach(k => { if (k !== 'BD') { DEST[k].vat = ''; DEST[k].ct = null; } });
+Object.keys(DEST).forEach(k => { if (k !== 'BD' && k !== 'MY') { DEST[k].vat = ''; DEST[k].ct = null; } });
 Object.entries(CT).forEach(([iso, d]) => { const k = CT_KEY[iso] || iso; const D = DEST[k]; if (!D) return; D.ct = d; if (d.vat) { D.vat = d.vat.rate; D.vatLabel = d.vatLabel || D.vatLabel; } });
 const BD_DEFAULTS = { duty: 10, rd: 0, sd: 0, ait: 5, excise: 0, sws: '' };
+const MY_DEFAULTS = { duty: 5, rd: 0, sd: 0, ait: 0, excise: 0, sws: '' };
 const BLANK_DEFAULTS = { duty: '', rd: '', sd: '', ait: '', excise: '', sws: '' };
 function statusPanel(destKey) {
   const D = DEST[destKey], box = el('div', 'notebox');
+  if (destKey === 'MY') { box.append(el('b', '', t('Malaysia: sample defaults, NOT official rates. ', 'মালয়েশিয়া: নমুনা ডিফল্ট, সরকারি হার নয়। ')), document.createTextNode(t('Import duty 5% is an example input; sales tax 10% is the standard rate and 5% applies to listed goods. Check the HS code in the Royal Malaysian Customs HS Explorer and confirm the rates there. Official procedure pages are on the Country Resources page.', 'আমদানি শুল্ক ৫% উদাহরণ মাত্র; বিক্রয় কর স্ট্যান্ডার্ড হার ১০%, তালিকাভুক্ত পণ্যে ৫%। Royal Malaysian Customs-এর HS Explorer-এ HS কোড দেখে হার নিশ্চিত করুন। অফিসিয়াল ধাপ Country Resources পেজে আছে।'))); return box; }
   if (destKey === 'BD') { box.append(el('b', '', t('Bangladesh: sample defaults, NOT official rates. ', 'বাংলাদেশ: নমুনা ডিফল্ট, সরকারি হার নয়। ')), document.createTextNode(t('Duty 10%, VAT 15%, AIT 5% are example inputs. Check the current NBR / Bangladesh Customs tariff for your HS code. Official procedure pages are on the Country Resources page.', 'শুল্ক ১০%, ভ্যাট ১৫%, AIT ৫% উদাহরণ মাত্র। আপনার HS কোডের জন্য বর্তমান NBR / কাস্টমস ট্যারিফ দেখুন।'))); return box; }
   const d = D.ct;
   if (!d) { box.append(el('b', '', t('No official data held for ' + D.name + '. ', D.name + '-এর জন্য সরকারি তথ্য নেই। ')), document.createTextNode(t('Enter the duty and VAT/GST rates from the destination customs authority. Fields start blank on purpose; blank counts as 0.', 'গন্তব্য দেশের কাস্টমস কর্তৃপক্ষ থেকে শুল্ক ও ভ্যাট/GST হার দিন। ঘরগুলো ইচ্ছাকৃতভাবে ফাঁকা; ফাঁকা মানে ০।'))); return box; }
@@ -97,12 +99,12 @@ registerTool({
   blurb:['Full cost to your door: price, freight, insurance, duty, VAT, clearance. Every line editable.','দরজা পর্যন্ত পুরো খরচ: দাম, ফ্রেইট, বীমা, শুল্ক, ভ্যাট, ক্লিয়ারেন্স। প্রতিটি লাইন সম্পাদনাযোগ্য।'],
   async render(root){
     const saved = await store.get('landed_inputs', null);
-    const S = Object.assign({ product:'Example product', originCountry:'China', originPort:'', destPort:'', dest:'BD', incoterm:'FOB', mode:'sea-fcl', qty:1000, price:5, cartons:100, l:50, w:40, h:30, kg:12, containers:1, rate:2500, originCost:0, insPct:0.3, duty:10, excise:0, rd:0, sd:0, sws:10, xduty:0, ait:5, vat:15, thc:300, broker:150, inland:400, otherCost:0, fx:'' }, saved||{});
+    const S = Object.assign({ product:'Example product', originCountry:'China', originPort:'', destPort:'', dest:'MY', destPort:'Port Klang', incoterm:'FOB', mode:'sea-fcl', qty:1000, price:5, cartons:100, l:50, w:40, h:30, kg:12, containers:1, rate:2500, originCost:0, insPct:0.3, duty:5, excise:0, rd:0, sd:0, sws:'', xduty:0, ait:0, vat:10, thc:300, broker:150, inland:400, otherCost:0, fx:'' }, saved||{});
     let OVER = {}, CUSTOM = await store.get('landed_custom', []);
     const FIELDS = [
       ['product',()=>t('Product name','পণ্যের নাম'),'t'],
       ['originCountry',()=>t('Origin country','উৎস দেশ'),'sel',WORLD_C.map(c=>[c[1],c[1]])],['originPort',()=>t('Origin port / airport (optional label)','উৎস বন্দর / বিমানবন্দর (ঐচ্ছিক)'),'t'],
-      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['BD','Bangladesh - বাংলাদেশ'],['MY','Malaysia - মালয়েশিয়া'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]].concat(WORLD_DEST.map(x=>[x[0],x[1]+(DEST[x[0]].ct?'':' ('+t('own rates','নিজের হার')+')')]))],
+      ['dest',()=>t('Destination','গন্তব্য'),'sel',[['MY','Malaysia - মালয়েশিয়া'],['BD','Bangladesh - বাংলাদেশ'],['EU','European Union (other)'],['IT','Italy - Italia'],['CA','Canada'],['CN','China'],['GB','United Kingdom'],['SG','Singapore'],['AE','UAE'],['IN','India'],['US','United States'],['XX',t('Other country','অন্য দেশ')]].concat(WORLD_DEST.map(x=>[x[0],x[1]+(DEST[x[0]].ct?'':' ('+t('own rates','নিজের হার')+')')]))],
       ['destPort',()=>t('Destination port / airport (optional label)','গন্তব্য বন্দর / বিমানবন্দর (ঐচ্ছিক)'),'t'],
       ['incoterm',()=>'Incoterm','sel',Object.keys(LC_INCOTERMS).map(x=>[x,x])],
       ['mode',()=>t('Transport mode','পরিবহন মাধ্যম'),'sel',[['sea-fcl',t('Sea - full container (FCL)','সমুদ্র - পুরো কন্টেইনার (FCL)')],['sea-lcl',t('Sea - shared (LCL)','সমুদ্র - শেয়ারড (LCL)')],['air',t('Air freight','এয়ার ফ্রেইট')],['road',t('Road / courier (per kg)','রোড / কুরিয়ার (কেজি প্রতি)')]]],
@@ -139,7 +141,7 @@ registerTool({
       if (type==='sel'){ inp = el('select'); opts.forEach(([v,n])=>{ const o=el('option','',n); o.value=v; inp.append(o); }); }
       else { inp = el('input'); if(type!=='t') inp.inputMode='decimal'; }
       inp.value = S[k];
-      inp.oninput = inp.onchange = ()=>{ S[k]=inp.value; if(k==='dest'){ S.vat=DEST[S.dest].vat; Object.assign(S, S.dest==='BD'?BD_DEFAULTS:BLANK_DEFAULTS); OVER={}; ['vat','duty','rd','sd','ait','excise','sws'].forEach(f=>{ const x=grid.querySelector('[data-k='+f+']'); if(x) x.value=S[f]; }); } persist(); showHide(); recalc(); };
+      inp.oninput = inp.onchange = ()=>{ S[k]=inp.value; if(k==='dest'){ S.vat=DEST[S.dest].vat; Object.assign(S, S.dest==='BD'?BD_DEFAULTS:S.dest==='MY'?MY_DEFAULTS:BLANK_DEFAULTS); OVER={}; ['vat','duty','rd','sd','ait','excise','sws'].forEach(f=>{ const x=grid.querySelector('[data-k='+f+']'); if(x) x.value=S[f]; }); } persist(); showHide(); recalc(); };
       inp.dataset.k = k; inp.id = 'lc_' + k; lab.htmlFor = inp.id; w.append(lab, inp); grid.append(w);
     });
     function showHide(){ grid.childNodes.forEach(w=>{ if(!w.dataset||!w.dataset.only) return; w.hidden = w.dataset.only!==S.dest; }); }
@@ -190,7 +192,8 @@ registerTool({
     const prB=el('button','btn g',t('Print / save PDF','প্রিন্ট / PDF সেভ')); prB.onclick=()=>window.print();
     const clrB=el('button','btn g',t('Reset edits','এডিট রিসেট')); clrB.onclick=async()=>{ OVER={}; CUSTOM=[]; await store.set('landed_custom',[]); recalc(); };
     const idB=el('button','btn g',t('Preset: Indonesia to Bangladesh','প্রিসেট: ইন্দোনেশিয়া থেকে বাংলাদেশ')); idB.onclick=()=>{ S.originCountry='Indonesia'; S.dest='BD'; S.vat=DEST.BD.vat; OVER={}; persist(); location.reload(); };
-    btns.append(idB,addB,csvB,prB,clrB);
+    const myB=el('button','btn g',t('Preset: China to Malaysia (Port Klang)','প্রিসেট: চীন থেকে মালয়েশিয়া (পোর্ট ক্লাং)')); myB.onclick=()=>{ S.originCountry='China'; S.dest='MY'; S.destPort='Port Klang'; S.vat=DEST.MY.vat; Object.assign(S,MY_DEFAULTS); OVER={}; persist(); location.reload(); };
+    btns.append(myB,idB,addB,clrB);
     wrap.append(note,grid,btns,linesBox,totalBox,el('div','footer-note',DISCLAIMER()));
     root.append(wrap);
     showHide(); recalc();

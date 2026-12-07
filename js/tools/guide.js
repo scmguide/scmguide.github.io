@@ -4,7 +4,7 @@
 registerTool({
   id:'guide', icon:'book',
   title:['Guides & FAQ','গাইড ও FAQ'],
-  blurb:['Bangladesh and Malaysia import walkthroughs, how clearance works, and answers to common questions.','বাংলাদেশ ও মালয়েশিয়া আমদানি গাইড, ক্লিয়ারেন্স কীভাবে হয়, এবং সাধারণ প্রশ্নের উত্তর।'],
+  blurb:['Malaysia and Bangladesh import walkthroughs, how clearance works, and answers to common questions.','বাংলাদেশ ও মালয়েশিয়া আমদানি গাইড, ক্লিয়ারেন্স কীভাবে হয়, এবং সাধারণ প্রশ্নের উত্তর।'],
   async render(root){
     const wrap=el('div');
     const tabs=el('div','tabs');
