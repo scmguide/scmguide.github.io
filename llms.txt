@@ -23,7 +23,8 @@ Calculators run in the browser and send no inputs anywhere. The optional Ask pag
 - [Freight cost estimator](https://scmguide.github.io/#/freight): Cost per container, CBM or kg from your own rates
 - [Reorder point](https://scmguide.github.io/#/reorder): Demand x lead time + safety stock
 - [Glossary](https://scmguide.github.io/#/glossary): Supply chain terms in English and Bangla
-- [Country resources](https://scmguide.github.io/#/country): Sourced import notes, starting with Bangladesh
+- [Import process: Malaysia](https://scmguide.github.io/trade-docs/import-process-malaysia.html): Customs declaration steps with the document at each step, from Royal Malaysian Customs
+- [Country resources](https://scmguide.github.io/#/country): Sourced import notes, Malaysia first, then Bangladesh
 - [Import and export checklists](https://scmguide.github.io/#/checklist): Typical documents and steps
 
 ## AI prompt library

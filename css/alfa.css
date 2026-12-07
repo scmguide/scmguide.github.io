@@ -45,3 +45,7 @@ a{color:#b3241d}
 .portband .pinfo{background:#2b1b1c}
 .portband .pdot{fill:#ff6b60}.portband .pping{stroke:#ff6b60}
 #resBar .pill{background:#d32f26!important;color:#fff!important;border-color:#d32f26!important}#resBar b{color:#b3241d}
+.tbl th{border-bottom:1px solid var(--line)!important}
+[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3,[data-theme="dark"] label,[data-theme="dark"] .lrow b,[data-theme="dark"] .feat b,[data-theme="dark"] .tcard b,[data-theme="dark"] .tpltx b,[data-theme="dark"] .catcard b,[data-theme="dark"] .btn.g{color:#ff9a90}
+[data-theme="dark"] .hero4 h1,[data-theme="dark"] .hero4 h2,[data-theme="dark"] .method h2,[data-theme="dark"] .method h3,[data-theme="dark"] .portband h2,[data-theme="dark"] .portband h3,[data-theme="dark"] .hero2 h1,[data-theme="dark"] .hero2 h2{color:#fff}
+[data-theme="dark"] .tbl th{border-bottom-color:#4a2826!important}

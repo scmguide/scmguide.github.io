@@ -19,7 +19,7 @@ registerTool({
   title: ['World Route Cost Estimator', 'বিশ্ব রুট খরচ অনুমান'],
   blurb: ['Pick any country to any country and get an editable cost and time estimate by sea, air, rail and road.', 'যেকোনো দেশ থেকে যেকোনো দেশ বেছে সমুদ্র, আকাশ, রেল ও সড়কে সম্পাদনযোগ্য খরচ ও সময়ের অনুমান।'],
   async render(root) {
-    const S = Object.assign({ from: 'CHN', to: 'BGD', kg: 5000, cbm: 20, usd: 'USD', fSea: 1.6, fAir: 1.05, fLand: 1.3, fclBase: 700, fclKm: 0.12, lclBase: 40, lclKm: 0.006, airBase: 1.2, airKm: 0.0005, roadBase: 0.02, roadKm: 0.00008, railBase: 0.015, railKm: 0.00005, airDiv: 167, landDiv: 333 }, await store.get('route_inputs', {}));
+    const S = Object.assign({ from: 'CHN', to: 'MYS', kg: 5000, cbm: 20, usd: 'USD', fSea: 1.6, fAir: 1.05, fLand: 1.3, fclBase: 700, fclKm: 0.12, lclBase: 40, lclKm: 0.006, airBase: 1.2, airKm: 0.0005, roadBase: 0.02, roadKm: 0.00008, railBase: 0.015, railKm: 0.00005, airDiv: 167, landDiv: 333 }, await store.get('route_inputs', {}));
     const save = () => store.set('route_inputs', S);
     const wrap = el('div'); await FX.load();
     const warn = el('div', 'card'); warn.style.marginBottom = '12px';
