@@ -21,12 +21,22 @@ const P = [
    ['Proof of delivery with signature, costing and margins per lane','স্বাক্ষরসহ ডেলিভারি প্রমাণ, লেন অনুযায়ী খরচ ও মার্জিন'],
    ['Compliance alerts, maintenance, fuel and KPI reports','কমপ্লায়েন্স সতর্কতা, মেইনটেন্যান্স, ফুয়েল ও KPI রিপোর্ট']
   ]
+ },
+ {
+  id:'ctl', name:'ASEANexus Control Tower', tag:['Cross-border e-commerce fulfilment: OMS, WMS, TMS and DDP duty engine in one system','সীমান্তপারের ই-কমার্স ফুলফিলমেন্ট: OMS, WMS, TMS ও DDP ডিউটি ইঞ্জিন এক সিস্টেমে'],
+  live:'aseanexus/',
+  feats:[
+   ['Control tower: KPIs, alerts, live feed, linehaul lane map','কন্ট্রোল টাওয়ার: KPI, অ্যালার্ট, লাইভ ফিড, লাইনহল লেন ম্যাপ'],
+   ['Orders (OMS), warehouse (WMS), transport (TMS), parcel tracking','অর্ডার (OMS), ওয়্যারহাউস (WMS), ট্রান্সপোর্ট (TMS), পার্সেল ট্র্যাকিং'],
+   ['DDP duty and tax engine for ASEAN-6 with editable HS-code rates','ASEAN-6 এর জন্য DDP ডিউটি ও ট্যাক্স ইঞ্জিন, এডিটযোগ্য HS-কোড রেট'],
+   ['Fictional company and sample data, clearly labelled. Data stays in your browser','কাল্পনিক কোম্পানি ও স্যাম্পল ডেটা, স্পষ্ট চিহ্নিত। ডেটা আপনার ব্রাউজারেই থাকে']
+  ]
  }
 ];
 registerTool({
   id:'practice', icon:'layers',
-  title:['Practice lab: ERP & TMS','প্র্যাকটিস ল্যাব: ERP ও TMS'],
-  blurb:['Two complete business systems. Click Open to use each one live in its own tab.','দুটি সম্পূর্ণ বিজনেস সিস্টেম। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
+  title:['Practice lab: ERP, TMS & Control Tower','প্র্যাকটিস ল্যাব: ERP ও TMS'],
+  blurb:['Three complete business systems. Click Open to use each one live in its own tab.','দুটি সম্পূর্ণ বিজনেস সিস্টেম। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
   async render(root){
     const wrap=el('div');
     wrap.append(el('div','notebox',t('Both systems run free, with no sign-up. Open them to practise live. All data inside is fictional sample data, clearly labelled.','দুটি সিস্টেমই ফ্রি, সাইন-আপ ছাড়াই চলে। লাইভ প্র্যাকটিসের জন্য Open চাপুন। ভেতরের সব ডেটা স্পষ্টভাবে চিহ্নিত কাল্পনিক স্যাম্পল ডেটা।')));
