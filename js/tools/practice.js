@@ -41,12 +41,22 @@ const P = [
    ['LNG shipment scheduling demo: run a plant for 60 days','LNG চালান শিডিউলিং ডেমো: ৬০ দিন প্ল্যান্ট চালান'],
    ['Fictional sample data, clearly labelled','কাল্পনিক স্যাম্পল ডেটা, স্পষ্ট চিহ্নিত']
   ]
+ },
+ {
+  id:'wms', name:'Simpanex WMS', tag:['Warehouse management: run a full DC from receiving to shipping','ওয়্যারহাউস ম্যানেজমেন্ট: রিসিভিং থেকে শিপিং - পুরো ডিসি চালান'],
+  live:'simpanex/',
+  feats:[
+   ['ASN receiving, putaway to bins, lot & serial tracking','ASN রিসিভিং, বিনে পুটঅ্যাওয়ে, লট ও সিরিয়াল ট্র্যাকিং'],
+   ['Waves, FEFO picking, pack bench and carrier shipping','ওয়েভ, FEFO পিকিং, প্যাক বেঞ্চ ও ক্যারিয়ার শিপিং'],
+   ['Cycle counts, transfers, returns, live floor map, KPI dashboard','সাইকেল কাউন্ট, ট্রান্সফার, রিটার্ন, লাইভ ফ্লোর ম্যাপ, KPI ড্যাশবোর্ড'],
+   ['Fictional Malaysian DC (Shah Alam) - simulated live activity','কাল্পনিক মালয়েশিয়ান ডিসি (শাহ আলম) - সিমুলেটেড লাইভ কার্যক্রম']
+  ]
  }
 ];
 registerTool({
   id:'practice', icon:'layers',
   title:['Practice lab: ERP, TMS & more','প্র্যাকটিস ল্যাব: ERP, TMS ও আরও'],
-  blurb:['Four complete practice apps. Click Open to use each one live in its own tab.','চারটি সম্পূর্ণ প্র্যাকটিস অ্যাপ। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
+  blurb:['Five complete practice apps. Click Open to use each one live in its own tab.','পাঁচটি সম্পূর্ণ প্র্যাকটিস অ্যাপ। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
   async render(root){
     const wrap=el('div');
     wrap.append(el('div','notebox',t('All systems run free, with no sign-up. Open them to practise live. All data inside is fictional sample data, clearly labelled.','সব সিস্টেমই ফ্রি, সাইন-আপ ছাড়াই চলে। লাইভ প্র্যাকটিসের জন্য Open চাপুন। ভেতরের সব ডেটা স্পষ্টভাবে চিহ্নিত কাল্পনিক স্যাম্পল ডেটা।')));
