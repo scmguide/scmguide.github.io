@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LNG Shipment Scheduling Demo | Global SCM Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Interactive LNG shipment scheduling demo: run a small liquefaction plant for 60 days, schedule carriers against a filling tank, and see what idle ships and curtailed production cost. Free, with a Malaysian setting.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/oil-gas/lng-scheduler.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="website"><meta property="og:title" content="LNG shipment scheduling demo"><meta property="og:description" content="Keep the tank between empty and full for 60 days by scheduling ships. See what idle carriers and lost production cost. Free, no sign-up."><meta property="og:url" content="https://scmguide.github.io/oil-gas/lng-scheduler.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:site_name" content="Global Supply Chain Management Guide">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "LNG shipment scheduling demo", "description": "A 60-day simulation of an LNG liquefaction plant: schedule carriers against tank level and see the cost of idle ships and curtailed production.", "url": "https://scmguide.github.io/oil-gas/lng-scheduler.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}, "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/", "sameAs": ["https://www.linkedin.com/company/global-supply-chain-guide/"]}, "datePublished": "2026-12-09", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Oil and gas tools", "item": "https://scmguide.github.io/oil-gas/"}, {"@type": "ListItem", "position": 3, "name": "LNG shipment scheduling demo", "item": "https://scmguide.github.io/oil-gas/lng-scheduler.html"}]}]}</script>
+<link rel="stylesheet" href="/oil-gas/og.css">
+</head>
+<body>
+<header class="site"><a href="/">Global Supply Chain Management Guide</a><a href="/oil-gas/">Oil &amp; Gas tools</a><a href="/guide/oil-gas-supply-chain.html">Chapter 18</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<div class="wrap">
+<div class="band">
+<div class="crumb"><a href="/oil-gas/">Oil &amp; gas tools</a></div>
+<h1>LNG shipment scheduling demo</h1>
+<p>A liquefaction plant never stops, but its storage tank is small. Ships must arrive just in time: too early and the carrier sits idle at real money per day, too late and the tank fills and production is curtailed. Run a small fictional plant, inspired by the Bintulu LNG complex, for 60 days and try to do better.</p>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">Your plant</h2>
+<div class="kpi" style="margin-top:6px">
+<div><b>160,000 m&sup3;</b><span>tank capacity</span></div>
+<div><b>8,000 m&sup3;/day</b><span>continuous LNG production</span></div>
+<div><b>65,000 m&sup3;</b><span>per cargo (one ship)</span></div>
+<div><b>60 days</b><span>planning horizon</span></div>
+</div>
+<p class="hint">The tank starts at 40,000 m&sup3;. Production adds every day; when the tank hits capacity, the excess is curtailed (lost production). A ship loads only a full cargo: if the tank holds less than 65,000 m&sup3; when it arrives, the ship waits and counts idle days. Pick arrival days for up to seven ships, then run. (A cargo builds about every 8 days; count how many ships 60 days really needs.)</p>
+<div class="frow" id="ships"></div>
+<button type="button" id="run">Run the 60 days</button>
+<button type="button" class="ghost" id="good">Show me a good schedule</button>
+</div>
+
+<div id="out"></div>
+
+<h2>What this teaches</h2>
+<p>Midstream is a business of capacity: trains, tanks and carriers are scheduled together so a cargo is ready when the ship arrives, because an idle LNG carrier or a full tank with no ship both cost real money. Real planners do this through an <b>Annual Delivery Plan (ADP)</b>: every cargo for the year is assigned a loading window months ahead, then adjusted as ships, weather and buyers change. This demo is the same puzzle at pocket size. Notice the trade-off: schedule ships early and you pay idle days; schedule them late and you lose production you can never sell twice.</p>
+<p class="meta">Fictional plant, simplified rules, teaching numbers. Real plants manage boil-off, ship compatibility, berth windows and contract terms on top of this.</p>
+</div>
+<footer class="site"><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. Results are estimates for learning.</p></footer>
+<script src="/oil-gas/lng-scheduler.js"></script>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
