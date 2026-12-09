@@ -79,3 +79,5 @@ tr:hover td{background:#fafcff}.tw{overflow:auto;border:1px solid var(--line);bo
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{grid-row:auto;flex-direction:row;overflow-x:auto;padding:6px}.brand{padding:0 8px}.nav{display:flex}.nav h6,.sidefoot{display:none}.nav a{white-space:nowrap}.g4,.g6{grid-template-columns:1fr 1fr}.search input{width:140px}.top{flex-wrap:wrap}.main{padding:14px}}
 @media print{.side,.top,.banner,.noprint{display:none!important}.app{display:block}.main{padding:0}body{background:#fff}}
 @media print{body.printing .main{display:none}body.printing .modal{box-shadow:none}body.printing .modalbg{position:static;background:#fff;padding:0}body.printing .modal header,body.printing .modal footer{display:none}}
+
+.sidefoot .mirror{color:#ffcf70;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:10px}

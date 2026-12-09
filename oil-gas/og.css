@@ -101,3 +101,5 @@ svg text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .warnline{color:var(--warn);font-weight:700}
 .small{font-size:13.5px}
 #parts{min-width:820px}
+
+p.mirror{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b45309;margin:0 0 6px}

@@ -3,7 +3,7 @@
 (function () {
 const P = [
  {
-  id:'erp', name:'Ordinexa ERP', tag:['Group business suite for multiple companies','একাধিক কোম্পানির গ্রুপ বিজনেস স্যুট'],
+  id:'erp', name:'SAP S/4HANA-style ERP', code:'Ordinexa', tag:['Mirrors SAP S/4HANA, the ERP suite large groups run finance, sales, purchasing, inventory, manufacturing and HR on - the same end-to-end flow here.','SAP S/4HANA-এর মিরর - বড় গ্রুপগুলো যে ERP স্যুটে ফাইন্যান্স, বিক্রয়, ক্রয়, ইনভেন্টরি, উৎপাদন ও HR চালায় - এখানে একই পুরো ফ্লো।'],
   live:'https://ordinexa.github.io/', 
   feats:[
    ['Group ERP: 4 companies (EUR, MYR, BDT, USD) across 5 product lines','গ্রুপ ERP: ৫টি প্রোডাক্ট লাইনে ৪টি কোম্পানি (EUR, MYR, BDT, USD)'],
@@ -13,7 +13,7 @@ const P = [
   ]
  },
  {
-  id:'tms', name:'Kargolane TMS', tag:['Transport management for a 1,000-vehicle fleet','১,০০০ গাড়ির ফ্লিটের ট্রান্সপোর্ট ম্যানেজমেন্ট'],
+  id:'tms', name:'SAP TM / Oracle OTM-style TMS', code:'Kargolane', tag:['Mirrors SAP TM and Oracle OTM, the systems large fleets use to plan, dispatch, track and cost transport.','SAP TM ও Oracle OTM-এর মিরর - বড় ফ্লিটগুলো যে সিস্টেমে পরিবহন পরিকল্পনা, ডিসপ্যাচ, ট্র্যাকিং ও খরচ করে।'],
   live:'https://kargolane.github.io/', 
   feats:[
    ['1,000 vehicles, 940 drivers, 8 depots: orders, dispatch, trips','১,০০০ গাড়ি, ৯৪০ ড্রাইভার, ৮ ডিপো: অর্ডার, ডিসপ্যাচ, ট্রিপ'],
@@ -23,7 +23,7 @@ const P = [
   ]
  },
  {
-  id:'ctl', name:'ASEANexus Control Tower', tag:['Cross-border e-commerce fulfilment: OMS, WMS, TMS and DDP duty engine in one system','সীমান্তপারের ই-কমার্স ফুলফিলমেন্ট: OMS, WMS, TMS ও DDP ডিউটি ইঞ্জিন এক সিস্টেমে'],
+  id:'ctl', name:'Kinaxis-style control tower', code:'ASEANexus', tag:['Mirrors Kinaxis RapidResponse-style control towers: one live view of orders, stock and shipments across a network.','Kinaxis RapidResponse-ধাঁচের কন্ট্রোল টাওয়ারের মিরর: পুরো নেটওয়ার্কের অর্ডার, স্টক ও চালানের এক লাইভ ভিউ।'],
   live:'aseanexus/',
   feats:[
    ['Control tower: KPIs, alerts, live feed, linehaul lane map','কন্ট্রোল টাওয়ার: KPI, অ্যালার্ট, লাইভ ফিড, লাইনহল লেন ম্যাপ'],
@@ -33,7 +33,7 @@ const P = [
   ]
  },
  {
-  id:'og', name:'Oil & Gas tools', tag:['Five practice tools for oil and gas supply chains, with Malaysian examples','মালয়েশিয়ার উদাহরণসহ অয়েল ও গ্যাস সাপ্লাই চেইনের পাঁচটি প্র্যাকটিস টুল'],
+  id:'og', name:'AspenTech / Quintiq-style O&G planning', code:'Oil & Gas tools', tag:['Mirrors AspenTech and DELMIA Quintiq, the planning standards in oil and gas - five tools with Malaysian examples.','AspenTech ও DELMIA Quintiq-এর মিরর - তেল ও গ্যাসে পরিকল্পনার মান - মালয়েশিয়ান উদাহরণসহ পাঁচটি টুল।'],
   live:'oil-gas/',
   feats:[
    ['Long-lead back-scheduler and critical spares calculator (ABC + VED)','লং-লিড ব্যাক-শিডিউলার ও ক্রিটিক্যাল স্পেয়ার্স ক্যালকুলেটর (ABC + VED)'],
@@ -43,7 +43,7 @@ const P = [
   ]
  },
  {
-  id:'wms', name:'Simpanex WMS', tag:['Warehouse management: run a full DC from receiving to shipping','ওয়্যারহাউস ম্যানেজমেন্ট: রিসিভিং থেকে শিপিং - পুরো ডিসি চালান'],
+  id:'wms', name:'Manhattan / Blue Yonder-style WMS', code:'Simpanex', tag:['Mirrors Manhattan Active and Blue Yonder, the warehouse systems big DCs run receiving, putaway, picking, packing and counts on.','Manhattan Active ও Blue Yonder-এর মিরর - বড় ডিসিগুলো যে ওয়্যারহাউস সিস্টেমে রিসিভিং, পুটঅ্যাওয়ে, পিকিং, প্যাকিং ও কাউন্ট চালায়।'],
   live:'simpanex/',
   feats:[
    ['ASN receiving, putaway to bins, lot & serial tracking','ASN রিসিভিং, বিনে পুটঅ্যাওয়ে, লট ও সিরিয়াল ট্র্যাকিং'],
@@ -53,7 +53,7 @@ const P = [
   ]
  },
  {
-  id:'dp', name:'Ramalex Planning', tag:['Demand forecasting and inventory planning: run a full S&OP cycle','ডিমান্ড ফোরকাস্টিং ও ইনভেন্টরি প্ল্যানিং: পুরো S&OP সাইকেল চালান'],
+  id:'dp', name:'SAP IBP / Kinaxis-style demand planning', code:'Ramalex', tag:['Mirrors SAP IBP and Kinaxis, the systems planners use for statistical forecasting, safety stock and S&OP.','SAP IBP ও Kinaxis-এর মিরর - প্ল্যানাররা যে সিস্টেমে পরিসংখ্যানগত ফোরকাস্ট, সেফটি স্টক ও S&OP চালায়।'],
   live:'ramalex/',
   feats:[
    ['4 statistical forecast methods with 6-month backtest auto-pick (MAPE)','৪টি পরিসংখ্যানগত ফোরকাস্ট পদ্ধতি, ৬ মাসের ব্যাকটেস্ট অটো-পিক (MAPE)'],
@@ -66,14 +66,14 @@ const P = [
 registerTool({
   id:'practice', icon:'layers',
   title:['Practice lab: ERP, TMS & more','প্র্যাকটিস ল্যাব: ERP, TMS ও আরও'],
-  blurb:['Six complete practice apps. Click Open to use each one live in its own tab.','ছয়টি সম্পূর্ণ প্র্যাকটিস অ্যাপ। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
+  blurb:['Six complete practice apps, each mirroring a widely used enterprise system (SAP, Oracle, Kinaxis, Manhattan, Blue Yonder, AspenTech). Click Open to use each one live in its own tab.','ছয়টি সম্পূর্ণ প্র্যাকটিস অ্যাপ, প্রতিটি পরিচিত এন্টারপ্রাইজ সিস্টেমের (SAP, Oracle, Kinaxis, Manhattan, Blue Yonder, AspenTech) মিরর। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
   async render(root){
     const wrap=el('div');
     wrap.append(el('div','notebox',t('All systems run free, with no sign-up. Open them to practise live. All data inside is fictional sample data, clearly labelled.','সব সিস্টেমই ফ্রি, সাইন-আপ ছাড়াই চলে। লাইভ প্র্যাকটিসের জন্য Open চাপুন। ভেতরের সব ডেটা স্পষ্টভাবে চিহ্নিত কাল্পনিক স্যাম্পল ডেটা।')));
     const grid=el('div','grid c2');
     P.forEach(p=>{
       const card=el('div','card');
-      card.append(el('h3','',p.name), el('div','m',t(p.tag[0],p.tag[1])));
+      card.append(el('h3','',p.name), el('div','pcode', t('Practice app: ','প্র্যাকটিস অ্যাপ: ')+p.code), el('div','m',t(p.tag[0],p.tag[1])));
       const ul=el('ul'); ul.style.margin='8px 0 0 18px';
       p.feats.forEach(f=>ul.append(el('li','',t(f[0],f[1]))));
       card.append(ul);

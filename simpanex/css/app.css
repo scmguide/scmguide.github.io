@@ -151,3 +151,5 @@ body{overflow-x:hidden}
   .clock{display:none}
   .top h1{font-size:16px}
 }
+
+.sidefoot .mirror{color:#c4b5fd;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:10px}
