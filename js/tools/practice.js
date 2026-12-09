@@ -31,15 +31,25 @@ const P = [
    ['DDP duty and tax engine for ASEAN-6 with editable HS-code rates','ASEAN-6 এর জন্য DDP ডিউটি ও ট্যাক্স ইঞ্জিন, এডিটযোগ্য HS-কোড রেট'],
    ['Fictional company and sample data, clearly labelled. Data stays in your browser','কাল্পনিক কোম্পানি ও স্যাম্পল ডেটা, স্পষ্ট চিহ্নিত। ডেটা আপনার ব্রাউজারেই থাকে']
   ]
+ },
+ {
+  id:'og', name:'Oil & Gas tools', tag:['Five practice tools for oil and gas supply chains, with Malaysian examples','মালয়েশিয়ার উদাহরণসহ অয়েল ও গ্যাস সাপ্লাই চেইনের পাঁচটি প্র্যাকটিস টুল'],
+  live:'oil-gas/',
+  feats:[
+   ['Long-lead back-scheduler and critical spares calculator (ABC + VED)','লং-লিড ব্যাক-শিডিউলার ও ক্রিটিক্যাল স্পেয়ার্স ক্যালকুলেটর (ABC + VED)'],
+   ['Malaysia vendor licence checker and mill test certificate walkthrough','মালয়েশিয়া ভেন্ডর লাইসেন্স চেকার ও মিল টেস্ট সার্টিফিকেট ওয়াকথ্রু'],
+   ['LNG shipment scheduling demo: run a plant for 60 days','LNG চালান শিডিউলিং ডেমো: ৬০ দিন প্ল্যান্ট চালান'],
+   ['Fictional sample data, clearly labelled','কাল্পনিক স্যাম্পল ডেটা, স্পষ্ট চিহ্নিত']
+  ]
  }
 ];
 registerTool({
   id:'practice', icon:'layers',
-  title:['Practice lab: ERP, TMS & Control Tower','প্র্যাকটিস ল্যাব: ERP ও TMS'],
-  blurb:['Three complete business systems. Click Open to use each one live in its own tab.','দুটি সম্পূর্ণ বিজনেস সিস্টেম। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
+  title:['Practice lab: ERP, TMS & more','প্র্যাকটিস ল্যাব: ERP, TMS ও আরও'],
+  blurb:['Four complete practice apps. Click Open to use each one live in its own tab.','চারটি সম্পূর্ণ প্র্যাকটিস অ্যাপ। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
   async render(root){
     const wrap=el('div');
-    wrap.append(el('div','notebox',t('Both systems run free, with no sign-up. Open them to practise live. All data inside is fictional sample data, clearly labelled.','দুটি সিস্টেমই ফ্রি, সাইন-আপ ছাড়াই চলে। লাইভ প্র্যাকটিসের জন্য Open চাপুন। ভেতরের সব ডেটা স্পষ্টভাবে চিহ্নিত কাল্পনিক স্যাম্পল ডেটা।')));
+    wrap.append(el('div','notebox',t('All systems run free, with no sign-up. Open them to practise live. All data inside is fictional sample data, clearly labelled.','সব সিস্টেমই ফ্রি, সাইন-আপ ছাড়াই চলে। লাইভ প্র্যাকটিসের জন্য Open চাপুন। ভেতরের সব ডেটা স্পষ্টভাবে চিহ্নিত কাল্পনিক স্যাম্পল ডেটা।')));
     const grid=el('div','grid c2');
     P.forEach(p=>{
       const card=el('div','card');
