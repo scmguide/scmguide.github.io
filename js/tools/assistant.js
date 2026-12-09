@@ -114,7 +114,7 @@ function skillDocs(q) {
   const imp = /import/i.test(q) || !/export/i.test(q);
   const L = imp ? ['Commercial invoice (seller to buyer)', 'Packing list', 'Transport document: bill of lading (sea) or air waybill', 'Import declaration filed with the destination customs (usually by a licensed broker)', 'Certificate of origin, only if you claim a preferential rate', 'Insurance certificate, if the Incoterm or your policy needs it', 'Permits or licences for regulated goods (food, chemicals, electronics, medicines and others)'] :
     ['Commercial invoice', 'Packing list', 'Booking confirmation and shipping instructions to the carrier or forwarder', 'Export declaration filed with the origin customs', 'Export licence, only for controlled goods', 'Certificate of origin or other certificates the buyer asks for', 'Bill of lading or air waybill issued by the carrier'];
-  return { title: (imp ? 'Typical import' : 'Typical export') + ' documents', lines: L.concat(['This is a general list. Exact requirements depend on the country and the goods: confirm on the official customs site. For Bangladesh, sourced notes are in Country Resources.']), links: [['Open Country Resources', '#/country'], ['Open the Import/Export checklist', '#/checklist']] };
+  return { title: (imp ? 'Typical import' : 'Typical export') + ' documents', lines: L.concat(['This is a general list. Exact requirements depend on the country and the goods: confirm on the official customs site. For Malaysia, sourced notes are in Country Resources.']), links: [['Open Country Resources', '#/country'], ['Open the Import/Export checklist', '#/checklist']] };
 }
 let hsLoading = null;
 function loadHs() { if (typeof HS_CODES !== 'undefined') return Promise.resolve(); return SCMLoad('js/data/hs.js'); }

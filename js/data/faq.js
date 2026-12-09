@@ -2,6 +2,24 @@
 'use strict';
 const GUIDES = [
   {
+    id: 'my-import',
+    title: ['Importing into Malaysia - steps', 'মালয়েশিয়ায় আমদানি - ধাপে ধাপে'],
+    body: [
+      ['1. Register your business (SSM) and, if needed, an import licence. Most goods are free to import; some need permits from other agencies (SIRIM, MITI, MOH etc.).',
+       '১. ব্যবসা রেজিস্টার করুন (SSM) এবং প্রয়োজনে ইমপোর্ট লাইসেন্স। বেশিরভাগ পণ্য মুক্ত; কিছু পণ্যে অন্য সংস্থার পারমিট লাগে (SIRIM, MITI, MOH ইত্যাদি)।'],
+      ['2. Find the HS code and check duty + sales tax on the official MySST / JKDM tariff finder. Sales tax on imports is commonly 5% or 10% (some goods specific rates); service tax applies to services, not goods.',
+       '২. HS কোড বের করে অফিসিয়াল MySST / JKDM ট্যারিফে ডিউটি ও সেলস ট্যাক্স দেখুন। আমদানিতে সেলস ট্যাক্স সাধারণত ৫% বা ১০% (কিছু পণ্যে নির্দিষ্ট হার); সার্ভিস ট্যাক্স পণ্যে নয়, সেবায় প্রযোজ্য।'],
+      ['3. Agree Incoterms with the supplier, book freight, and prepare documents: invoice, packing list, bill of lading / air waybill, certificate of origin (needed for preferential rates under ASEAN / RCEP etc.).',
+       '৩. সরবরাহকারীর সঙ্গে ইনকোটার্ম ঠিক করুন, ফ্রেইট বুক করুন এবং কাগজপত্র তৈরি করুন: ইনভয়েস, প্যাকিং লিস্ট, বিল অব লেডিং / এয়ার ওয়েবিল, সার্টিফিকেট অব অরিজিন (ASEAN / RCEP সুবিধার হারের জন্য লাগে)।'],
+      ['4. Declaration: your forwarding agent submits the Customs declaration (eDeclare / Dagang Net). Duty and sales tax are paid before release.',
+       '৪. ঘোষণা: আপনার ফরোয়ার্ডিং এজেন্ট কাস্টমস ডিক্লেয়ারেশন জমা দেন (eDeclare / Dagang Net)। রিলিজের আগে ডিউটি ও সেলস ট্যাক্স পরিশোধ করতে হয়।'],
+      ['5. Low-value goods: items sold online from overseas at RM500 or less carry a 10% low-value goods (LVG) sales tax, usually collected by the seller/platform.',
+       '৫. সস্তা পণ্য (LVG): বিদেশ থেকে অনলাইনে কেনা RM500 বা তার কম দামের পণ্যে ১০% লো-ভ্যালু গুডস সেলস ট্যাক্স থাকে, সাধারণত বিক্রেতা/প্ল্যাটফর্ম তুলে নেয়।'],
+      ['Confirm current rates with Royal Malaysian Customs (JKDM) - budgets change rates and thresholds.',
+       'বর্তমান হার রয়েল মালয়েশিয়ান কাস্টমসে (JKDM) নিশ্চিত করুন - বাজেটে হার ও সীমা বদলায়।']
+    ]
+  },
+  {
     id: 'bd-import',
     title: ['Importing into Bangladesh - steps', 'বাংলাদেশে আমদানি - ধাপে ধাপে'],
     body: [
@@ -22,24 +40,6 @@ const GUIDES = [
     ]
   },
   {
-    id: 'my-import',
-    title: ['Importing into Malaysia - steps', 'মালয়েশিয়ায় আমদানি - ধাপে ধাপে'],
-    body: [
-      ['1. Register your business (SSM) and, if needed, an import licence. Most goods are free to import; some need permits from other agencies (SIRIM, MITI, MOH etc.).',
-       '১. ব্যবসা রেজিস্টার করুন (SSM) এবং প্রয়োজনে ইমপোর্ট লাইসেন্স। বেশিরভাগ পণ্য মুক্ত; কিছু পণ্যে অন্য সংস্থার পারমিট লাগে (SIRIM, MITI, MOH ইত্যাদি)।'],
-      ['2. Find the HS code and check duty + sales tax on the official MySST / JKDM tariff finder. Sales tax on imports is commonly 5% or 10% (some goods specific rates); service tax applies to services, not goods.',
-       '২. HS কোড বের করে অফিসিয়াল MySST / JKDM ট্যারিফে ডিউটি ও সেলস ট্যাক্স দেখুন। আমদানিতে সেলস ট্যাক্স সাধারণত ৫% বা ১০% (কিছু পণ্যে নির্দিষ্ট হার); সার্ভিস ট্যাক্স পণ্যে নয়, সেবায় প্রযোজ্য।'],
-      ['3. Agree Incoterms with the supplier, book freight, and prepare documents: invoice, packing list, bill of lading / air waybill, certificate of origin (needed for preferential rates under ASEAN / RCEP etc.).',
-       '৩. সরবরাহকারীর সঙ্গে ইনকোটার্ম ঠিক করুন, ফ্রেইট বুক করুন এবং কাগজপত্র তৈরি করুন: ইনভয়েস, প্যাকিং লিস্ট, বিল অব লেডিং / এয়ার ওয়েবিল, সার্টিফিকেট অব অরিজিন (ASEAN / RCEP সুবিধার হারের জন্য লাগে)।'],
-      ['4. Declaration: your forwarding agent submits the Customs declaration (eDeclare / Dagang Net). Duty and sales tax are paid before release.',
-       '৪. ঘোষণা: আপনার ফরোয়ার্ডিং এজেন্ট কাস্টমস ডিক্লেয়ারেশন জমা দেন (eDeclare / Dagang Net)। রিলিজের আগে ডিউটি ও সেলস ট্যাক্স পরিশোধ করতে হয়।'],
-      ['5. Low-value goods: items sold online from overseas at RM500 or less carry a 10% low-value goods (LVG) sales tax, usually collected by the seller/platform.',
-       '৫. সস্তা পণ্য (LVG): বিদেশ থেকে অনলাইনে কেনা RM500 বা তার কম দামের পণ্যে ১০% লো-ভ্যালু গুডস সেলস ট্যাক্স থাকে, সাধারণত বিক্রেতা/প্ল্যাটফর্ম তুলে নেয়।'],
-      ['Confirm current rates with Royal Malaysian Customs (JKDM) - budgets change rates and thresholds.',
-       'বর্তমান হার রয়েল মালয়েশিয়ান কাস্টমসে (JKDM) নিশ্চিত করুন - বাজেটে হার ও সীমা বদলায়।']
-    ]
-  },
-  {
     id: 'how-import-works',
     title: ['How customs clearance works anywhere', 'কাস্টমস ক্লিয়ারেন্স সারাদেশে যেভাবে হয়'],
     body: [
@@ -55,26 +55,22 @@ const GUIDES = [
   },
   {
     id: 'landed-guide',
-    title: ['How to work out landed cost (worked example, Bangladesh)', 'ল্যান্ডেড কস্ট কীভাবে হিসাব করবেন (উদাহরণসহ, বাংলাদেশ)'],
+    title: ['How to work out landed cost (worked example, Malaysia)', 'ল্যান্ডেড কস্ট কীভাবে হিসাব করবেন (উদাহরণসহ, মালয়েশিয়া)'],
     body: [
       ['Landed cost is the full price of goods once they are in your warehouse: what you pay the supplier, plus freight and insurance, plus duty and taxes, plus port, agent and delivery costs. Compare landed cost, not the supplier price.',
        'ল্যান্ডেড কস্ট মানে মাল আপনার গুদামে পৌঁছানো পর্যন্ত মোট খরচ: সাপ্লায়ারকে দেওয়া দাম, সঙ্গে ফ্রেইট ও বীমা, শুল্ক ও কর, বন্দর, এজেন্ট ও ডেলিভারি খরচ। সাপ্লায়ারের দাম নয়, ল্যান্ডেড কস্ট তুলনা করুন।'],
       ['Example (all numbers are made up): goods FOB 10,000 + freight and insurance 1,000 = customs value (CIF) 11,000, in one currency of your choice.',
        'উদাহরণ (সব সংখ্যা কাল্পনিক): পণ্য FOB ১০,০০০ + ফ্রেইট ও বীমা ১,০০০ = কাস্টমস মূল্য (CIF) ১১,০০০, একটি মুদ্রায়।'],
-      ['Step 1. Customs duty, assume 10%: 11,000 x 10% = 1,100.',
-       'ধাপ ১. কাস্টমস ডিউটি, ধরি ১০%: ১১,০০০ x ১০% = ১,১০০।'],
-      ['Step 2. Regulatory duty and supplementary duty: assume 0 here. If your HS code carries them, add them (SD is charged on value + duty + RD).',
-       'ধাপ ২. রেগুলেটরি ডিউটি ও সাপ্লিমেন্টারি ডিউটি: এখানে ০ ধরা হলো। আপনার HS কোডে থাকলে যোগ করুন (SD ধরা হয় মূল্য + শুল্ক + RD এর ওপর)।'],
-      ['Step 3. VAT 15% on (value + duties): (11,000 + 1,100) x 15% = 1,815.',
-       'ধাপ ৩. ভ্যাট ১৫%, (মূল্য + শুল্ক) এর ওপর: (১১,০০০ + ১,১০০) x ১৫% = ১,৮১৫।'],
-      ['Step 4. Advance income tax 5% of customs value: 11,000 x 5% = 550 (often adjustable against your income tax later, so treat it as cash tied up, ask your accountant).',
-       'ধাপ ৪. অগ্রিম আয়কর ৫%, কাস্টমস মূল্যের ওপর: ১১,০০০ x ৫% = ৫৫০ (পরে আয়করে সমন্বয়যোগ্য হতে পারে, তাই আটকে থাকা নগদ ধরুন; হিসাবরক্ষকের সাথে কথা বলুন)।'],
-      ['Step 5. Local costs: port and terminal 600, C&F agent and delivery 300 (get real quotes).',
-       'ধাপ ৫. স্থানীয় খরচ: বন্দর ও টার্মিনাল ৬০০, C&F এজেন্ট ও ডেলিভারি ৩০০ (আসল কোটেশন নিন)।'],
-      ['Total landed cost = 11,000 + 1,100 + 1,815 + 550 + 900 = 15,365. For 1,000 units that is 15.37 per unit, about 1.40 times the supplier price of 10.00 per unit. Put your own numbers in the Landed Cost Calculator to see this instantly.',
-       'মোট ল্যান্ডেড কস্ট = ১১,০০০ + ১,১০০ + ১,৮১৫ + ৫৫০ + ৯০০ = ১৫,৩৬৫। ১,০০০ ইউনিটে ইউনিট প্রতি ১৫.৩৭, অর্থাৎ সাপ্লায়ারের দাম (ইউনিট প্রতি ১০.০০) এর প্রায় ১.৪ গুণ। নিজের সংখ্যা দিয়ে ল্যান্ডেড কস্ট ক্যালকুলেটরে তাৎক্ষণিক দেখুন।'],
-      ['Important: this app and this example use a simple cascade for planning. The real assessment (for example any extra landing charge added to value, the exact rates and exemptions for your HS code) is set by Bangladesh Customs. Confirm with customs or your C&F agent before you commit.',
-       'গুরুত্বপূর্ণ: এই অ্যাপ ও উদাহরণ পরিকল্পনার জন্য সহজ ধারা ব্যবহার করে। আসল মূল্যায়ন (যেমন মূল্যে যোগ হওয়া অতিরিক্ত খরচ, আপনার HS কোডের সঠিক হার ও ছাড়) বাংলাদেশ কাস্টমস ঠিক করে। সিদ্ধান্তের আগে কাস্টমস বা C&F এজেন্টের কাছে নিশ্চিত করুন।']
+      ['Step 1. Import duty, assume 5% (check your HS code in the official tariff): 11,000 x 5% = 550.',
+       'ধাপ ১. আমদানি শুল্ক, ধরি ৫% (আপনার HS কোড সরকারি ট্যারিফে দেখুন): ১১,০০০ x ৫% = ৫৫০।'],
+      ['Step 2. Sales tax 10% on (customs value + duty): (11,000 + 550) x 10% = 1,155. A reduced 5% rate applies to listed goods and some goods are exempt.',
+       'ধাপ ২. সেলস ট্যাক্স ১০%, (কাস্টমস মূল্য + শুল্ক)-এর ওপর: (১১,০০০ + ৫৫০) x ১০% = ১,১৫৫। তালিকাভুক্ত পণ্যে ৫% কম হার এবং কিছু পণ্যে ছাড় আছে।'],
+      ['Step 3. Local costs: port and terminal 600, forwarding agent and delivery 300 (get real quotes).',
+       'ধাপ ৩. স্থানীয় খরচ: বন্দর ও টার্মিনাল ৬০০, ফরোয়ার্ডিং এজেন্ট ও ডেলিভারি ৩০০ (আসল কোটেশন নিন)।'],
+      ['Total landed cost = 11,000 + 550 + 1,155 + 900 = 13,605. For 1,000 units that is 13.61 per unit, about 1.36 times the supplier price of 10.00 per unit. Put your own numbers in the Landed Cost Calculator to see this instantly.',
+       'মোট ল্যান্ডেড কস্ট = ১১,০০০ + ৫৫০ + ১,১৫৫ + ৯০০ = ১৩,৬০৫। ১,০০০ ইউনিটে ইউনিট প্রতি ১৩.৬১, অর্থাৎ সাপ্লায়ারের দাম (ইউনিট প্রতি ১০.০০) এর প্রায় ১.৩৬ গুণ। নিজের সংখ্যা দিয়ে ল্যান্ডেড কস্ট ক্যালকুলেটরে তাৎক্ষণিক দেখুন।'],
+      ['Important: this app and this example use a simple stack for planning. The real assessment (the exact duty and sales tax for your HS code and any exemptions) is set by Royal Malaysian Customs (JKDM). Other countries stack taxes differently - Bangladesh, for example, adds Regulatory Duty, Supplementary Duty and Advance Income Tax. Confirm with customs or your agent before you commit.',
+       'গুরুত্বপূর্ণ: এই অ্যাপ ও উদাহরণ পরিকল্পনার জন্য সহজ ধারা ব্যবহার করে। আসল মূল্যায়ন (আপনার HS কোডের সঠিক শুল্ক ও সেলস ট্যাক্স এবং ছাড়) রয়েল মালয়েশিয়ান কাস্টমস (JKDM) ঠিক করে। অন্য দেশে করের ধারা ভিন্ন - যেমন বাংলাদেশে রেগুলেটরি ডিউটি, সাপ্লিমেন্টারি ডিউটি ও অ্যাডভান্স ইনকাম ট্যাক্স যোগ হয়। সিদ্ধান্তের আগে কাস্টমস বা আপনার এজেন্টের কাছে নিশ্চিত করুন।']
     ]
   }
 ];
@@ -116,6 +112,11 @@ const FAQS = [
         'সব জায়গায় মূল সেট: কমার্শিয়াল ইনভয়েস, প্যাকিং লিস্ট, ট্রান্সপোর্ট ডকুমেন্ট (বিল অব লেডিং, এয়ার ওয়েবিল বা CMR), প্রায়ই সার্টিফিকেট অব অরিজিন ও বীমা সনদ। পণ্যভেদে বিশেষ পারমিট লাগে: খাদ্য, কসমেটিকস, ইলেকট্রনিকস, টেক্সটাইল ও খেলনায় গন্তব্য দেশে অতিরিক্ত সনদ লাগতে পারে। সরবরাহকারীকে টাকা দেওয়ার আগে যাচাই করুন - পারমিট না থাকলে মাল আটকে যেতে পারে।']
   },
   {
+    q: ['How do I supply goods or services to PETRONAS or the Malaysian oil and gas industry?', 'পেট্রোনাস বা মালয়েশিয়ার অয়েল অ্যান্ড গ্যাস শিল্পে পণ্য বা সেবা কীভাবে সরবরাহ করব?'],
+    a: ['Qualification comes before quoting. Supplying the upstream sector (exploration and production) requires a PETRONAS Licence under the Petroleum Development Act 1974; supplying PETRONAS subsidiaries downstream requires a PETRONAS Registration. Applications go through the PLMS online platform and are granted per product or service category (SWEC), with minimum paid-up capital (RM 100,000 for a licence, RM 10,000 for a registration), local SSM incorporation and Bumiputera requirements. Buyers add their own technical and HSE prequalification on top. Details are in the oil and gas supply chain chapter in the Guides section; the current rules are on the official PETRONAS licensing page.',
+        'কোট করার আগে যোগ্যতা প্রমাণ করতে হয়। আপস্ট্রিম খাতে (অনুসন্ধান ও উৎপাদন) সরবরাহের জন্য Petroleum Development Act 1974-এর অধীনে PETRONAS লাইসেন্স লাগে; ডাউনস্ট্রিমে PETRONAS সাবসিডিয়ারিদের সরবরাহের জন্য PETRONAS রেজিস্ট্রেশন লাগে। আবেদন হয় PLMS অনলাইন প্ল্যাটফর্মে এবং পণ্য বা সেবা ক্যাটাগরি (SWEC) অনুযায়ী দেওয়া হয়; ন্যূনতম পেইড-আপ মূলধন (লাইসেন্সে RM ১,০০,০০০, রেজিস্ট্রেশনে RM ১০,০০০), স্থানীয় SSM নিবন্ধন ও বুমিপুত্র শর্ত আছে। এর ওপর ক্রেতারা নিজেদের প্রযুক্তিগত ও HSE প্রিকোয়ালিফিকেশন যোগ করে। বিস্তারিত গাইড অংশের অয়েল অ্যান্ড গ্যাস সাপ্লাই চেইন অধ্যায়ে; বর্তমান নিয়ম PETRONAS-এর অফিসিয়াল লাইসেন্সিং পেজে দেখুন।']
+  },
+  {
     q: ['Is the duty rate in this toolkit official?', 'এই টুলকিটের শুল্ক হার কি অফিসিয়াল?'],
     a: ['No. Default rates are typical public rates with sources and dates noted, and every rate field is editable. The official rate for your exact HS code and origin comes only from the destination customs tariff or a licensed broker. Treat every number here as a planning estimate.',
         'না। ডিফল্ট হারগুলো সাধারণ প্রকাশিত হার, উৎস ও তারিখসহ দেওয়া, আর প্রতিটি হারের ঘর সম্পাদনাযোগ্য। আপনার নির্দিষ্ট HS কোড ও উৎসের অফিসিয়াল হার আসে শুধু গন্তব্য দেশের কাস্টমস ট্যারিফ বা লাইসেন্সপ্রাপ্ত ব্রোকারের কাছ থেকে। এখানকার প্রতিটি সংখ্যাকে পরিকল্পনার আনুমানিক হিসেবে ধরুন।']
@@ -133,8 +134,8 @@ const OFFICIAL_LINKS = [
   { name: ['US HTS (USITC)', 'ইউএস HTS (USITC)'], url: 'https://hts.usitc.gov/' },
   { name: ['UK Trade Tariff (GOV.UK)', 'ইউকে ট্রেড ট্যারিফ (GOV.UK)'], url: 'https://www.trade-tariff.service.gov.uk/find_commodity' },
   { name: ['EU TARIC', 'ইউরোপীয় ইউনিয়ন TARIC'], url: 'https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en' },
-  { name: ['Bangladesh Customs (NBR)', 'বাংলাদেশ কাস্টমস (NBR)'], url: 'http://bangladeshcustoms.gov.bd/' },
   { name: ['Malaysia MySST / JKDM tariff', 'মালয়েশিয়া MySST / JKDM ট্যারিফ'], url: 'https://mysst.customs.gov.my/' },
+  { name: ['Bangladesh Customs (NBR)', 'বাংলাদেশ কাস্টমস (NBR)'], url: 'http://bangladeshcustoms.gov.bd/' },
   { name: ['Singapore Customs', 'সিঙ্গাপুর কাস্টমস'], url: 'https://www.customs.gov.sg/' },
   { name: ['India CBIC', 'ভারত CBIC'], url: 'https://www.cbic.gov.in/' },
   { name: ['UAE FCA', 'সংযুক্ত আরব আমিরাত FCA'], url: 'https://www.tax.gov.ae/en/' },

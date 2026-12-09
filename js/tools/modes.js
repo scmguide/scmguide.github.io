@@ -11,12 +11,11 @@ registerTool({
       origin:0,dest:0,ins:0.3,cd:'',vatp:'',oth:'',fx:''};
     const S=Object.assign(D,await store.get('modes_inputs',{}));
     const wrap=el('div');
-    wrap.append(el('div','notebox',t('Fill the cargo, then type the quotes you have for each mode. Leave a mode empty to skip it. Tax fields start empty on purpose: enter the rates for your HS code from the customs authority (for Bangladesh: NBR / Bangladesh Customs). The tax stack here is simplified: duty on CIF, VAT on CIF + duty, other % on CIF. Use the Landed Cost tool for the full Bangladesh cascade.','মালের তথ্য দিন, তারপর প্রতিটি মোডের কোটেশন লিখুন। খালি রাখলে সেই মোড বাদ। কর/শুল্কের ঘর ইচ্ছা করেই খালি: আপনার HS কোডের হার কাস্টমস কর্তৃপক্ষ থেকে নিয়ে বসান (বাংলাদেশে NBR / বাংলাদেশ কাস্টমস)। এখানে কর হিসাব সরল: শুল্ক CIF-এর ওপর, ভ্যাট CIF + শুল্কের ওপর, অন্যান্য % CIF-এর ওপর। পূর্ণ বাংলাদেশ হিসাব Landed Cost টুলে।')));
-    const bar=el('div','btnrow');
-    const pre=el('button','btn g',t('Preset route: Indonesia to Bangladesh','প্রিসেট রুট: ইন্দোনেশিয়া থেকে বাংলাদেশ'));
-    pre.onclick=()=>{ S.route='Indonesia -> Bangladesh'; save(); rd.value=S.route; calc(); };
-    const ll=el('button','btn g',t('Open full Bangladesh landed cost','পূর্ণ বাংলাদেশ ল্যান্ডেড কস্ট খুলুন')); ll.onclick=async()=>{ const cur=await store.get('landed_inputs',{}); await store.set('landed_inputs',Object.assign(cur,{originCountry:'Indonesia',dest:'BD',qty:S.qty,price:S.price,cartons:S.cartons,l:S.l,w:S.w,h:S.h,kg:S.kg})); location.hash='#/landed'; };
-    bar.append(pre,ll); wrap.append(bar);
+    wrap.append(el('div','notebox',t('Fill the cargo, then type the quotes you have for each mode. Leave a mode empty to skip it. Tax fields start empty on purpose: enter the rates for your HS code from the customs authority (for Malaysia: Royal Malaysian Customs / MySST). The tax stack here is simplified: duty on CIF, VAT on CIF + duty, other % on CIF. Use the Landed Cost tool for the full Malaysia cascade.','মালের তথ্য দিন, তারপর প্রতিটি মোডের কোটেশন লিখুন। খালি রাখলে সেই মোড বাদ। কর/শুল্কের ঘর ইচ্ছা করেই খালি: আপনার HS কোডের হার কাস্টমস কর্তৃপক্ষ থেকে নিয়ে বসান (মালয়েশিয়ায় রয়েল মালয়েশিয়ান কাস্টমস / MySST)। এখানে কর হিসাব সরল: শুল্ক CIF-এর ওপর, ভ্যাট CIF + শুল্কের ওপর, অন্যান্য % CIF-এর ওপর। পূর্ণ মালয়েশিয়া হিসাব Landed Cost টুলে।')));
+    const bar=el('div','btnrow'); let lastOrigin='China';
+    [['China','চীন'],['India','ভারত'],['Vietnam','ভিয়েতনাম']].forEach(([oc,obn])=>{ const pre=el('button','btn g',t('Preset route: '+oc+' to Malaysia','প্রিসেট রুট: '+obn+' থেকে মালয়েশিয়া')); pre.onclick=()=>{ lastOrigin=oc; S.route=oc+' -> Malaysia'; save(); rd.value=S.route; calc(); }; bar.append(pre); });
+    const ll=el('button','btn g',t('Open full Malaysia landed cost','পূর্ণ মালয়েশিয়া ল্যান্ডেড কস্ট খুলুন')); ll.onclick=async()=>{ const cur=await store.get('landed_inputs',{}); await store.set('landed_inputs',Object.assign(cur,{originCountry:lastOrigin,dest:'MY',destPort:'Port Klang',duty:5,vat:10,qty:S.qty,price:S.price,cartons:S.cartons,l:S.l,w:S.w,h:S.h,kg:S.kg})); location.hash='#/landed'; };
+    bar.append(ll); wrap.append(bar);
     const save=()=>store.set('modes_inputs',S);
     const mk=(title,fields)=>{ const c=el('div','card'); c.append(el('h3','',title)); fields.forEach(([k,lab,txt])=>{ const w=el('div'); w.append(el('label','',lab)); const i=el('input'); if(!txt) i.inputMode='decimal'; i.value=S[k]; i.dataset.k=k; i.oninput=()=>{S[k]=i.value; save(); calc();}; w.append(i); c.append(w); }); return c; };
     const g=el('div','grid c3');

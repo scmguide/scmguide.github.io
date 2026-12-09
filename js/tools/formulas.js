@@ -51,7 +51,7 @@ const CALCS = [
    fields:[['cv',['Customs value','কাস্টমস মূল্য'],10000],['r',['Duty %','ডিউটি %'],10]],
    run:v=>money(v.cv*v.r/100)+' '+t('duty','শুল্ক') },
  { id:'fxc', name:['Currency conversion','কারেন্সি রূপান্তর'], f:'Amount × rate',
-   fields:[['a',['Amount (foreign)','অঙ্ক (বিদেশি)'],1000],['r',['Rate to local (e.g. 1 USD = BDT/RM?)','লোকাল হার (যেমন ১ USD = কত BDT/RM)'],117]],
+   fields:[['a',['Amount (foreign)','অঙ্ক (বিদেশি)'],1000],['r',['Rate to local (e.g. 1 USD = RM?)','লোকাল হার (যেমন ১ USD = কত RM)'],117]],
    run:v=>money(v.a*v.r)+' '+t('local - enter today\'s rate from your bank','লোকাল - আজকের হার আপনার ব্যাংক থেকে দিন') },
  { id:'oee', name:['OEE (overall equipment effectiveness)','OEE (সামগ্রিক যন্ত্র কার্যকারিতা)'], f:'OEE = availability × performance × quality',
    fields:[['a',['Availability %','প্রাপ্যতা %'],90],['p',['Performance %','পারফরম্যান্স %'],95],['q',['Quality (good units) %','মান (ভালো ইউনিট) %'],98]],

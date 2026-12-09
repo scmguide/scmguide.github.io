@@ -191,9 +191,10 @@ registerTool({
     const csvB=el('button','btn p'); csvB.append(iconEl('download',16), document.createTextNode(' '+t('Download CSV (Excel)','CSV ডাউনলোড (Excel)'))); csvB.onclick=downloadCSV;
     const prB=el('button','btn g',t('Print / save PDF','প্রিন্ট / PDF সেভ')); prB.onclick=()=>window.print();
     const clrB=el('button','btn g',t('Reset edits','এডিট রিসেট')); clrB.onclick=async()=>{ OVER={}; CUSTOM=[]; await store.set('landed_custom',[]); recalc(); };
-    const idB=el('button','btn g',t('Preset: Indonesia to Bangladesh','প্রিসেট: ইন্দোনেশিয়া থেকে বাংলাদেশ')); idB.onclick=()=>{ S.originCountry='Indonesia'; S.dest='BD'; S.vat=DEST.BD.vat; OVER={}; persist(); location.reload(); };
+    const inB=el('button','btn g',t('Preset: India to Malaysia (Port Klang)','প্রিসেট: ভারত থেকে মালয়েশিয়া (পোর্ট ক্লাং)')); inB.onclick=()=>{ S.originCountry='India'; S.dest='MY'; S.destPort='Port Klang'; S.vat=DEST.MY.vat; Object.assign(S,MY_DEFAULTS); OVER={}; persist(); location.reload(); };
+    const vnB=el('button','btn g',t('Preset: Vietnam to Malaysia (Port Klang)','প্রিসেট: ভিয়েতনাম থেকে মালয়েশিয়া (পোর্ট ক্লাং)')); vnB.onclick=()=>{ S.originCountry='Vietnam'; S.dest='MY'; S.destPort='Port Klang'; S.vat=DEST.MY.vat; Object.assign(S,MY_DEFAULTS); OVER={}; persist(); location.reload(); };
     const myB=el('button','btn g',t('Preset: China to Malaysia (Port Klang)','প্রিসেট: চীন থেকে মালয়েশিয়া (পোর্ট ক্লাং)')); myB.onclick=()=>{ S.originCountry='China'; S.dest='MY'; S.destPort='Port Klang'; S.vat=DEST.MY.vat; Object.assign(S,MY_DEFAULTS); OVER={}; persist(); location.reload(); };
-    btns.append(myB,idB,addB,clrB);
+    btns.append(myB,inB,vnB,addB,clrB);
     wrap.append(note,grid,btns,linesBox,totalBox,el('div','footer-note',DISCLAIMER()));
     root.append(wrap);
     showHide(); recalc();

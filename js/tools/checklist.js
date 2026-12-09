@@ -102,7 +102,7 @@ const LISTS = {
 registerTool({
   id: 'checklist', icon: 'check',
   title: ['Shipment Checklists', 'শিপমেন্ট চেকলিস্ট'],
-  blurb: ['Step-by-step document lists for importing to Malaysia or Bangladesh, and for exporting. Tick as you go.', 'বাংলাদেশ ও মালয়েশিয়ায় আমদানি এবং রপ্তানির ধাপে ধাপে কাগজের তালিকা। করতে করতে টিক দিন।'],
+  blurb: ['Step-by-step document lists for importing to Malaysia or Bangladesh, and for exporting. Tick as you go.', 'মালয়েশিয়া ও বাংলাদেশে আমদানি এবং রপ্তানির ধাপে ধাপে কাগজের তালিকা। করতে করতে টিক দিন।'],
   async render(root) {
     const saved = await store.get('checklists', {});
     const wrap = el('div'); const tabs = el('div', 'tabs'); const body = el('div'); wrap.append(tabs, body);
