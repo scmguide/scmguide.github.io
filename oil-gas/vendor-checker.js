@@ -1,4 +1,4 @@
-/* PETRONAS vendor checker: licence vs registration route, SWEC, capital and fees. */
+/* Malaysia oil and gas vendor checker: licence vs registration route, SWEC, capital and fees. */
 (function(){
 'use strict';
 function $(id){return document.getElementById(id);}
@@ -7,8 +7,8 @@ function calc(){
   var q1=$('q1').value, q2=$('q2').value, q3=$('q3').value, q4=$('q4').value, q5=$('q5').value;
   var needsLic=(q1==='up'||q1==='both'), needsReg=(q1==='down'||q1==='both');
   var route=[];
-  if(needsLic)route.push('<b>PETRONAS Licence</b> for upstream work');
-  if(needsReg)route.push('<b>PETRONAS Registration</b> for downstream work');
+  if(needsLic)route.push('a <b>licence from the national oil company</b> for upstream work');
+  if(needsReg)route.push('a <b>registration with the national oil company</b> for downstream work');
   var fee=FEES.filter(function(f){return f[0]===q3;})[0][1];
 
   var gaps=[];
@@ -19,7 +19,7 @@ function calc(){
 
   var html='';
   html+='<div class="result"><h3>Your route</h3>';
-  html+='<p>You need: '+route.join(' and ')+'. Applications run through the <b>PETRONAS License Management System (PLMS)</b>, online.</p>';
+  html+='<p>You need: '+route.join(' and ')+'. Applications run through the company&#8217;s online <b>License Management System (PLMS)</b>.</p>';
   html+='<div class="kpi">';
   if(needsLic)html+='<div><b>RM 100,000</b><span>minimum paid-up capital for a licence</span></div>';
   if(needsReg)html+='<div><b>RM 10,000</b><span>minimum paid-up capital for a registration</span></div>';
@@ -36,7 +36,7 @@ function calc(){
   }else{
     html+='<p class="ok">On the headline numbers you meet the published entry requirements. The SWEC-specific detail and the buyer&#8217;s own technical and HSE prequalification still apply.</p>';
   }
-  html+='<p class="small meta">Teaching summary from PETRONAS&#8217; published guidelines (read 9 December 2026). Confirm the current requirements on the official pages linked below before applying.</p>';
+  html+='<p class="small meta">Teaching summary from the national oil company&#8217;s published guidelines (read 9 December 2026). Confirm the current requirements on the official pages linked below before applying.</p>';
   html+='</div>';
   $('out').innerHTML=html;
 }
