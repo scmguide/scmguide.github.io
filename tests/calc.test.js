@@ -82,9 +82,19 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
     await sel('dest', k); t = await text();
     ok(nm + ' shows low-value relief fact', rx.test(t) && /page read 2026-12-04/.test(t));
   }
+  // batch 9 countries (read 2026-12-09)
+  for (const [k, nm, rate] of [['TUR', 'Turkey', '20'], ['IDN', 'Indonesia', '11'], ['PHL', 'Philippines', '12'], ['KEN', 'Kenya', '16'], ['CHL', 'Chile', '19'], ['PER', 'Peru', '18'], ['COL', 'Colombia', '19']]) {
+    await sel('dest', k); t = await text();
+    ok(nm + ' shows official data notice', new RegExp('Official data for ' + nm).test(t));
+    ok(nm + ' VAT field = ' + rate, (await p.locator('[data-k=vat]').inputValue()) === rate);
+  }
+  await sel('dest', 'PHL'); t = await text();
+  ok('PH shows tax base fact', /Total value used by the Bureau of Customs/.test(t));
+  await sel('dest', 'IDN'); t = await text();
+  ok('ID shows effective-11% note', /12% x 11\/12/.test(t));
   await sel('dest', 'BRA'); t = await text(); ok('Brazil: no official data held', /No official data held for Brazil/.test(t));
   await sel('dest', 'IN'); t = await text();
-  ok('India: no official data notice', /No official data held for India/.test(t));
+  ok('India: official data note, no single rate', /Official data for India/.test(t) && /no single import GST rate/.test(t));
   ok('India VAT blank', (await p.locator('[data-k=vat]').inputValue()) === '');
   await sel('dest', 'BD'); t = await text();
   ok('BD labelled sample defaults, not official', /NOT official rates/.test(t));

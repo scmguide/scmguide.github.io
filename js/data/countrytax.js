@@ -709,5 +709,121 @@ window.COUNTRYTAX={
     "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
    }
   ]
+ },
+ "TR": {
+  "name": "Turkey",
+  "vatLabel": "VAT (KDV)",
+  "read": "2026-12-09",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 10% and 1% apply to listed goods and services",
+    "src": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf"
+   }
+  ],
+  "vat": {
+   "rate": 20,
+   "src": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf"
+  }
+ },
+ "ID": {
+  "name": "Indonesia",
+  "vatLabel": "VAT (PPN)",
+  "read": "2026-12-09",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The law lists 12% from 2025, but ordinary goods keep an effective 11%: VAT is calculated as 12% x 11/12 of the import value. The full 12% applies to luxury goods",
+    "src": "https://www.pajak.go.id/id/siaran-pers/kebijakan-baru-ppn-mendorong-kesejahteraan-dengan-prinsip-gotong-royong"
+   }
+  ],
+  "vat": {
+   "rate": 11,
+   "src": "https://www.pajak.go.id/id/siaran-pers/kebijakan-baru-ppn-mendorong-kesejahteraan-dengan-prinsip-gotong-royong"
+  }
+ },
+ "PH": {
+  "name": "Philippines",
+  "vatLabel": "VAT",
+  "read": "2026-12-09",
+  "facts": [],
+  "vat": {
+   "rate": 12,
+   "src": "https://bir-cdn.bir.gov.ph/BIR/pdf/2550Q%20guidelines%20April%202024_final.pdf"
+  },
+  "base": {
+   "text": "Total value used by the Bureau of Customs to determine tariff and customs duties, plus customs duties, excise taxes and other charges",
+   "src": "https://bir-cdn.bir.gov.ph/BIR/pdf/2550Q%20guidelines%20April%202024_final.pdf"
+  }
+ },
+ "KE": {
+  "name": "Kenya",
+  "vatLabel": "VAT",
+  "read": "2026-12-09",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "VAT on imported goods and services is paid by the importer",
+    "src": "https://www.kra.go.ke/individual/filing-paying/types-of-taxes/value-added-tax"
+   }
+  ],
+  "vat": {
+   "rate": 16,
+   "src": "https://www.kra.go.ke/individual/filing-paying/types-of-taxes/value-added-tax"
+  }
+ },
+ "CL": {
+  "name": "Chile",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-09",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "VAT applies to imports as well as domestic sales and services",
+    "src": "https://www.sii.cl/destacados/foreign_investor/vat.html"
+   }
+  ],
+  "vat": {
+   "rate": 19,
+   "src": "https://www.sii.cl/destacados/foreign_investor/vat.html"
+  }
+ },
+ "PE": {
+  "name": "Peru",
+  "vatLabel": "VAT (IGV + IPM)",
+  "read": "2026-12-09",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The 18% total is IGV 15.5% plus IPM 2.5% in 2026; the split moves toward IPM gradually through 2029 while the total stays 18%",
+    "src": "https://orientacion.sunat.gob.pe/3053-concepto-tasa-y-operaciones-gravadas-igv-empresas"
+   }
+  ],
+  "vat": {
+   "rate": 18,
+   "src": "https://orientacion.sunat.gob.pe/3053-concepto-tasa-y-operaciones-gravadas-igv-empresas"
+  }
+ },
+ "CO": {
+  "name": "Colombia",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-09",
+  "facts": [],
+  "vat": {
+   "rate": 19,
+   "src": "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr019.html"
+  }
+ },
+ "IN": {
+  "name": "India",
+  "vatLabel": "IGST on imports",
+  "read": "2026-12-09",
+  "facts": [
+   {
+    "k": "dutynote",
+    "text": "Imports pay IGST at the rate scheduled for the goods' classification; rates vary by schedule (for example 5%, 12%, 18% or 28%), so there is no single import GST rate",
+    "src": "http://cbic-gst.gov.in/gst-goods-services-rates.html"
+   }
+  ]
  }
 };

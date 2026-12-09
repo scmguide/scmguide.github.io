@@ -19,7 +19,7 @@ const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
   await sel('dest', 'GB'); t = await text(); ok('UK VAT 20', (await p.locator('[data-k=vat]').inputValue()) === '20');
   // UK: CV 7522.5 + inland 400 (incidental costs to first UK destination are in the VAT value, per gov.uk) = 7922.5 x 20% = 1584.50 ; total 5000+2500+22.5+1584.5+850 = 9957.00
   ok('UK total 9,957.00', /9,?957\.00/.test(t), t.slice(0, 0));
-  await sel('dest', 'IN'); t = await text(); ok('India: no-data notice, blank VAT', /No official data held for India/.test(t) && (await p.locator('[data-k=vat]').inputValue()) === '');
+  await sel('dest', 'IN'); t = await text(); ok('India: official note, no single rate, blank VAT', /Official data for India/.test(t) && /no single import GST rate/.test(t) && (await p.locator('[data-k=vat]').inputValue()) === '');
   await sel('dest', 'BD'); t = await text(); ok('BD back to 10,742.09', /10,?742\.09/.test(t));
   ok('origin is a country select', (await p.locator('select[data-k=originCountry] option').count()) > 150);
   ok('no JS errors', errs.length === 0, errs.join(';'));
