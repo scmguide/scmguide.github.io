@@ -31,7 +31,7 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
   ok('Incoterms: no 2010 term DAT/DDU shown as a term', !/\bDDU\b/.test(t));
   // Landed
   await open('landed'); t = await text();
-  ok('Landed BD default total 10,742.09', /10,?742\.09/.test(t), t.slice(0, 120));
+  ok('Landed MY default total 9,538.49 (Malaysia default)', /9,?538\.49/.test(t), t.slice(0, 120));
   // Landed: route-based, sourced layer
   await open('landed');
   const sel = async (k, v) => { await p.locator('select[data-k=' + k + ']').selectOption(v); await p.waitForTimeout(400); };

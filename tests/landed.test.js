@@ -9,8 +9,8 @@ const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
   const text = () => p.evaluate(() => document.getElementById('content').innerText);
   const sel = async (k, v) => { await p.locator('select[data-k=' + k + ']').selectOption(v); await p.waitForTimeout(400); };
   let t = await text();
-  ok('BD default total 10,742.09', /10,?742\.09/.test(t));
-  ok('BD labelled sample defaults', /NOT official rates/.test(t));
+  ok('MY default total 9,538.49 (Malaysia is now the default)', /9,?538\.49/.test(t));
+  ok('MY labelled sample defaults', /Malaysia: sample defaults, NOT official rates/.test(t));
   await sel('dest', 'SG'); t = await text();
   ok('SG sourced notice + 9%', /Official data for Singapore/.test(t) && (await p.locator('[data-k=vat]').inputValue()) === '9');
   ok('SG duty blank', (await p.locator('[data-k=duty]').inputValue()) === '');
