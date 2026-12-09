@@ -25,8 +25,8 @@
     ['R','Learn','শিখুন',['aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
     ['R','Help and legal','সহায়তা ও আইনি',['ask','legal']]
   ];
-  const TOP = [['home','Home','হোম'],['knowledge','SCM Knowledge','SCM জ্ঞান'],['trade','Global Trade','গ্লোবাল ট্রেড'],['alltools','Tools & Calculators','টুল ও ক্যালকুলেটর'],['templates','Templates','টেমপ্লেট'],['country','Country Resources','কান্ট্রি রিসোর্স'],['learn','Knowledge Centre','নলেজ সেন্টার'],['about','About','সম্পর্কে']];
-  const SECT = {knowledge:'knowledge',topics:'knowledge',trade:'trade',incoterms:'trade',hs:'trade',valuation:'trade',lccost:'trade',checklist:'trade',country:'country',learn:'learn',home:'home',dashboard:'home',about:'about'};
+  const TOP = [['home','Home','হোম'],['knowledge','Knowledge','জ্ঞান'],['trade','Global Trade','গ্লোবাল ট্রেড'],['alltools','Calculators','ক্যালকুলেটর'],['formulas','Formulas','ফর্মুলা'],['practice','Practice Tools','প্র্যাকটিস টুল'],['templates','Templates','টেমপ্লেট'],['country','Countries','দেশসমূহ'],['about','About','সম্পর্কে']];
+  const SECT = {knowledge:'knowledge',topics:'knowledge',trade:'trade',incoterms:'trade',hs:'trade',valuation:'trade',lccost:'trade',checklist:'trade',country:'country',learn:'knowledge',formulas:'formulas',practice:'practice',home:'home',dashboard:'home',about:'about'};
   let mobOpen = null;
   const go = (id) => { if (location.hash === '#/' + id) route(); else location.hash = '#/' + id; };
   function item(tl, active) { const b = el('button', tl.id === active ? 'on' : ''); b.append(iconEl(tl.icon, 18), el('span', '', t(tl.title[0], tl.title[1]))); b.onclick = () => go(tl.id); return b; }
@@ -36,7 +36,7 @@
       const list = ids.map(getTool).filter(Boolean); if (!list.length) return;
       const par = side === 'L' ? nl : nr; const box = el('div', 'ngroup'); box.append(el('div', 'ngh', t(en, bn))); list.forEach(x => box.append(item(x, active))); par.append(box);
     });
-    $('#tSearchIn').placeholder = t('Search tools, terms, guides...','টুল, শব্দ, গাইডে খুঁজুন...');
+    $('#tSearchIn').placeholder = t('Search','খুঁজুন');
     const tp = $('#topLinks'); tp.replaceChildren();
     TOP.forEach(([id, en, bn]) => { const b = el('button', 'tl' + (id === active ? ' on' : ''), t(en, bn)); b.onclick = () => go(id); tp.append(b); });
     paintMob(active);
@@ -50,24 +50,25 @@
     if (mobOpen !== null) { const g = NAVG[mobOpen]; const pan = el('div', 'mpanel'); g[3].map(getTool).filter(Boolean).forEach(x => { const b = el('button', 'mi' + (x.id === active ? ' on' : '')); b.append(iconEl(x.icon, 16), el('span', '', t(x.title[0], x.title[1]))); b.onclick = () => { mobOpen = null; go(x.id); }; pan.append(b); }); m.append(pan); }
   }
   async function route() {
-    const id0 = (location.hash.replace(/^#\//, '') || 'home'); const id = id0 === 'dashboard' ? 'home' : id0;
+    const raw = location.hash.replace(/^#\//, '') || 'home'; const qi = raw.indexOf('?'); const id0 = qi > -1 ? raw.slice(0, qi) : raw; window.SCM_Q = qi > -1 ? (new URLSearchParams(raw.slice(qi + 1)).get('q') || '') : ''; const id = id0 === 'dashboard' ? 'home' : id0;
     const tl = getTool(id) || getTool('dashboard');
     mobOpen = null; paintNav(tl.id === 'templates' ? 'templates' : (SECT[tl.id] || 'alltools'));
     pageTitle.textContent = t(tl.title[0], tl.title[1]);
     content.replaceChildren();
     await tl.render(content);
-    if (!['home','knowledge','trade','alltools','imglib','templates'].includes(tl.id)) { const hd = el('div','pghead'); const cr = el('div','crumb'); const ca = el('a','',t('Home','হোম')); ca.href='#/home'; cr.append(ca, document.createTextNode(' / ')); const cb = el('a','',t('Tools & Calculators','টুল ও ক্যালকুলেটর')); cb.href='#/alltools'; cr.append(cb); hd.append(cr, el('h1','',t(tl.title[0],tl.title[1])), el('p','',t(tl.blurb[0],tl.blurb[1]))); const bd = el('div','pgbody'); while (content.firstChild) bd.append(content.firstChild); content.append(hd, bd); }
+    if (!['home','knowledge','trade','alltools','imglib','templates','search'].includes(tl.id)) { const hd = el('div','pghead'); const cr = el('div','crumb'); const ca = el('a','',t('Home','হোম')); ca.href='#/home'; cr.append(ca, document.createTextNode(' / ')); const cb = el('a','',t('Tools & Calculators','টুল ও ক্যালকুলেটর')); cb.href='#/alltools'; cr.append(cb); hd.append(cr, el('h1','',t(tl.title[0],tl.title[1])), el('p','',t(tl.blurb[0],tl.blurb[1]))); const bd = el('div','pgbody'); while (content.firstChild) bd.append(content.firstChild); content.append(hd, bd); }
     if (window.initExport) window.initExport(content);
     window.scrollTo(0, 0);
   }
   $('#langSel').onchange = async (e) => { await setLang(e.target.value); };
   $('#themeBtn').onclick = async () => { await setTheme(THEME === 'light' ? 'dark' : 'light'); };
-  $('#tSearch').onsubmit = (e) => { e.preventDefault(); const q = $('#tSearchIn').value.trim(); if (!q) return; window.SCMAskQ = q; $('#tSearchIn').value = ''; go('ask'); };
+  $('#tSearch').onsubmit = (e) => { e.preventDefault(); const q = $('#tSearchIn').value.trim(); if (!q) return; go('search?q=' + encodeURIComponent(q)); };
+  if (window.SCMSearch) window.SCMSearch.attach($('#tSearchIn'));
   onLangChange(() => { paintStatic(); route(); });
   onThemeChange(paintStatic);
   window.addEventListener('hashchange', route);
   /* Privacy-friendly page-view count, website only (never the extension). No cookies, no script, no referrer sent. Honours Do Not Track. */
-  const countView = () => { try { if (location.hostname !== 'scmguide.github.io' || navigator.doNotTrack === '1') return; const p = '/' + (location.hash.replace(/^#\/?/, '') || 'dashboard'); const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = 'https://scmguide.goatcounter.com/count?p=' + encodeURIComponent(p.slice(0, 60)) + '&t=' + encodeURIComponent(document.title.slice(0, 60)) + '&_=' + Date.now(); } catch (e) {} };
+  const countView = () => { try { if (location.hostname !== 'scmguide.github.io' || navigator.doNotTrack === '1') return; const p = '/' + (location.hash.replace(/^#\/?/, '').split('?')[0] || 'dashboard'); const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = 'https://scmguide.goatcounter.com/count?p=' + encodeURIComponent(p.slice(0, 60)) + '&t=' + encodeURIComponent(document.title.slice(0, 60)) + '&_=' + Date.now(); } catch (e) {} };
   window.addEventListener('hashchange', countView); countView();
   paintStatic(); await route();
 })();
