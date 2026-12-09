@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Lead Equipment Back-Scheduler | Global SCM Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free long-lead equipment back-scheduler: enter the need-on-site date, fabrication, FAT, shipping and customs lead times, and see the date the purchase order must be placed. Pre-filled with the Chapter 18 valve-package example.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/oil-gas/back-scheduler.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Long-lead equipment back-scheduler"><meta property="og:description" content="Work backwards from the need-on-site date to the PO placement date, through fabrication, FAT, shipping and customs. Free, no sign-up."><meta property="og:url" content="https://scmguide.github.io/oil-gas/back-scheduler.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:site_name" content="Global Supply Chain Management Guide">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Long-lead equipment back-scheduler", "description": "Back-schedule long-lead oil and gas equipment from the need-on-site date through fabrication, FAT, shipping and customs to the purchase order date.", "url": "https://scmguide.github.io/oil-gas/back-scheduler.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}, "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/", "sameAs": ["https://www.linkedin.com/company/global-supply-chain-guide/"]}, "datePublished": "2026-12-09", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Oil and gas tools", "item": "https://scmguide.github.io/oil-gas/"}, {"@type": "ListItem", "position": 3, "name": "Long-lead back-scheduler", "item": "https://scmguide.github.io/oil-gas/back-scheduler.html"}]}]}</script>
+<link rel="stylesheet" href="/oil-gas/og.css">
+</head>
+<body>
+<header class="site"><a href="/">Global Supply Chain Management Guide</a><a href="/oil-gas/">Oil &amp; Gas tools</a><a href="/guide/oil-gas-supply-chain.html">Chapter 18</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<div class="wrap">
+<div class="band">
+<div class="crumb"><a href="/oil-gas/">Oil &amp; gas tools</a></div>
+<h1>Long-lead equipment back-scheduler</h1>
+<p>A subsea tree or compressor train is not ordered from stock. Enter when you need the equipment on site and how long each step takes; the tool works backwards to the day the purchase order must be placed. That is how real projects plan long-lead items.</p>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">Your equipment</h2>
+<div class="frow">
+<div><label for="item">Item name</label><input id="item" type="text" value="Special valve package"><div class="hint">Appears on the schedule only.</div></div>
+<div><label for="site">Delivery site</label><input id="site" type="text" value="Kemaman Supply Base, Terengganu"></div>
+<div><label for="need">Needed on site by</label><input id="need" type="date" value="2027-11-01"></div>
+<div><label for="preset">Preset</label><select id="preset">
+<option value="valve" selected>Valve package (Chapter 18 example)</option>
+<option value="compressor">Compressor train</option>
+<option value="linepipe">Heavy-wall line pipe batch</option>
+<option value="custom">Custom (edit below)</option>
+</select></div>
+</div>
+<h2>Lead-time steps (weeks)</h2>
+<p class="hint" style="margin-top:0">Calendar weeks, counted backwards from the need-on-site date. Edit any number to see the PO date move.</p>
+<div class="frow">
+<div><label for="wFab">Fabrication / manufacturing</label><input id="wFab" type="number" min="0" max="200" step="1" value="24"></div>
+<div><label for="wFat">FAT and release</label><input id="wFat" type="number" min="0" max="52" step="1" value="1"><div class="hint">Factory acceptance test, witness points, release note.</div></div>
+<div><label for="wSea">Sea freight to Port Klang</label><input id="wSea" type="number" min="0" max="26" step="1" value="2"></div>
+<div><label for="wCust">Customs and inland haulage</label><input id="wCust" type="number" min="0" max="26" step="1" value="1"></div>
+<div><label for="wBuf">Buffer / contingency</label><input id="wBuf" type="number" min="0" max="52" step="1" value="0"><div class="hint">Protects the date against approval delays.</div></div>
+</div>
+</div>
+
+<div id="out"></div>
+
+<h2>How to read this</h2>
+<p>The schedule runs backwards, not forwards: each step must finish before the next one starts, so the last date it can start is the need-on-site date minus everything that comes after it. The headline date, <b>place the PO by</b>, is the day the order must reach the manufacturer. Any approval delay past that date shows up later as a construction delay, which is why live projects review their long-lead registers every week. The buffer step is yours: experienced buyers add one for document approvals and shipping uncertainty.</p>
+<p class="meta">This tool plans in calendar weeks and ignores public holidays and working-day calendars. Numbers are estimates for planning, not commitments.</p>
+</div>
+<footer class="site"><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. Results are estimates for planning. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/oil-gas/back-scheduler.js"></script>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>

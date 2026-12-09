@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical Spares Calculator (ABC + VED) | Global SCM Guide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://scmguide.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free critical spares calculator: class spare parts with ABC by annual usage value and VED by criticality (consequence, failure likelihood, replenishment lead time), with stocking recommendations and Malaysian oil and gas examples.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://scmguide.github.io/oil-gas/critical-spares.html">
+<link rel="icon" href="/icons/icon32.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Critical spares calculator: ABC + VED"><meta property="og:description" content="Class spares by value (ABC) and by criticality (VED), and see what to stock. Free, no sign-up."><meta property="og:url" content="https://scmguide.github.io/oil-gas/critical-spares.html">
+<meta property="og:image" content="https://scmguide.github.io/img/og-cover.jpg">
+<meta property="og:site_name" content="Global Supply Chain Management Guide">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Critical spares calculator (ABC + VED)", "description": "Class spare parts with ABC analysis by annual usage value and VED analysis by criticality, with stocking recommendations.", "url": "https://scmguide.github.io/oil-gas/critical-spares.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/"}, "publisher": {"@type": "Organization", "name": "Global Supply Chain Management Guide", "url": "https://scmguide.github.io/", "sameAs": ["https://www.linkedin.com/company/global-supply-chain-guide/"]}, "datePublished": "2026-12-09", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scmguide.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Oil and gas tools", "item": "https://scmguide.github.io/oil-gas/"}, {"@type": "ListItem", "position": 3, "name": "Critical spares calculator", "item": "https://scmguide.github.io/oil-gas/critical-spares.html"}]}]}</script>
+<link rel="stylesheet" href="/oil-gas/og.css">
+</head>
+<body>
+<header class="site"><a href="/">Global Supply Chain Management Guide</a><a href="/oil-gas/">Oil &amp; Gas tools</a><a href="/guide/oil-gas-supply-chain.html">Chapter 18</a><a href="/#/about">About</a><a href="/#/legal">Privacy</a></header>
+<div class="wrap">
+<div class="band">
+<div class="crumb"><a href="/oil-gas/">Oil &amp; gas tools</a></div>
+<h1>Critical spares calculator: ABC + VED</h1>
+<p>A RM 200 gasket can idle a plant worth millions a day. Price alone cannot tell you what to stock, so oil and gas plants class spares twice: by value (ABC) and by what happens when the part is missing (VED). Edit the sample plant below, or replace it with your own parts.</p>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">Your spare parts</h2>
+<p class="hint" style="margin-top:0">The sample is a small gas compression train at a plant in Kerteh, Terengganu. Currency is RM. Change any cell; the classes update as you type.</p>
+<div style="overflow-x:auto">
+<table id="parts">
+<thead><tr>
+<th>Part</th><th>Unit cost (RM)</th><th>Used per year</th><th>If it is missing when it fails</th><th>Failures per year</th><th>Replenishment lead (weeks)</th><th></th>
+</tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<button type="button" class="ghost" id="add">+ Add a part</button>
+<button type="button" class="ghost" id="reset">Reload sample plant</button>
+</div>
+
+<div id="out"></div>
+
+<h2>How the classes work</h2>
+<h3>ABC: class by annual usage value</h3>
+<p>Annual usage value = unit cost &times; units used per year. Parts are ranked by that value: <span class="badge b-a">A</span> the top items that together make about 80% of the spend, <span class="badge b-b">B</span> the next 15%, <span class="badge b-c">C</span> the long cheap tail. ABC answers: where does the money sit?</p>
+<h3>VED: class by criticality</h3>
+<p>This tool scores three things, and shows its arithmetic so you can argue with it:</p>
+<ul>
+<li><b>Consequence</b>: safety or environment critical = 8 points; full production stop = 6; slowdown = 3; minor = 1.</li>
+<li><b>Likelihood</b>: fails at least once a year = 3; every few years = 2; rarer = 1.</li>
+<li><b>Replenishment lead time</b>: over 12 weeks = 3; 4 to 12 weeks = 2; under 4 weeks = 1.</li>
+</ul>
+<p>Total 10 or more = <span class="badge b-v">V</span> Vital, 7 to 9 = <span class="badge b-e">E</span> Essential, 6 or less = <span class="badge b-d">D</span> Desirable. VED answers: what does a missing part cost the plant? Anything safety-critical is always Vital.</p>
+<h3>Reading the two together</h3>
+<ul>
+<li><b>Vital + C value</b> (the cheap gasket): stock it. Cheap parts that can stop the plant are the best insurance you will ever buy.</li>
+<li><b>Vital + A value</b> (the spare rotor): the insurance or capital spare. Bought once, hoped never used; the alternative is a plant down for the full fabrication lead time.</li>
+<li><b>Desirable + A value</b>: review. High spend without high criticality is where working capital hides.</li>
+<li><b>Long lead + rare failure</b>: check obsolescence. Control and electronic parts go out of production while the plant runs for decades; a last-time buy or a qualified replacement belongs in the plan.</li>
+</ul>
+<p class="meta">The scoring rubric is a teaching model. Real plants run their own criticality matrix through maintenance and operations review; use this to learn the shape of the thinking, then calibrate it to your equipment.</p>
+</div>
+<footer class="site"><p class="note">Free, no ads, no accounts. Page views are counted anonymously (no cookies) with GoatCounter; see the <a href="/#/legal">privacy page</a>. Results are estimates for planning. This is general information, not legal, tax or customs advice.</p></footer>
+<script src="/oil-gas/critical-spares.js"></script>
+<script src="/js/guidecount.js"></script>
+</body>
+</html>
