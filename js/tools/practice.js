@@ -51,12 +51,22 @@ const P = [
    ['Cycle counts, transfers, returns, live floor map, KPI dashboard','সাইকেল কাউন্ট, ট্রান্সফার, রিটার্ন, লাইভ ফ্লোর ম্যাপ, KPI ড্যাশবোর্ড'],
    ['Fictional Malaysian DC (Shah Alam) - simulated live activity','কাল্পনিক মালয়েশিয়ান ডিসি (শাহ আলম) - সিমুলেটেড লাইভ কার্যক্রম']
   ]
+ },
+ {
+  id:'dp', name:'Ramalex Planning', tag:['Demand forecasting and inventory planning: run a full S&OP cycle','ডিমান্ড ফোরকাস্টিং ও ইনভেন্টরি প্ল্যানিং: পুরো S&OP সাইকেল চালান'],
+  live:'ramalex/',
+  feats:[
+   ['4 statistical forecast methods with 6-month backtest auto-pick (MAPE)','৪টি পরিসংখ্যানগত ফোরকাস্ট পদ্ধতি, ৬ মাসের ব্যাকটেস্ট অটো-পিক (MAPE)'],
+   ['Consensus overrides with reasons, draft to approved workflow','কারণসহ কনসেনসাস ওভাররাইড, ড্রাফট থেকে অ্যাপ্রুভড ওয়ার্কফ্লো'],
+   ['Safety stock, ROP, EOQ, replenishment proposals to PO receiving','সেফটি স্টক, ROP, EOQ, রিপ্লেনিশমেন্ট প্রস্তাব থেকে PO রিসিভিং'],
+   ['Fictional Malaysian FMCG company (Shah Alam) - simulated live market feed','কাল্পনিক মালয়েশিয়ান FMCG কোম্পানি (শাহ আলম) - সিমুলেটেড লাইভ মার্কেট ফিড']
+  ]
  }
 ];
 registerTool({
   id:'practice', icon:'layers',
   title:['Practice lab: ERP, TMS & more','প্র্যাকটিস ল্যাব: ERP, TMS ও আরও'],
-  blurb:['Five complete practice apps. Click Open to use each one live in its own tab.','পাঁচটি সম্পূর্ণ প্র্যাকটিস অ্যাপ। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
+  blurb:['Six complete practice apps. Click Open to use each one live in its own tab.','ছয়টি সম্পূর্ণ প্র্যাকটিস অ্যাপ। Open চাপলে প্রতিটি আলাদা ট্যাবে লাইভ চলে।'],
   async render(root){
     const wrap=el('div');
     wrap.append(el('div','notebox',t('All systems run free, with no sign-up. Open them to practise live. All data inside is fictional sample data, clearly labelled.','সব সিস্টেমই ফ্রি, সাইন-আপ ছাড়াই চলে। লাইভ প্র্যাকটিসের জন্য Open চাপুন। ভেতরের সব ডেটা স্পষ্টভাবে চিহ্নিত কাল্পনিক স্যাম্পল ডেটা।')));
