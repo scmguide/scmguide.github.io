@@ -21,6 +21,13 @@ const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
   ok('UK total 9,957.00', /9,?957\.00/.test(t), t.slice(0, 0));
   await sel('dest', 'IN'); t = await text(); ok('India: official note, no single rate, blank VAT', /Official data for India/.test(t) && /no single import GST rate/.test(t) && (await p.locator('[data-k=vat]').inputValue()) === '');
   await sel('dest', 'BD'); t = await text(); ok('BD back to 10,742.09', /10,?742\.09/.test(t));
+  await sel('dest', 'US'); t = await text();
+  ok('US processing fees: FY2027 MPF with Federal Register source', /fiscal year 2027/.test(t) && /670\.86/.test(t) && (await p.locator('#content a[href*="federalregister.gov"]').count()) > 0);
+  ok('US MPF line says FY2027', /FY2027/.test(t));
+  await sel('dest', 'AUS'); t = await text();
+  ok('AU processing fees: ABF IPC tiers with source', /AUD 152/.test(t) && /AUD 48 air/.test(t) && (await p.locator('#content a[href*="abf.gov.au"]').count()) > 0);
+  await sel('dest', 'MY'); t = await text();
+  ok('no fee block on Malaysia', !/Customs processing fees/.test(t));
   ok('origin is a country select', (await p.locator('select[data-k=originCountry] option').count()) > 150);
   ok('no JS errors', errs.length === 0, errs.join(';'));
   await b.close(); console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); process.exit(fail ? 1 : 0);

@@ -15,7 +15,7 @@ const DEST = {
   SG: { name:'Singapore', vatLabel:'GST', vat:9, note:'GST 9% on customs value + duties (IRAS / Singapore Customs). Most goods carry no duty; dutiable: liquor, tobacco, motor vehicles, petroleum.', bn:'কাস্টমস মূল্য + ডিউটির ওপর GST ৯% (IRAS / সিঙ্গাপুর কাস্টমস)। বেশিরভাগ পণ্যে ডিউটি নেই।' },
   AE: { name:'United Arab Emirates', vatLabel:'VAT', vat:5, note:'Customs duty mostly 5% of CIF (u.ae); VAT 5% on CIF + duty. Free-zone and GCC rules differ.', bn:'বেশিরভাগ পণ্যে CIF-এর ৫% শুল্ক (u.ae); CIF + ডিউটির ওপর ভ্যাট ৫%।' },
   IN: { name:'India', vatLabel:'IGST', vat:18, note:'Basic Customs Duty on assessable value, Social Welfare Surcharge 10% of BCD, then IGST on value+BCD+SWS (CBIC guidance). IGST rate depends on the item - enter it from the CBIC tariff.', bn:'অ্যাসেসেবল মূল্যে BCD, BCD-এর ১০% SWS, তারপর (মূল্য+BCD+SWS)-এ IGST (CBIC)। আইটেমভেদে IGST হার CBIC ট্যারিফ থেকে দিন।' },
-  US: { name:'United States', vatLabel:'Sales/state tax (usually 0 at import)', vat:0, note:'No federal VAT. Duty follows the HTS by HS code and origin; additional tariffs may apply - use the extra duty field. Duty base here is the transaction value without international freight/insurance. MPF 0.3464% (min $34.58, max $670.86, FY2026) and HMF 0.125% for sea (CBP fee table, effective 1 Oct 2025).', bn:'ফেডারেল VAT নেই। HS কোড ও উৎস অনুযায়ী HTS ডিউটি; অতিরিক্ত ট্যারিফ থাকতে পারে। MPF 0.3464% (ন্যূনতম $34.58, সর্বোচ্চ $670.86) ও সমুদ্রপথে HMF 0.125%।' },
+  US: { name:'United States', vatLabel:'Sales/state tax (usually 0 at import)', vat:0, note:'No federal VAT. Duty follows the HTS by HS code and origin; additional tariffs may apply - use the extra duty field. Duty base here is the transaction value without international freight/insurance. MPF 0.3464% (min $34.58, max $670.86, fiscal year 2027, required from 1 Oct 2026) and HMF 0.125% for sea (CBP user fee table and the FY2027 Federal Register notice, checked 2026-12-10).', bn:'ফেডারেল VAT নেই। HS কোড ও উৎস অনুযায়ী HTS ডিউটি; অতিরিক্ত ট্যারিফ থাকতে পারে। MPF 0.3464% (ন্যূনতম $34.58, সর্বোচ্চ $670.86) ও সমুদ্রপথে HMF 0.125%।' },
   XX: { name:t('Other country','অন্য দেশ'), vatLabel:'VAT / GST', vat:0, note:'Enter your own duty and VAT/GST rates from the destination customs authority.', bn:'গন্তব্য দেশের কাস্টমস কর্তৃপক্ষের হার নিজে দিন।' }
 };
 /* Every other country: generic entry with your own rates (we do not hold their tariff data). */
@@ -29,12 +29,34 @@ Object.entries(CT).forEach(([iso, d]) => { const k = CT_KEY[iso] || iso; const D
 const BD_DEFAULTS = { duty: 10, rd: 0, sd: 0, ait: 5, excise: 0, sws: '' };
 const MY_DEFAULTS = { duty: 5, rd: 0, sd: 0, ait: 0, excise: 0, sws: '' };
 const BLANK_DEFAULTS = { duty: '', rd: '', sd: '', ait: '', excise: '', sws: '' };
+/* Customs processing fees: fixed amounts checked on the official page on the read date. Each is in the authority's own currency, so it is shown as a reference and not added to the total. */
+const PROC_READ = '2026-12-10';
+const PROC = {
+  US: { items: [
+    ['Merchandise Processing Fee, formal entry: 0.3464% of value, minimum $34.58, maximum $670.86 (USD) for fiscal year 2027, required from 1 October 2026', 'https://www.federalregister.gov/documents/2026/07/31/2026-15530/customs-user-fees-to-be-adjusted-for-inflation-in-fiscal-year-2027'],
+    ['Surcharge for manual entry or release $4.15; informal entry or release $2.77, $8.30 or $12.45 (USD)', 'https://www.cbp.gov/trade/basic-import-export/user-fee-table']
+  ] },
+  AUS: { items: [
+    ['Import Processing Charge, electronic import (N10) or warehouse (N20) declaration: AUD 0 up to 1,000; AUD 50 over 1,000 to under 10,000; AUD 152 from 10,000', 'https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/cost-of-importing-goods/charges/import-processing-charge'],
+    ['Documentary declaration: AUD 90 over 1,000 to under 10,000; AUD 192 from 10,000. Warehoused goods (N30): AUD 23 electronic, AUD 63 documentary', 'https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/cost-of-importing-goods/charges/import-processing-charge'],
+    ['Biosecurity cost recovery, full import declaration: AUD 48 air, AUD 71 sea (consignments over AUD 1,000)', 'https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/cost-of-importing-goods/charges/import-processing-charge']
+  ] }
+};
+function procFeeBox(destKey) {
+  const p = PROC[destKey]; if (!p) return null;
+  const box = el('div', 'notebox');
+  box.append(el('b', '', t('Customs processing fees, official (read ' + PROC_READ + ')', 'কাস্টমস প্রসেসিং ফি, সরকারি (পড়া ' + PROC_READ + ')')));
+  const ul = el('ul'); ul.style.margin = '6px 0 0 18px';
+  p.items.forEach(([txt, src]) => { const li = el('li'); li.append(document.createTextNode(txt + ' ')); const a = el('a', '', t('source', 'সূত্র')); a.href = src; a.target = '_blank'; a.rel = 'noopener'; li.append(a); ul.append(li); });
+  box.append(ul, el('div', 'm', t('These are fixed amounts in the authority\'s own currency, so they are not added to the total above. Add them as your own cost line, converted to the currency you use here.', 'এগুলো কর্তৃপক্ষের নিজের মুদ্রায় নির্দিষ্ট অঙ্ক, তাই উপরের মোটে যোগ করা হয়নি। নিজের খরচের লাইনে সেই মুদ্রা থেকে বদলে যোগ করুন।')));
+  return box;
+}
 function statusPanel(destKey) {
   const D = DEST[destKey], box = el('div', 'notebox');
   if (destKey === 'MY') { box.append(el('b', '', t('Malaysia: sample defaults, NOT official rates. ', 'মালয়েশিয়া: নমুনা ডিফল্ট, সরকারি হার নয়। ')), document.createTextNode(t('Import duty 5% is an example input; sales tax 10% is the standard rate and 5% applies to listed goods. Check the HS code in the Royal Malaysian Customs HS Explorer and confirm the rates there. Official procedure pages are on the Country Resources page.', 'আমদানি শুল্ক ৫% উদাহরণ মাত্র; বিক্রয় কর স্ট্যান্ডার্ড হার ১০%, তালিকাভুক্ত পণ্যে ৫%। Royal Malaysian Customs-এর HS Explorer-এ HS কোড দেখে হার নিশ্চিত করুন। অফিসিয়াল ধাপ Country Resources পেজে আছে।'))); return box; }
   if (destKey === 'BD') { box.append(el('b', '', t('Bangladesh: sample defaults, NOT official rates. ', 'বাংলাদেশ: নমুনা ডিফল্ট, সরকারি হার নয়। ')), document.createTextNode(t('Duty 10%, VAT 15%, AIT 5% are example inputs. Check the current NBR / Bangladesh Customs tariff for your HS code. Official procedure pages are on the Country Resources page.', 'শুল্ক ১০%, ভ্যাট ১৫%, AIT ৫% উদাহরণ মাত্র। আপনার HS কোডের জন্য বর্তমান NBR / কাস্টমস ট্যারিফ দেখুন।'))); return box; }
   const d = D.ct;
-  if (!d) { box.append(el('b', '', t('No official data held for ' + D.name + '. ', D.name + '-এর জন্য সরকারি তথ্য নেই। ')), document.createTextNode(t('Enter the duty and VAT/GST rates from the destination customs authority. Fields start blank on purpose; blank counts as 0.', 'গন্তব্য দেশের কাস্টমস কর্তৃপক্ষ থেকে শুল্ক ও ভ্যাট/GST হার দিন। ঘরগুলো ইচ্ছাকৃতভাবে ফাঁকা; ফাঁকা মানে ০।'))); return box; }
+  if (!d) { box.append(el('b', '', t('No official data held for ' + D.name + '. ', D.name + '-এর জন্য সরকারি তথ্য নেই। ')), document.createTextNode(t('Enter the duty and VAT/GST rates from the destination customs authority. Fields start blank on purpose; blank counts as 0.', 'গন্তব্য দেশের কাস্টমস কর্তৃপক্ষ থেকে শুল্ক ও ভ্যাট/GST হার দিন। ঘরগুলো ইচ্ছাকৃতভাবে ফাঁকা; ফাঁকা মানে ০।'))); const fb0 = procFeeBox(destKey); if (fb0) box.append(fb0); return box; }
   box.append(el('b', '', t('Official data for ' + D.name + ' (read ' + d.read + ')', D.name + '-এর সরকারি তথ্য (পড়া হয়েছে ' + d.read + ')')));
   const ul = el('ul'); ul.style.margin = '6px 0 0 18px';
   const add = (txt, src) => { const li = el('li'); li.append(document.createTextNode(txt + ' ')); const a = el('a', '', t('source', 'সূত্র')); a.href = src; a.target = '_blank'; a.rel = 'noopener'; li.append(a); ul.append(li); };
@@ -43,6 +65,7 @@ function statusPanel(destKey) {
   d.facts.forEach(f => add(f.text + '.', f.src));
   (d.tariff || []).forEach(x => { const li = el('li'); const a = el('a', '', x.name); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; li.append(t('Duty by HS code: ', 'HS কোড অনুযায়ী শুল্ক: '), a); ul.append(li); });
   box.append(ul, el('div', 'm', t('Duty rates depend on the HS code and are not stored here: enter the rate you find in the official tariff. Rates change; check the source before relying on the result.', 'শুল্কের হার HS কোডের ওপর নির্ভর করে এবং এখানে রাখা নেই: সরকারি ট্যারিফ থেকে দিন। হার বদলায়; ফলাফলের ওপর নির্ভর করার আগে সূত্র দেখুন।')));
+  const fb1 = procFeeBox(destKey); if (fb1) box.append(fb1);
   return box;
 }
 const cargoCalc = (s) => {
@@ -78,7 +101,7 @@ function buildLines(s){
   if (s.dest==='MY'){ const ex=cv*num(s.excise)/100; add('excise',t('Excise duty','এক্সাইজ ডিউটি'),ex,`${num(s.excise)}% ${t('of customs value','কাস্টমস মূল্যের')}`,'tax'); vatBase = cv+duty+ex; }
   if (s.dest==='IN'){ const sws=duty*num(s.sws)/100; add('sws','Social Welfare Surcharge (SWS)',sws,`${num(s.sws)}% of BCD`,'tax'); vatBase = cv+duty+sws; }
   if (s.dest==='US'){ const mpf=Math.min(Math.max(usCv*0.003464,34.58),670.86);
-    add('mpf','Merchandise Processing Fee',usCv>0?mpf:0,'0.3464%, min $34.58, max $670.86 (USD)','tax');
+    add('mpf','Merchandise Processing Fee',usCv>0?mpf:0,'0.3464%, min $34.58, max $670.86, FY2027 (USD)','tax');
     const hmf=(s.mode==='sea-fcl'||s.mode==='sea-lcl')?usCv*0.00125:0; add('hmf','Harbor Maintenance Fee (sea)',hmf,'0.125%','tax');
     add('xduty',t('Additional tariffs (by origin)','অতিরিক্ত ট্যারিফ (উৎস অনুযায়ী)'),usCv*num(s.xduty)/100,`${num(s.xduty)}% ${t('of goods value','পণ্যের মূল্যের')}`,'tax'); vatBase=0; }
   add('thc',t('Port, terminal and D/O fees at destination','গন্তব্য বন্দর, টার্মিনাল ও D/O ফি'),num(s.thc),t('Your estimate','আপনার অনুমান'),'dest');
