@@ -178,7 +178,9 @@ registerTool({
       r.append(k1);
       if(fx){ const k2=el('div','kv'); k2.append(el('span','',t('In local currency','লোকাল কারেন্সিতে')), el('b','',money(tot*fx))); r.append(k2); }
       const c=cargoCalc(S); const k3=el('div','kv'); k3.append(el('span','',t('Cargo volume / weight','কার্গো ভলিউম / ওজন')), el('b','',`${c.cbm.toFixed(2)} CBM · ${c.grossKg.toFixed(0)} kg`));
-      r.append(k3); totalBox.append(r); }
+      r.append(k3);
+      const bl = el('div','m'); const ba = el('a','',t('Need a customs broker or C&F agent? See the broker directory (official registers, with source and read date).','কাস্টমস ব্রোকার বা C&F এজেন্ট দরকার? ব্রোকার ডিরেক্টরি দেখুন (সরকারি তালিকা, সূত্র ও পড়ার তারিখসহ)।')); ba.href = '#/brokers'; bl.append(ba); r.append(bl);
+      totalBox.append(r); }
     function recalc(){
       CUR = buildLines(S).concat(CUSTOM);
       linesBox.replaceChildren();

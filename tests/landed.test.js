@@ -29,6 +29,7 @@ const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
   ok('AU processing fees: ABF IPC tiers with source', /AUD 152/.test(t) && /AUD 48 air/.test(t) && (await p.locator('#content a[href*="abf.gov.au"]').count()) > 0);
   await sel('dest', 'MY'); t = await text();
   ok('no fee block on Malaysia', !/Customs processing fees/.test(t));
+  ok('result links to the broker directory', (await p.locator('#content a[href="#/brokers"]').count()) > 0);
   ok('origin is a country select', (await p.locator('select[data-k=originCountry] option').count()) > 150);
   ok('no JS errors', errs.length === 0, errs.join(';'));
   await b.close(); console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); process.exit(fail ? 1 : 0);
