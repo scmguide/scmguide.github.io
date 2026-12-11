@@ -49,6 +49,16 @@ registerTool({ id: 'lccost', icon: 'scale',
       out.append(kvs(rows), warn('Every percentage and fee here is yours to type from the bank quote or tariff sheet. We do not hold any bank rates. Charges, margin rules and tenor differ by bank and by the central bank rules in force: confirm with your bank.', 'প্রতিটি শতাংশ ও ফি আপনি ব্যাংকের কোটেশন থেকে দেবেন। আমরা কোনো ব্যাংকের হার রাখি না। চার্জ, মার্জিন ও মেয়াদ ব্যাংকভেদে ও কেন্দ্রীয় ব্যাংকের নিয়মে বদলায়: ব্যাংকের সাথে নিশ্চিত করুন।')); };
     wrap.append(card(t('Inputs', 'ইনপুট'), form(S, 'lc_inputs', [['amt', t('LC amount', 'এলসির পরিমাণ')], ['margin', t('Margin % (cash deposit)', 'মার্জিন %')], ['comm', t('Opening commission %', 'ওপেনিং কমিশন %')], ['commMin', t('Commission minimum (amount)', 'কমিশন সর্বনিম্ন')], ['acc', t('Acceptance commission %', 'একসেপ্টেন্স কমিশন %')], ['swift', t('SWIFT / courier fees', 'SWIFT/কুরিয়ার ফি')], ['amend', t('Amendment fees', 'সংশোধন ফি')], ['rate', t('Interest rate % per year (funded part)', 'সুদের হার % বছরে')], ['days', t('Days funded', 'ফান্ডেড দিন')], ['other', t('Other bank charges', 'অন্যান্য চার্জ')], ['fx', t('FX: local per 1 unit (optional)', 'FX (ঐচ্ছিক)')]], calc)), out); root.append(wrap); calc(); } });
 
+/* Quiet one-line note about the paid service, for pages that give the same work away free. */
+function hireBlock(){
+  const d = el('div', 'footer-note');
+  d.append(document.createTextNode(t('Need this done for your company? The templates here are free. I write procurement SOPs, purchase order processes and supplier evaluation formats for small businesses: ', 'আপনার কোম্পানির জন্য এটা করে দিতে হবে? এখানের টেমপ্লেটগুলো ফ্রি। ছোট ব্যবসার জন্য আমি প্রকিউরমেন্ট SOP, পারচেজ অর্ডার প্রক্রিয়া ও সরবরাহকারী মূল্যায়নের ফরম্যাট লিখে দিই: ')));
+  const a = el('a', '', 'fiverr.com/akibur_supply');
+  a.href = 'https://www.fiverr.com/akibur_supply/write-procurement-sops-and-purchase-order-process-docs';
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  d.append(a);
+  return d;
+}
 registerTool({ id: 'rfqpo', icon: 'download',
   title: ['RFQ and Purchase Order Generator', 'RFQ ও পারচেজ অর্ডার জেনারেটর'],
   blurb: ['Fill a form, print or save a clean RFQ or purchase order as PDF. Nothing leaves your browser.', 'ফর্ম পূরণ করে RFQ বা পারচেজ অর্ডার প্রিন্ট/PDF করুন। কিছুই আপনার ব্রাউজার ছাড়ে না।'],
@@ -67,5 +77,5 @@ registerTool({ id: 'rfqpo', icon: 'download',
     const inp = (k, lab, ta) => { const w = el('div'); w.append(el('label', '', lab)); const i = el(ta ? 'textarea' : 'input'); if (ta) i.rows = 5; i.value = S[k]; i.oninput = () => { S[k] = i.value; save(); draw(); }; w.append(i); return w; };
     const f = card(t('Details', 'বিবরণ'), el('label', '', t('Document type', 'ডকুমেন্টের ধরন')), sel, inp('buyer', t('Buyer (name, address)', 'ক্রেতা (নাম, ঠিকানা)')), inp('supplier', t('Supplier', 'সরবরাহকারী')), inp('ref', t('Reference no.', 'রেফারেন্স নং')), inp('date', t('Date (YYYY-MM-DD)', 'তারিখ')), inp('incoterm', 'Incoterm'), inp('port', t('Named place / port', 'স্থান / বন্দর')), inp('pay', t('Payment terms', 'পেমেন্ট শর্ত')), inp('deliver', t('Delivery required by', 'ডেলিভারি তারিখ')), inp('cur', t('Currency', 'মুদ্রা')), inp('items', t('Items, one per line: description | qty | unit | unit price', 'আইটেম, প্রতি লাইনে একটি: বিবরণ | পরিমাণ | একক | দর'), 1), inp('notes', t('Notes', 'নোট'), 1));
     const pb = el('button', 'btn p', t('Print / save PDF', 'প্রিন্ট / PDF সেভ')); pb.onclick = () => window.print();
-    wrap.append(el('div', 'notebox', t('Template only, not legal advice. Add your own terms and have a contract reviewed where it matters. Stored only in this browser.', 'শুধু টেমপ্লেট, আইনি পরামর্শ নয়। নিজের শর্ত যোগ করুন, গুরুত্বপূর্ণ ক্ষেত্রে চুক্তি যাচাই করান। শুধু এই ব্রাউজারে থাকে।')), f, pb, prev); root.append(wrap); draw(); } });
+    wrap.append(el('div', 'notebox', t('Template only, not legal advice. Add your own terms and have a contract reviewed where it matters. Stored only in this browser.', 'শুধু টেমপ্লেট, আইনি পরামর্শ নয়। নিজের শর্ত যোগ করুন, গুরুত্বপূর্ণ ক্ষেত্রে চুক্তি যাচাই করান। শুধু এই ব্রাউজারে থাকে।')), f, pb, prev); wrap.append(hireBlock()); root.append(wrap); draw(); } });
 })();

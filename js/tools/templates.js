@@ -43,6 +43,16 @@ function diagram(onPick) {
   return s;
 }
 
+/* Quiet one-line note about the paid service, for pages that give the same work away free. */
+function hireBlock(){
+  const d = el('div', 'footer-note');
+  d.append(document.createTextNode(t('Need this done for your company? The templates here are free. I write procurement SOPs, purchase order processes and supplier evaluation formats for small businesses: ', 'আপনার কোম্পানির জন্য এটা করে দিতে হবে? এখানের টেমপ্লেটগুলো ফ্রি। ছোট ব্যবসার জন্য আমি প্রকিউরমেন্ট SOP, পারচেজ অর্ডার প্রক্রিয়া ও সরবরাহকারী মূল্যায়নের ফরম্যাট লিখে দিই: ')));
+  const a = el('a', '', 'fiverr.com/akibur_supply');
+  a.href = 'https://www.fiverr.com/akibur_supply/write-procurement-sops-and-purchase-order-process-docs';
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  d.append(a);
+  return d;
+}
 registerTool({ id: 'templates', icon: 'book', title: ['Free Templates', 'ফ্রি টেমপ্লেট'], blurb: ['Free Excel templates and trackers for procurement, inventory, logistics and more.', 'প্রকিউরমেন্ট, ইনভেন্টরি, লজিস্টিকস ইত্যাদির ফ্রি এক্সেল টেমপ্লেট।'], async render(root) {
   const w = el('div');
   w.append(window.pghead('Free Templates', t('Free Templates and Trackers', 'ফ্রি টেমপ্লেট ও ট্র্যাকার'), t('Excel files with working formulas, sample data and an instructions sheet. Free, no sign-up, no ads. Download, replace the sample rows with yours, and use them.', 'কাজ করা ফর্মুলা, নমুনা তথ্য ও নির্দেশনা শিটসহ এক্সেল ফাইল। ফ্রি, সাইন-আপ নেই, বিজ্ঞাপন নেই।')));
@@ -72,6 +82,7 @@ registerTool({ id: 'templates', icon: 'book', title: ['Free Templates', 'ফ্�
     s.append(l); w.append(s);
   });
   const n = el('div', 'notebox', t('Sample data is invented. The templates use ordinary Excel formulas and work in Excel, LibreOffice and Google Sheets. They are decision aids: check results before you rely on them. Free to use in your own work; copyright stays with the site.', 'নমুনা তথ্য কাল্পনিক। টেমপ্লেটে সাধারণ এক্সেল ফর্মুলা আছে, Excel, LibreOffice ও Google Sheets-এ চলে। ফলাফল যাচাই করে ব্যবহার করুন।')); n.style.marginTop = '28px'; w.append(n);
+  w.append(hireBlock());
   root.append(w);
 } });
 })();
