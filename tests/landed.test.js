@@ -24,6 +24,7 @@ const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
   await sel('dest', 'US'); t = await text();
   ok('US processing fees: FY2027 MPF with Federal Register source', /fiscal year 2027/.test(t) && /670\.86/.test(t) && (await p.locator('#content a[href*="federalregister.gov"]').count()) > 0);
   ok('US MPF line says FY2027', /FY2027/.test(t));
+  ok('US de minimis suspension shown with CBP source', /De minimis suspended/.test(t) && /2,500 or less now pay/.test(t) && (await p.locator('#content a[href*="cbp.gov/newsroom"]').count()) > 0);
   await sel('dest', 'AUS'); t = await text();
   ok('AU processing fees: ABF IPC tiers with source', /AUD 152/.test(t) && /AUD 48 air/.test(t) && (await p.locator('#content a[href*="abf.gov.au"]').count()) > 0);
   await sel('dest', 'MY'); t = await text();
