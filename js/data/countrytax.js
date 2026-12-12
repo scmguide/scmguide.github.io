@@ -835,5 +835,47 @@ window.COUNTRYTAX={
     "src": "http://cbic-gst.gov.in/gst-goods-services-rates.html"
    }
   ]
+ },
+ "AR": {
+  "name": "Argentina",
+  "vatLabel": "IVA",
+  "read": "2026-12-12",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The standard IVA rate is 21%; the law sets 27% for regulated gas, electricity and water supplies and half the standard rate for the listed goods in that article (law text, page read 2026-12-12)",
+    "src": "https://biblioteca.afip.gob.ar/pdfp/tc_20631_25865.pdf"
+   },
+   {
+    "k": "dutynote",
+    "text": "Duty depends on the MERCOSUR tariff classification (NCM) and origin; look it up before you rely on a rate (law text, page read 2026-12-12)",
+    "src": "https://biblioteca.afip.gob.ar/pdfp/tc_20631_25865.pdf"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://biblioteca.afip.gob.ar/pdfp/tc_20631_25865.pdf"
+  }
+ },
+ "LK": {
+  "name": "Sri Lanka",
+  "vatLabel": "VAT",
+  "read": "2026-12-12",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The standard VAT rate has been 18% since 1 January 2024; the page also lists the earlier 8%, 12% and 15% rates (page read 2026-12-12)",
+    "src": "https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx"
+   },
+   {
+    "k": "dutynote",
+    "text": "Everyone importing goods for commercial purposes must register for VAT regardless of turnover; zero rating applies to exports (page read 2026-12-12)",
+    "src": "https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx"
+   }
+  ],
+  "vat": {
+   "rate": 18,
+   "src": "https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx"
+  }
  }
 };

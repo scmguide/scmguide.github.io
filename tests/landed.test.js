@@ -30,6 +30,10 @@ const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
   await sel('dest', 'MY'); t = await text();
   ok('no fee block on Malaysia', !/Customs processing fees/.test(t));
   ok('result links to the broker directory', (await p.locator('#content a[href="#/brokers"]').count()) > 0);
+  await sel('dest', 'ARG'); t = await text();
+  ok('Argentina IVA 21% with law source', (await p.locator('[data-k=vat]').inputValue()) === '21' && (await p.locator('#content a[href*="afip.gob.ar"]').count()) > 0);
+  await sel('dest', 'LKA'); t = await text();
+  ok('Sri Lanka VAT 18% with IRD source', (await p.locator('[data-k=vat]').inputValue()) === '18' && (await p.locator('#content a[href*="ird.gov.lk"]').count()) > 0);
   ok('origin is a country select', (await p.locator('select[data-k=originCountry] option').count()) > 150);
   ok('no JS errors', errs.length === 0, errs.join(';'));
   await b.close(); console.log(fail ? fail + ' FAILED' : 'ALL PASSED'); process.exit(fail ? 1 : 0);
